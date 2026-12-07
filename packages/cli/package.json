@@ -11,6 +11,8 @@
     "translation",
     "typescript"
   ],
+  "homepage": "https://github.com/chlbri/i18n",
+  "license": "MIT",
   "author": {
     "name": "chlbri",
     "email": "bri_lvi@icloud.com",
@@ -34,8 +36,6 @@
     "type": "git",
     "url": "https://github.com/chlbri/i18n"
   },
-  "homepage": "https://github.com/chlbri/i18n",
-  "license": "MIT",
   "bin": {
     "i18n-cli": "lib/bin.js"
   },
@@ -57,6 +57,7 @@
     "p-q": "pretty-quick",
     "posttest": "vp fmt",
     "pretest": "vp run pack",
+    "publish:first": "vp run pretest && pnpm publish --access public --no-git-checks",
     "rm:lib": "vp dlx rimraf ./lib",
     "test:coverage": "vp test run",
     "test": "vp run test:coverage --no-coverage",
