@@ -3,6 +3,7 @@ packages:
   - 'packages/i18n'
   - 'packages/cli'
   - 'packages/__tests__/*'
+  - 'packages/__tests__/cli/*'
 
 allowBuilds:
   '@parcel/watcher': true

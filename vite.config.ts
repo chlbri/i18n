@@ -188,7 +188,7 @@ export default defineConfig({
           input: [
             '**/vitest.setup.ts',
             '**/vite.config.ts',
-            'packages/__tests__/*/src/**/*.ts',
+            'packages/__tests__/**/src/**/*.ts',
             'apps/*/src/**/*.ts',
             'apps/*/vite.config.ts',
             ...common_ignore_reverse,
@@ -266,6 +266,8 @@ export default defineConfig({
     },
 
     projects: [
+      'packages/__tests__/cli/core/vite.config.ts',
+      'packages/__tests__/cli/commands/vite.config.ts',
       'packages/__tests__/i18n/vite.config.ts',
       'packages/__tests__/complex/vite.config.ts',
       'packages/cli/vite.config.ts',
