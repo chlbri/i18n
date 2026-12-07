@@ -1,21 +1,14 @@
 {
-  "name": "@bemedev/i18n",
-  "version": "0.7.0",
-  "description": "Internationalization library for Bemedev projects, providing utilities for managing translations and locale-specific content.",
+  "name": "@bemedev/i18n-monorepo",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Monorepo workspace root for @bemedev/i18n",
+  "license": "MIT",
   "author": {
-    "email": "bri_lvi@icloud.com",
     "name": "chlbri",
+    "email": "bri_lvi@icloud.com",
     "url": "https://bemedev.vercel.app"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/chlbri/i18n.git"
-  },
-  "license": "MIT",
-  "type": "module",
-  "main": "lib/index.js",
-  "types": "lib/index.d.ts",
-  "module": "lib/index.js",
   "maintainers": [
     {
       "email": "bri_lvi@icloud.com",
@@ -30,88 +23,56 @@
       "url": "https://bemedev.vercel.app"
     }
   ],
-  "keywords": [
-    "i18n",
-    "internationalization",
-    "localization",
-    "translation",
-    "typescript",
-    "formatting",
-    "plurals",
-    "bemedev"
-  ],
-  "files": [
-    "lib",
-    "public"
-  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chlbri/i18n"
+  },
+  "type": "module",
+  "scripts": {
+    "ci": "CIN=$(date +%s) && vp install && vp run pretest && vp run lint && vp run test:only && vp run posttest && vp fmt && echo \"\n✅ CI takes $(($(date +%s) - CIN))s\n\"",
+    "ci:offline": "CIN=$(date +%s) && vp install --offline && vp run pretest && vp run lint && vp run test:only && vp run posttest && vp fmt && echo \"\n✅ CI takes $(($(date +%s) - CIN))\ns\"",
+    "ci:admin": "FULL_CI=$(date +%s) && pnpm run rm && pnpm run up && vp run ci && echo \"\n✅ Full CI takes $(($(date +%s) - FULL_CI))\ns\"",
+    "ci:nocache": "CIN=$(date +%s) && vp install && vp run -r pack && vp run pretest && vp fmt && vp lint --fix && vp test && vp run posttest && vp fmt && echo \"\n✅ CI takes $(($(date +%s) - CIN))\ns\"",
+    "ci:admin:off": "FULL_CI=$(date +%s) && pnpm run rm && pnpm install --offline && vp run ci && echo \"\n✅ Full CI takes $(($(date +%s) - FULL_CI))\ns\"",
+    "config": "vp i",
+    "rinit": "vp run rm && vp run config",
+    "fmt": "vp fmt",
+    "test": "vp test",
+    "test:ui": "vp test watch --ui",
+    "pretest": "vp run -r pretest",
+    "posttest": "vp run size",
+    "build": "vp run -r pack",
+    "generate:lib": "vp run -r pack",
+    "rm": "pnpm clean --lockfile --yes",
+    "up": "pnpm update -r !solid-js !@vitest/coverage-v8 !@vitest/ui --latest",
+    "rm:lib": "pnpm run -r rm:lib",
+    "tan-react:dev": "vp -C apps/tan-react run dev",
+    "tan-react:build": "vp -C apps/tan-react run build",
+    "tan-react:preview": "vp -C apps/tan-react run preview",
+    "tan-react:start": "vp -C apps/tan-react run start",
+    "prepare": "husky",
+    "p-q": "pretty-quick"
+  },
+  "devDependencies": {
+    "@bemedev/dev-utils": "catalog:",
+    "@size-limit/file": "catalog:",
+    "@types/node": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "@vitest/ui": "catalog:",
+    "glob": "catalog:",
+    "globals": "catalog:",
+    "husky": "catalog:",
+    "onchange": "catalog:",
+    "pretty-quick": "catalog:",
+    "size-limit": "catalog:",
+    "tslib": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "7.0.2",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
+  },
   "engines": {
     "node": ">=24"
   },
-  "scripts": {
-    "pnpm:devPreinstall": "node -e \"const fs=require('fs'); const pkg=JSON.parse(fs.readFileSync('./package.json')); const version=require('child_process').execSync('pnpm -v').toString().trim(); pkg.packageManager='pnpm@' + version; fs.writeFileSync('./package.json', JSON.stringify(pkg, null, 2) + '\\n');\"",
-    "_preconfig": "chmod +x .husky/commit-msg",
-    "build": "pnpm run rm:lib && pnpm run rolldown",
-    "_ci": "pnpm run config && pnpm run lint && pnpm run test",
-    "ci": "CI_START=$(date +%s) && pnpm run _ci && pnpm run p-q && echo \"\n✅ CI takes $(($(date +%s) - CI_START))s\n\"",
-    "ci:off": "CI_START=$(date +%s) && pnpm run config:off && pnpm run lint && pnpm run test && pnpm run p-q && echo \"\n✅ CI takes $(($(date +%s) - CI_START))s\n\"",
-    "ci:admin": "pnpm run rm && pnpm run upgrade:fast && pnpm run ci",
-    "config": "pnpm install",
-    "config:off": "pnpm run config --offline",
-    "_lint": "oxlint",
-    "lint:fix": "oxlint --fix",
-    "lint": "pnpm run fmt && pnpm run lint:fix",
-    "lint:watch": "onchange --await-write-finish 1500 -d 10000 -v \"**/*.ts\" -- pnpm run lint",
-    "build:watch": "onchange --await-write-finish 1500 -d 10000 -v \"**/*.ts\" -- pnpm run build",
-    "p-q": "pretty-quick --staged",
-    "posttest": "pnpm run fmt",
-    "prepare": "husky",
-    "prepublishOnly": "",
-    "pretest": "pnpm run build && pnpm run size",
-    "fmt": "oxfmt",
-    "fmt:check": "oxfmt --check",
-    "rinit": "pnpm run rm && pnpm run config",
-    "rinit:off": "pnpm run rm && pnpm run config:off",
-    "rm": "pnpx rimraf ./node_modules ./pnpm-lock.yaml",
-    "rm:lib": "pnpx rimraf ./lib",
-    "rolldown": "rolldown -c",
-    "test:coverage": "vitest run",
-    "test": "pnpm run test:coverage",
-    "test:only": "pnpm run test:coverage --no-coverage",
-    "test:ui": "vitest --ui",
-    "test:watch": "vitest",
-    "upgrade": "pnpm dlx @bemedev/upgrade-npm-package",
-    "size": "size-limit",
-    "upgrade:fast": "pnpm up --latest"
-  },
-  "size-limit": [
-    {
-      "path": "lib/**/*.js",
-      "limit": "10 KB"
-    },
-    {
-      "path": "lib/**/*.cjs",
-      "limit": "10 KB"
-    }
-  ],
-  "devDependencies": {
-    "@bemedev/dev-utils": "^0.8.2",
-    "@bemedev/fsf": "^1.0.1",
-    "@size-limit/file": "^12.1.0",
-    "@types/node": "^26.0.0",
-    "@vitest/coverage-v8": "^4.1.9",
-    "glob": "^13.0.6",
-    "globals": "^17.7.0",
-    "husky": "^9.1.7",
-    "onchange": "^7.1.0",
-    "oxfmt": "^0.56.0",
-    "oxlint": "^1.71.0",
-    "prettier": "^3.8.4",
-    "pretty-quick": "^4.2.2",
-    "rolldown": "^1.1.2",
-    "size-limit": "^12.1.0",
-    "tslib": "^2.8.1",
-    "typescript": "^6.0.3",
-    "vitest": "^4.1.9"
-  },
-  "packageManager": "pnpm@11.8.0"
+  "packageManager": "pnpm@12.26.0"
 }

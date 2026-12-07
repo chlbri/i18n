@@ -1,0 +1,74 @@
+{
+  "name": "@bemedev/i18n",
+  "version": "0.7.0",
+  "description": "Internationalization library for Bemedev projects, providing utilities for managing translations and locale-specific content.",
+  "keywords": [
+    "bemedev",
+    "formatting",
+    "i18n",
+    "internationalization",
+    "localization",
+    "plurals",
+    "translation",
+    "typescript"
+  ],
+  "author": {
+    "name": "chlbri",
+    "email": "bri_lvi@icloud.com",
+    "url": "https://bemedev.vercel.app"
+  },
+  "maintainers": [
+    {
+      "email": "bri_lvi@icloud.com",
+      "name": "chlbri",
+      "url": "https://bemedev.vercel.app"
+    }
+  ],
+  "contributors": [
+    {
+      "email": "bri_lvi@icloud.com",
+      "name": "chlbri",
+      "url": "https://bemedev.vercel.app"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chlbri/i18n"
+  },
+  "files": [
+    "lib",
+    "package.json"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "module": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "scripts": {
+    "p-q": "pretty-quick",
+    "posttest": "vp fmt",
+    "pretest": "vp run pack",
+    "rm:lib": "vp dlx rimraf ./lib",
+    "publish:first": "vp run pretest && pnpm publish --access public --no-git-checks",
+    "test:coverage": "vp test run",
+    "test": "vp run test:coverage --no-coverage",
+    "test:only": "vp run test",
+    "test:watch": "vp test"
+  },
+  "devDependencies": {
+    "@bemedev/dev-utils": "catalog:",
+    "@size-limit/file": "catalog:",
+    "size-limit": "catalog:",
+    "typescript": "7.0.2",
+    "vite-plus": "catalog:"
+  },
+  "size-limit": [
+    {
+      "path": "lib/**/*.js",
+      "limit": "10kb"
+    },
+    {
+      "path": "lib/**/*.d.ts",
+      "limit": "10kb"
+    }
+  ]
+}
