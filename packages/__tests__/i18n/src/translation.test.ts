@@ -164,7 +164,6 @@ const derived1 = translation.derived<typeof machine.config>(
       date: { lastLoginDate: { month: '2-digit', year: 'numeric', day: '2-digit' } },
     }),
 
-    fdfd: '',
     inboxMessages: dt('Hola {name}, tienes {messages:plural}.', {
       plural: {
         messages: { one: '1 mensaje', other: '{?} mensajes', two: '2 mensajes' },
@@ -175,8 +174,10 @@ const derived1 = translation.derived<typeof machine.config>(
       enum: { hobby: { runner: 'corredor', developer: 'desarrollador' } },
     }),
 
-    'nested.greetings': dt('¡Hola {names:list}!'),
-    'nested.one': dt('Line {LINE} is empty', {}),
+    nested: {
+      greetings: dt('¡Hola {names:list}!'),
+      one: dt('Line {LINE} is empty', {}),
+    },
 
     jerseyNumber: dt('Tu número es {jersey:number}.', { number: { jersey: {} } }),
   }),
@@ -253,7 +254,6 @@ describe('#03 => translation.derived #2', () => {
         },
       ),
 
-      fdfd: '',
       inboxMessages: dt('Hola {name}, tienes {messages:plural}.', {
         plural: {
           messages: { one: '1 mensaje', other: '{?} mensajes', two: '2 mensajes' },
@@ -264,8 +264,10 @@ describe('#03 => translation.derived #2', () => {
         enum: { hobby: { runner: 'corredor', developer: 'desarrollador' } },
       }),
 
-      'nested.greetings': dt('¡Hola {names:list}!'),
-      'nested.one': dt('Line {LINE} is empty', {}),
+      nested: {
+        greetings: dt('¡Hola {names:list}!'),
+        one: dt('Line {LINE} is empty', {}),
+      },
 
       jerseyNumber: dt('Tu número es {jersey:number}.', { number: { jersey: {} } }),
     }),
@@ -402,7 +404,6 @@ describe('#05 => translation.fromMachine', () => {
         },
       ),
 
-      fdfd: '',
       inboxMessages: dt('Hola {name}, tienes {messages:plural}.', {
         plural: {
           messages: { one: '1 mensaje', other: '{?} mensajes', two: '2 mensajes' },
@@ -413,8 +414,10 @@ describe('#05 => translation.fromMachine', () => {
         enum: { hobby: { runner: 'corredor', developer: 'desarrollador' } },
       }),
 
-      'nested.greetings': dt('¡Hola {names:list}!'),
-      'nested.one': dt('Line {LINE} is empty', {}),
+      nested: {
+        greetings: dt('¡Hola {names:list}!'),
+        one: dt('Line {LINE} is empty', {}),
+      },
 
       jerseyNumber: dt('Tu número es {jersey:number}.', { number: { jersey: {} } }),
     }),

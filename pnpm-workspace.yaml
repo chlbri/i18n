@@ -1,6 +1,7 @@
 packages:
   - 'apps/*'
   - 'packages/i18n'
+  - 'packages/cli'
   - 'packages/__tests__/*'
 
 allowBuilds:

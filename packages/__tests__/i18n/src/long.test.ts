@@ -3793,7 +3793,7 @@ describe('Long', () => {
   const RANDOM_CASES = Array.from({ length: LEN }, (_, _index) => {
     const randomIndex = Math.floor(Math.random() * KEYS.length);
     const key = KEYS[randomIndex]!;
-    const locales = ['en', 'fr', 'es'] as const;
+    const locales = i18n.locales;
     const locale = locales[Math.floor(Math.random() * locales.length)]!;
     const index = `${_index + 1}`.padStart(Math.log10(LEN) + 1, '0');
     return [index, key, locale] as const;
@@ -3801,6 +3801,6 @@ describe('Long', () => {
 
   test.each(RANDOM_CASES)(`#%s => Account [ %s ] => '%s'`, (_, key, locale) => {
     const expected = (i18n.translations[locale] as any)[key];
-    expect(i18n.translate(key as any).to(locale)).toBe(expected);
+    expect((i18n.translate(key as any) as any).to(locale)).toBe(expected);
   });
 });

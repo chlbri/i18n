@@ -10,10 +10,10 @@ export const machine = create(
     hobby: dt('You chose {hobby:enum} as your hobby.', {
       enum: { hobby: { runner: 'runner', developer: 'developer' } },
     }),
-    'nested.greetings': dt('Hello {names:list}!', {
-      list: { names: { style: 'short' } },
-    }),
-    'nested.one': dt('Line {LINE} is empty'),
+    nested: {
+      greetings: dt('Hello {names:list}!', { list: { names: { style: 'short' } } }),
+      one: dt('Line {LINE} is empty'),
+    },
 
     jerseyNumber: dt('Your number is {jersey:number}.', {
       number: {
@@ -44,8 +44,10 @@ export const machine = create(
       enum: { hobby: { runner: 'corredor', developer: 'desarrollador' } },
     }),
 
-    'nested.greetings': dt('¡Hola {names:list}!'),
-    'nested.one': dt('La línea {LINE} está vacía'),
+    nested: {
+      greetings: dt('¡Hola {names:list}!'),
+      one: dt('La línea {LINE} está vacía'),
+    },
 
     jerseyNumber: dt('Tu número es {jersey:number}.', { number: { jersey: {} } }),
   }))

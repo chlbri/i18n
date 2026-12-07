@@ -267,6 +267,8 @@ export default defineConfig({
 
     projects: [
       'packages/__tests__/i18n/vite.config.ts',
+      'packages/__tests__/complex/vite.config.ts',
+      'packages/cli/vite.config.ts',
       'apps/tan-react/vite.config.ts',
     ],
   },

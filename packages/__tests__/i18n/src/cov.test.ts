@@ -15,7 +15,12 @@ describe('Coverage', () => {
 
   describe('#03 => Single key, multiples fallbacks', () => {
     const _config = createConfig({ hello: 'Hello' });
-    const { translations, keys, config } = create(_config, 'en', 'en-US', 'fr-FR');
+    const { translations, locales, config } = create(
+      _config,
+      'en',
+      'en-US',
+      'fr-FR',
+    );
 
     test('#03.01 => translations', () => {
       expect(translations).toEqual({
@@ -25,10 +30,10 @@ describe('Coverage', () => {
       });
     });
 
-    test('#03.02 => keys', () => {
+    test('#03.02 => locales', () => {
       const expected = ['en', 'en-US', 'fr-FR'];
-      expect(keys).toEqual(expect.arrayContaining(expected));
-      expect(expected).toEqual(expect.arrayContaining(keys));
+      expect(locales).toEqual(expect.arrayContaining(expected));
+      expect(expected).toEqual(expect.arrayContaining(locales));
     });
 
     test('#03.03 => config', () => {

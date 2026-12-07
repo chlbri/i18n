@@ -1,0 +1,24 @@
+{
+  "name": "complex-tests",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate:fixtures": "node scripts/generate-fixtures.mjs",
+    "generate": "node scripts/generate-fixtures.mjs && node scripts/generate-accountings.mjs && node ../../cli/lib/bin.js generate --cwd src",
+    "pretest": "vp run generate",
+    "p-q": "pretty-quick",
+    "posttest": "vp fmt",
+    "test:coverage": "vp test run",
+    "test": "vp run test:coverage --no-coverage",
+    "test:only": "vp run test",
+    "test:watch": "vp test"
+  },
+  "devDependencies": {
+    "@bemedev/dev-utils": "catalog:",
+    "@bemedev/i18n": "workspace:^",
+    "@bemedev/i18n-cli": "workspace:^",
+    "typescript": "7.0.2",
+    "vite-plus": "catalog:"
+  }
+}

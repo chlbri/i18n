@@ -1,0 +1,84 @@
+{
+  "name": "@bemedev/i18n-cli",
+  "version": "0.0.0",
+  "private": false,
+  "description": "CLI type generator for @bemedev/i18n, pre-computing recursive translation typings into a registry.",
+  "keywords": [
+    "bemedev",
+    "cli",
+    "i18n",
+    "internationalization",
+    "translation",
+    "typescript"
+  ],
+  "author": {
+    "name": "chlbri",
+    "email": "bri_lvi@icloud.com",
+    "url": "https://bemedev.vercel.app"
+  },
+  "maintainers": [
+    {
+      "email": "bri_lvi@icloud.com",
+      "name": "chlbri",
+      "url": "https://bemedev.vercel.app"
+    }
+  ],
+  "contributors": [
+    {
+      "email": "bri_lvi@icloud.com",
+      "name": "chlbri",
+      "url": "https://bemedev.vercel.app"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chlbri/i18n"
+  },
+  "homepage": "https://github.com/chlbri/i18n",
+  "license": "MIT",
+  "bin": {
+    "i18n-cli": "lib/bin.js"
+  },
+  "files": [
+    "lib",
+    "package.json"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "module": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./lib/index.js",
+      "types": "./lib/index.d.ts"
+    }
+  },
+  "scripts": {
+    "p-q": "pretty-quick",
+    "posttest": "vp fmt",
+    "pretest": "vp run pack",
+    "rm:lib": "vp dlx rimraf ./lib",
+    "test:coverage": "vp test run",
+    "test": "vp run test:coverage --no-coverage",
+    "test:only": "vp run test",
+    "test:watch": "vp test"
+  },
+  "dependencies": {
+    "cmd-ts": "catalog:",
+    "fast-glob": "catalog:",
+    "node-watch": "catalog:",
+    "ts-morph": "catalog:"
+  },
+  "devDependencies": {
+    "@bemedev/dev-utils": "catalog:",
+    "@types/node": "catalog:",
+    "typescript": "7.0.2",
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "@bemedev/i18n": "workspace:^"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

@@ -73,7 +73,7 @@ const msg = machine
     - provideTranslation(locale, value | define => value): chain new locale entries
     - translate(key, args?).to(locale?): lazy translator returning a string
     - translateWithLocale(locale, { key, args? }): direct translation function
-    - keys: string[] of known locales
+    - locales: string[] of known locales
     - translations: resolved map of locale ➜ messages
 
 ### Defining translations

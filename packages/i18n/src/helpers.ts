@@ -21,6 +21,27 @@ export const addFn = <Main extends Fn, const Tr extends object = object>(
   return out;
 };
 
+/**
+ * Resolves the arguments to forward to a nested node.
+ *
+ * When a whole object or array is translated, arguments are keyed by the full
+ * dot-path of each leaf (for example `{ 'nested.one': { LINE: 'x' } }`). A
+ * custom-message leaf therefore receives only its own slice, while a container
+ * forwards the whole map so deeper leaves can still be resolved.
+ */
+export const innerArgs = (translation: any, KEY: string, args?: any) => {
+  if (translation instanceof CustomMessage) return args?.[KEY];
+  if (typeof translation === 'object' && translation !== null) return args;
+  return {};
+};
+
+/**
+ * Translates a node of a recursive translation tree.
+ *
+ * Plain strings, {@linkcode CustomMessage} values, arrays and nested objects are
+ * all supported. Only strings and custom messages are considered leaves: the
+ * function returns a fully translated object or array for the other shapes.
+ */
 export function getTranslation(
   locale: string,
   translations: LanguageMessages,
@@ -40,18 +61,59 @@ export function getTranslation(
     return performSubstitution(locale, translate, argObj, args as any);
   }
 
+  if (Array.isArray(translation)) {
+    return translation.map((t, index) => {
+      const KEY = `${key}.[${index}]`;
+
+      return getTranslation(locale, translations, KEY, innerArgs(t, KEY, args));
+    });
+  }
+
+  const isObject = typeof translation === 'object' && translation !== null;
+  if (isObject) {
+    const obj: any = {};
+
+    for (const [k, t] of Object.entries(translation)) {
+      const KEY = `${key}.${k}`;
+      obj[k] = getTranslation(locale, translations, KEY, innerArgs(t, KEY, args));
+    }
+
+    return obj;
+  }
+
   return undefined;
 }
 
 /**
- * Retrieves a translation value from a nested language messages object by flattening it and accessing the specified key.
+ * Retrieves a translation value from a recursive messages object.
  *
- * @param obj - The language messages object to search in, typically a nested structure of translations.
- * @param key - The dot-separated key path to the desired translation (e.g., "section.subsection.key").
- * @returns The translation value associated with the key, or undefined if not found.
+ * Literal keys win over traversal, which keeps flat dot-separated keys working
+ * exactly like nested keys. Array elements are addressed with `.[index]`.
  */
-const getTranslationByKey = (obj: LanguageMessages, key: string) => {
-  return obj[key];
+const getTranslationByKey = (obj: LanguageMessages, key: string): any => {
+  if (obj != null && typeof obj === 'object' && key in obj) {
+    return (obj as any)[key];
+  }
+
+  const parts = key.split('.');
+  let current: any = obj;
+
+  for (const part of parts) {
+    if (current == null) return undefined;
+
+    if (Array.isArray(current)) {
+      const match = /^\[(\d+)\]$/.exec(part);
+      if (!match) return undefined;
+      current = current[Number(match[1])];
+      continue;
+    }
+
+    if (typeof current !== 'object') return undefined;
+    if (!(part in current)) return undefined;
+    current = current[part];
+  }
+
+  return current;
 };
 
 function performSubstitution(

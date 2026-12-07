@@ -27,6 +27,7 @@ test('types', () => {
     | 'inboxMessages'
     | 'hobby'
     | 'jerseyNumber'
+    | 'nested'
     | 'nested.greetings'
     | 'nested.one'
   >();
@@ -70,8 +71,8 @@ test('types', () => {
     TranslationFrom<typeof machine>
   >();
 
-  expectTypeOf(machine.keys).toEqualTypeOf<('en' | 'es-ES' | 'en-US')[]>();
-  expectTypeOf(machine.keys).toEqualTypeOf<KeysFrom<typeof machine>>();
+  expectTypeOf(machine.locales).toEqualTypeOf<('en' | 'es-ES' | 'en-US')[]>();
+  expectTypeOf(machine.locales).toEqualTypeOf<KeysFrom<typeof machine>>();
 
   expectTypeOf(machine.__key).toEqualTypeOf<'en' | 'es-ES' | 'en-US'>();
   expectTypeOf(machine.__key).toEqualTypeOf<KeyFrom<typeof machine>>();
