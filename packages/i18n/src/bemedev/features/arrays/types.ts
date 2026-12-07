@@ -1,7 +1,10 @@
 import type { UnionOmit, UnionToTuple } from '../../globals/types';
 
 /**
- * IndexesOfArray type - Auto-generated expression
+ * Recursively enumerates the numeric indexes of a tuple-like type into a union.
+ *
+ * @template | {@linkcode RuA} `T` - Tuple-like type whose indexes are collected.
+ * @template S - Accumulator holding the indexes gathered so far.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -31,12 +34,23 @@ export type IndexesOfArray<
 //   T extends readonly any[],
 // > = _DivideBy<N, T>['length'];
 
+/**
+ * Recursively appends `T` to the accumulator until it reaches length `N`.
+ *
+ * @template T - Element type repeated in the resulting tuple.
+ * @template N - Target tuple length.
+ * @template R - Accumulator holding the elements added so far.
+ */
 type _TupleOf<T, N extends number, R extends unknown[] = []> = R['length'] extends N
   ? R
   : _TupleOf<T, N, [...R, T]>;
 
 /**
- * TupleOf type - Auto-generated expression
+ * Produces a fixed-length tuple of `T` when `N` is a literal, or an unbounded
+ * array of `T` when `N` is `number`.
+ *
+ * @template T - Element type of the resulting tuple or array.
+ * @template N - Requested length; `number` yields a variable-length array.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -52,7 +66,9 @@ export type TupleOf<T = any, N extends number = number> = N extends N
   : never;
 
 /**
- * ReverseArray type - Auto-generated expression
+ * Reverses the order of the elements of each union member in a readonly tuple.
+ *
+ * @template | {@linkcode RuA} `T` - Tuple-like type to reverse, distributed over unions.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -70,7 +86,7 @@ export type ReverseArray<T extends RuA> = T extends any
   : never;
 
 /**
- * RuA type - Auto-generated expression
+ * Constraint for readonly arrays and tuples shared by the array helpers.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -82,7 +98,9 @@ export type ReverseArray<T extends RuA> = T extends any
 export type RuA = readonly unknown[];
 
 /**
- * AnyArray type - Auto-generated expression
+ * A mutable or readonly array of `T`.
+ *
+ * @template T - Element type accepted by the array.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -94,7 +112,13 @@ export type RuA = readonly unknown[];
 export type AnyArray<T = unknown> = ReadonlyArray<T> | T[];
 
 /**
- * _NArrayOmit type - Auto-generated expression
+ * Omits the keys `K` from each member of the element union of a tuple, retaining
+ * only the resulting object members.
+ *
+ * @template T - Tuple of object types whose element union is transformed.
+ * @template K - Keys to remove from every union member.
+ *
+ * @see -- type {@linkcode UnionOmit}
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -109,7 +133,11 @@ export type _NArrayOmit<
 > = Extract<UnionOmit<T[number], K>, object>;
 
 /**
- * NArrayOmit type - Auto-generated expression
+ * Converts the object union produced by type {@linkcode _NArrayOmit} into a tuple
+ * of its members.
+ *
+ * @template T - Tuple of object types whose elements are transformed.
+ * @template K - Keys to remove from every union member.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -124,7 +152,10 @@ export type NArrayOmit<
 > = _NArrayOmit<T, K> extends infer N extends object ? UnionToTuple<N> : never;
 
 /**
- * ExtractArray type - Auto-generated expression
+ * Collects, in their original order, the elements of `T` that are assignable to `U`.
+ *
+ * @template | {@linkcode AnyArray} `T` - Array or tuple to filter.
+ * @template U - Type that element types must extend to be kept.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -143,7 +174,11 @@ export type ExtractArray<T extends AnyArray, U> = T extends readonly [
   : [];
 
 /**
- * ExcludeArray type - Auto-generated expression
+ * Collects, in their original order, the elements of `T` that are not assignable
+ * to `U`.
+ *
+ * @template | {@linkcode AnyArray} `T` - Array or tuple to filter.
+ * @template U - Type that element types must not extend to be kept.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -162,7 +197,10 @@ export type ExcludeArray<T extends AnyArray, U> = T extends readonly [
   : [];
 
 /**
- * ReduceArray type - Auto-generated expression
+ * Collapses an array-like `T` to its element type, returning non-array types
+ * unchanged.
+ *
+ * @template T - Type to reduce.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -173,7 +211,10 @@ export type ExcludeArray<T extends AnyArray, U> = T extends readonly [
  */
 export type ReduceArray<T> = T extends AnyArray ? T[number] : T;
 /**
- * ReduceArrayS type - Auto-generated expression
+ * Collapses an array-like `T` to its first element type, returning non-array
+ * types unchanged.
+ *
+ * @template T - Type to reduce.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -185,7 +226,9 @@ export type ReduceArray<T> = T extends AnyArray ? T[number] : T;
 export type ReduceArrayS<T> = T extends AnyArray ? T[0] : T;
 
 /**
- * ReduceDeepArray type - Auto-generated expression
+ * Recursively collapses nested arrays in `T` down to the innermost element type.
+ *
+ * @template T - Possibly nested array type to reduce.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -198,7 +241,10 @@ export type ReduceDeepArray<T> =
   ReduceArray<T> extends AnyArray ? ReduceDeepArray<ReduceArray<T>> : ReduceArray<T>;
 
 /**
- * ToArray type - Auto-generated expression
+ * Normalizes `T` into an array type, wrapping non-array values with type
+ * {@linkcode AnyArray}.
+ *
+ * @template T - Value type to normalize.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -210,7 +256,10 @@ export type ReduceDeepArray<T> =
 export type ToArray<T> = T extends AnyArray ? T : AnyArray<T>;
 
 /**
- * RecursiveArrayOf type - Auto-generated expression
+ * A mutable or readonly array whose elements are `T` or further nested arrays
+ * of `T`.
+ *
+ * @template T - Leaf element type allowed at any nesting depth.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -223,10 +272,19 @@ export type RecursiveArrayOf<T> =
   | Array<_SingleOrRecursiveArrayOf<T>>
   | ReadonlyArray<_SingleOrRecursiveArrayOf<T>>;
 
+/**
+ * A leaf value of type `T` or a nested array built from type {@linkcode RecursiveArrayOf}.
+ *
+ * @template T - Leaf element type allowed at any nesting depth.
+ */
 type _SingleOrRecursiveArrayOf<T> = T | RecursiveArrayOf<T>;
 
 /**
- * Permutations type - Auto-generated expression
+ * Enumerates every ordering of the elements of a readonly tuple as a union of
+ * tuples.
+ *
+ * @template | {@linkcode RuA} `T` - Tuple whose elements are permuted.
+ * @template I - Indexes currently available for selecting the next element.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.

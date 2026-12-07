@@ -6,7 +6,11 @@ import { generator as handler } from '../core/generator';
 /**
  * CLI command: `i18n-cli generate`
  *
- * One-shot generation of `i18n.gen.ts` from every discovered `*.i18n.ts` file.
+ * One-shot generation of `i18n.gen.ts` from every discovered `*.i18n.ts` file,
+ * pre-computing translation typings into the @bemedev/i18n registry.
+ *
+ * Discovery defaults to {@linkcode I18N_GLOB}; generation is delegated to
+ * {@linkcode handler}.
  *
  * @example
  * ```bash

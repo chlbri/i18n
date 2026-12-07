@@ -8,14 +8,17 @@ export type Metadata = {
   params: Record<string, string>;
   /** `path -> translated value type`. */
   values: Record<string, string>;
-  /** Partial locale shape accepted by `provideTranslation`. */
+  /** Partial locale shape accepted by {@linkcode provideTranslation}. */
   translation: string;
 };
 
 /** Accumulator shared by the recursive walk. */
 type Accumulator = {
+  /** Addressable paths discovered so far. */
   paths: Set<string>;
+  /** Parameter object types keyed by path. */
   params: Map<string, string>;
+  /** Translated value types keyed by path. */
   values: Map<string, string>;
 };
 
@@ -151,7 +154,7 @@ const paramsFor = (
 /**
  * Registers a node path in the accumulator.
  *
- * @param accumulator - Shared accumulator.
+ * @param accumulator - Shared accumulator of type {@linkcode Accumulator}.
  * @param path - Node path, empty for the root.
  * @param valueType - Translated value type.
  * @param paramsType - Parameter object type, when the node takes arguments.
@@ -174,9 +177,10 @@ const register = (
  *
  * @param value - Current node.
  * @param path - Current path, empty at the root.
- * @param accumulator - Shared accumulator.
+ * @param accumulator - Shared accumulator of type {@linkcode Accumulator}.
  *
- * @returns The translated and locale value types of the current node.
+ * @returns Type {@linkcode WalkResult} with the translated and locale value
+ *   types of the current node.
  */
 const walk = (
   value: unknown,
@@ -235,7 +239,7 @@ const walk = (
  *
  * @param config - Statically evaluated translation tree.
  *
- * @returns The metadata consumed by the emitter and the registry.
+ * @returns Type {@linkcode Metadata} consumed by the emitter and the registry.
  */
 export const buildMetadata = (config: Record<string, unknown>): Metadata => {
   const accumulator: Accumulator = {

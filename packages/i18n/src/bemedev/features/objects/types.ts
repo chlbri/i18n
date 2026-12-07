@@ -3,17 +3,11 @@ import type { Keys, NotUndefined, Primitive } from '../common/types';
 import { AddString } from '../strings/types';
 
 /**
- * A type that represents a true object, which is an object that does not have
- * any iterable properties or the `SymbolConstructor` property.
+ * Plain object built on type {@linkcode Ru} that excludes iterable objects and
+ * values carrying the {@linkcode SymbolConstructor} property.
  *
- * @remarks This type is useful to ensure that the object is a plain object
- * without any special properties.
- *
- * @see {@linkcode Ru} for a utility type that represents a true object.
- * @see {@linkcode SymbolConstructor} for the symbol constructor type.
- */
-/**
- * TrueObject type - Auto-generated expression
+ * @remarks Useful when a record must have no iterable or symbol-constructor
+ * special members.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -29,10 +23,7 @@ export type TrueObject = Ru & {
 };
 
 /**
- * Alias of {@linkcode TrueObject}
- */
-/**
- * To type - Auto-generated expression
+ * Short alias for type {@linkcode TrueObject}
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -44,7 +35,10 @@ export type TrueObject = Ru & {
 export type To = TrueObject;
 
 /**
- * NOmit type - Auto-generated expression
+ * Removes the keys `K` from `T`.
+ *
+ * @template T - Object whose keys are removed.
+ * @template K - Keys to remove from `T`.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -56,7 +50,10 @@ export type To = TrueObject;
 export type NOmit<T, K extends keyof T> = Omit<T, K>;
 
 /**
- * DeepOmit type - Auto-generated expression
+ * Recursively removes the keys `K` from `T`, leaving callable properties intact.
+ *
+ * @template T - Object whose nested keys are removed.
+ * @template | {@linkcode Keys} `K` - Keys to remove at every level.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -74,7 +71,9 @@ export type DeepOmit<T, K extends Keys> = {
 };
 
 /**
- * ReverseMap type - Auto-generated expression
+ * Swaps the keys and key-valued entries of a map.
+ *
+ * @template T - Map whose string keys and values are exchanged.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -88,7 +87,10 @@ export type ReverseMap<T extends Record<Keys, Keys>> = {
 };
 
 /**
- * DeepReadonly type - Auto-generated expression
+ * Recursively marks the properties of `T` as readonly, leaving types of
+ * {@linkcode Primitive} and callables untouched.
+ *
+ * @template T - Value whose nested properties are made readonly.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -108,7 +110,10 @@ export type DeepReadonly<T> = T extends Primitive
     };
 
 /**
- * DeepPartial type - Auto-generated expression
+ * Recursively makes the properties of `T` optional, leaving types of
+ * {@linkcode Primitive} and callables untouched.
+ *
+ * @template T - Value whose nested properties are made optional.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -128,7 +133,10 @@ export type DeepPartial<T> = T extends Primitive
     };
 
 /**
- * DeepRequired type - Auto-generated expression
+ * Recursively makes the properties of `T` required, removing `undefined` via
+ * type {@linkcode NotUndefined}.
+ *
+ * @template T - Object or `undefined` whose nested properties are made required.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -146,7 +154,9 @@ export type DeepRequired<T extends object | undefined> = NotUndefined<{
 }>;
 
 /**
- * NotReadonly type - Auto-generated expression
+ * Removes the `readonly` modifier from every property of `T`.
+ *
+ * @template T - Object whose top-level properties are made mutable.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -160,7 +170,9 @@ export type NotReadonly<T extends object> = {
 };
 
 /**
- * DeepNotReadonly type - Auto-generated expression
+ * Recursively removes the `readonly` modifier from the properties of `T`.
+ *
+ * @template T - Object whose nested properties are made mutable.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -200,7 +212,10 @@ export type DeepNotReadonly<T extends object> = {
 // };
 
 /**
- * ValuesOf type - Auto-generated expression
+ * Extracts the property values of `T` that extend `U`.
+ *
+ * @template T - Object whose property values are collected.
+ * @template U - Type used to narrow the collected values.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -211,7 +226,9 @@ export type DeepNotReadonly<T extends object> = {
  */
 export type ValuesOf<T, U = any> = Extract<T[keyof T], U>;
 /**
- * ObjectValuesOf type - Auto-generated expression
+ * Extracts the object-valued properties of `T`, excluding arrays.
+ *
+ * @template T - Object whose property values are collected.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -223,7 +240,9 @@ export type ValuesOf<T, U = any> = Extract<T[keyof T], U>;
 export type ObjectValuesOf<T> = Exclude<Extract<ValuesOf<T>, object>, Array<any>>;
 
 /**
- * ExpressO type - Auto-generated expression
+ * Expands a mapped object type `T` into an explicit object shape.
+ *
+ * @template T - Object type to expand.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -237,7 +256,9 @@ export type ExpressO<T extends object> = {
 };
 
 /**
- * DeepExpressO type - Auto-generated expression
+ * Recursively expands nested mapped object types into explicit shapes.
+ *
+ * @template T - Object type whose nested levels are expanded.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -253,6 +274,12 @@ export type DeepExpressO<T extends object> =
       }
     : never;
 
+/**
+ * Makes the optional properties of `T` required while still allowing `undefined`,
+ * then intersects them with the already-required properties.
+ *
+ * @template T - Object whose optional properties are normalized.
+ */
 type _RequiredLow<T extends object> =
   Required<SubTypeLow<T, undefined>> extends infer P
     ? {
@@ -261,7 +288,9 @@ type _RequiredLow<T extends object> =
     : never;
 
 /**
- * RequiredLow type - Auto-generated expression
+ * Expands type {@linkcode _RequiredLow} into an explicit object shape.
+ *
+ * @template T - Object whose normalized properties are expanded.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -273,7 +302,9 @@ type _RequiredLow<T extends object> =
 export type RequiredLow<T extends object> = ExpressO<_RequiredLow<T>>;
 
 /**
- * DeepRequiredLow type - Auto-generated expression
+ * Recursively applies type {@linkcode RequiredLow} to the nested objects of `T`.
+ *
+ * @template T - Object whose nested levels are normalized.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -292,7 +323,10 @@ export type DeepRequiredLow<T extends object> =
     : never;
 
 /**
- * Require type - Auto-generated expression
+ * Makes only the selected keys `K` of `T` required.
+ *
+ * @template T - Object to modify.
+ * @template K - Keys whose properties become required.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -304,7 +338,11 @@ export type DeepRequiredLow<T extends object> =
 export type Require<T, K extends keyof T> = NOmit<T, K> & Required<Pick<T, K>>;
 
 /**
- * RequiredBy type - Auto-generated expression
+ * Makes the properties of `T` selected by type {@linkcode PickBy} required while
+ * keeping the remaining properties from {@linkcode PickNotBy} as-is.
+ *
+ * @template T - Object to modify.
+ * @template U - Type selecting the properties that become required.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -316,7 +354,10 @@ export type Require<T, K extends keyof T> = NOmit<T, K> & Required<Pick<T, K>>;
 export type RequiredBy<T, U> = Required<PickBy<T, U>> & PickNotBy<T, U>;
 
 /**
- * Prop type - Auto-generated expression
+ * Reads the property `K` of `T`, resolving to `never` when the key is absent.
+ *
+ * @template T - Object to read from.
+ * @template K - Key whose value is resolved.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -328,7 +369,10 @@ export type RequiredBy<T, U> = Required<PickBy<T, U>> & PickNotBy<T, U>;
 export type Prop<T, K> = K extends keyof T ? T[K] : never;
 
 /**
- * PickNoInfer type - Auto-generated expression
+ * Picks from `T` the keys that match `S` without using `T` to infer `S`.
+ *
+ * @template T - Object to pick from.
+ * @template S - Keys, or key union, to keep.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -340,7 +384,11 @@ export type Prop<T, K> = K extends keyof T ? T[K] : never;
 export type PickNoInfer<T, S> = Pick<T, Extract<keyof T, S>>;
 
 /**
- * PickBy type - Auto-generated expression
+ * Keeps only properties of `T` whose values extend `U`, narrowing those values
+ * to `U`.
+ *
+ * @template T - Object to filter.
+ * @template U - Type that property values must extend.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -354,7 +402,10 @@ export type PickBy<T, U> = {
 };
 
 /**
- * PickKeysBy type - Auto-generated expression
+ * Collects the keys selected from `T` by type {@linkcode PickBy}.
+ *
+ * @template T - Object to inspect.
+ * @template U - Type that property values must extend.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -366,7 +417,11 @@ export type PickBy<T, U> = {
 export type PickKeysBy<T, U> = keyof PickBy<T, U>;
 
 /**
- * PickNotBy type - Auto-generated expression
+ * Keeps only properties of `T` whose values do not extend `U`, removing `U`
+ * from their types.
+ *
+ * @template T - Object to filter.
+ * @template U - Type that property values must not extend.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -380,7 +435,10 @@ export type PickNotBy<T, U> = {
 };
 
 /**
- * PickKeysNotBy type - Auto-generated expression
+ * Collects the keys selected from `T` by type {@linkcode PickNotBy}.
+ *
+ * @template T - Object to inspect.
+ * @template U - Type that property values must not extend.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -392,7 +450,11 @@ export type PickNotBy<T, U> = {
 export type PickKeysNotBy<T, U> = keyof PickNotBy<T, U>;
 
 /**
- * OnPropChangedMethods type - Auto-generated expression
+ * Augments `T` with `on<Key>Changed` registration methods for its function-valued
+ * properties, with names formed by type {@linkcode AddString}.
+ *
+ * @template T - Object whose function properties receive change hooks.
+ * @template I - Subset of keys of `T` eligible for hooks.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -412,7 +474,9 @@ export type OnPropChangedMethods<T, I extends keyof T = keyof T> = T & {
 };
 
 /**
- * PartialUndefiny type - Auto-generated expression
+ * Makes only the properties of `T` that allow `undefined` optional.
+ *
+ * @template T - Object to modify.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -425,7 +489,9 @@ export type PartialUndefiny<T> = PickNotBy<T, undefined> &
   Partial<PickBy<T, undefined>>;
 
 /**
- * Nullify type - Auto-generated expression
+ * Makes only the properties of `T` that allow `null` optional.
+ *
+ * @template T - Object to modify.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -436,18 +502,36 @@ export type PartialUndefiny<T> = PickNotBy<T, undefined> &
  */
 export type Nullify<T> = PickNotBy<T, null> & Partial<PickBy<T, null>>;
 
+/**
+ * Recursively removes the keys `O` from `T`, preserving the remaining property
+ * structure.
+ *
+ * @template T - Object whose nested keys are removed.
+ * @template O - Keys to remove at every level.
+ */
 type _OmitWithoutPartial<T, O extends string> = {
   [key in keyof Omit<T, O>]: O extends keyof T[key]
     ? _OmitWithoutPartial<T[key], O>
     : T[key];
 };
 
+/**
+ * Applies recursive omission via type {@linkcode _OmitWithoutPartial}, then makes
+ * nullable and undefined properties optional.
+ *
+ * @template T - Object to transform.
+ * @template O - Keys to remove at every level.
+ */
 type _OmitWithPartial<T, O extends string> = PartialUndefiny<
   Nullify<_OmitWithoutPartial<T, O>>
 >;
 
 /**
- * OmitRecursive type - Auto-generated expression
+ * Reconstructs `T` after recursive omission, mapping each property through type
+ * {@linkcode _OmitWithPartial}.
+ *
+ * @template T - Object whose nested keys are removed.
+ * @template O - Keys to remove at every level.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -461,7 +545,9 @@ export type OmitRecursive<T, O extends string> = {
 };
 
 /**
- * Unionize type - Auto-generated expression
+ * Converts an object type into a union of single-key objects.
+ *
+ * @template T - Object whose properties become union members.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -474,17 +560,39 @@ export type Unionize<T extends Record<string, any>> = {
   [P in keyof T]: { [Q in P]: T[P] };
 }[keyof T];
 
+/**
+ * Keeps `T` intact when nested children are included, otherwise removes the
+ * designated children key.
+ *
+ * @template T - Object to keep or strip.
+ * @template _omit - Children key removed from `T`.
+ * @template _withChildren - Whether the children key should be preserved.
+ */
 type WithChildren<
   T,
   _omit extends string,
   _withChildren extends boolean = false,
 > = _withChildren extends true ? T : Omit<T, _omit>;
 
+/**
+ * Replaces an empty path `S` with the fallback key `D`.
+ *
+ * @template S - Accumulated path, possibly empty.
+ * @template D - Fallback key used for the root level.
+ */
 type DefaultK<S extends string, D extends string> = S extends '' ? D : S;
 
 // #region type _FlatMapByKey
 /**
- * _FlatMapByKey type - Auto-generated expression
+ * Flattens nested objects found under the `_omit` key of `T` into a map keyed by
+ * delimiter-joined paths, optionally preserving the parent object.
+ *
+ * @template T - Object whose nested children are flattened.
+ * @template _omit - Key holding the nested children to traverse.
+ * @template _withChildren - Whether to keep the children key in each entry.
+ * @template Delimiter - Separator inserted between path segments.
+ * @template Keys - Accumulated path for the current recursion.
+ * @template K - Child key currently being visited.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -528,24 +636,55 @@ export type _FlatMapByKey<
     };
 
 // #region SubTypes
+/**
+ * Maps each key of `Base` to itself when its value extends `Condition`, and to
+ * `never` otherwise.
+ *
+ * @template Base - Object whose keys are classified.
+ * @template Condition - Type used to classify property values.
+ */
 type FilterFlags<Base, Condition> = {
   [Key in keyof Base]: Base[Key] extends Condition ? Key : never;
 };
 
+/**
+ * Maps each key of `Base` to `never` when its value extends `Condition`, and to
+ * itself otherwise.
+ *
+ * @template Base - Object whose keys are classified.
+ * @template Condition - Type used to classify property values.
+ */
 type NotFilterFlags<Base, Condition> = {
   [Key in keyof Base]: Base[Key] extends Condition ? never : Key;
 };
 
+/**
+ * Low-assignability counterpart of type {@linkcode FilterFlags}: a key is kept
+ * when `Condition` extends its value type.
+ *
+ * @template Base - Object whose keys are classified.
+ * @template Condition - Type that property values must accommodate.
+ */
 type FilterFlagsLow<Base, Condition> = {
   [Key in keyof Base]: Condition extends Base[Key] ? Key : never;
 };
 
+/**
+ * Low-assignability counterpart of type {@linkcode NotFilterFlags}: a key is
+ * dropped when `Condition` extends its value type.
+ *
+ * @template Base - Object whose keys are classified.
+ * @template Condition - Type that property values must accommodate.
+ */
 type NotFilterFlagsLow<Base, Condition> = {
   [Key in keyof Base]: Condition extends Base[Key] ? never : Key;
 };
 
 /**
- * AllowedNames type - Auto-generated expression
+ * Keys of `Base` whose values extend `Condition`.
+ *
+ * @template Base - Object whose property names are collected.
+ * @template Condition - Type that selected values must extend.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -557,7 +696,10 @@ type NotFilterFlagsLow<Base, Condition> = {
 export type AllowedNames<Base, Condition> = FilterFlags<Base, Condition>[keyof Base];
 
 /**
- * NotAllowedNames type - Auto-generated expression
+ * Keys of `Base` whose values do not extend `Condition`.
+ *
+ * @template Base - Object whose property names are collected.
+ * @template Condition - Type that excluded values must not extend.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -572,7 +714,11 @@ export type NotAllowedNames<Base, Condition> = NotFilterFlags<
 >[keyof Base];
 
 /**
- * AllowedNamesLow type - Auto-generated expression
+ * Keys of `Base` whose values are supertypes of `Condition`, collected through
+ * type {@linkcode FilterFlagsLow}.
+ *
+ * @template Base - Object whose property names are collected.
+ * @template Condition - Type that selected values must accommodate.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -587,7 +733,11 @@ export type AllowedNamesLow<Base, Condition> = FilterFlagsLow<
 >[keyof Base];
 
 /**
- * NotAllowedNamesLow type - Auto-generated expression
+ * Keys of `Base` whose values are not supertypes of `Condition`, collected
+ * through type {@linkcode NotFilterFlagsLow}.
+ *
+ * @template Base - Object whose property names are collected.
+ * @template Condition - Type that excluded values must not accommodate.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -602,7 +752,10 @@ export type NotAllowedNamesLow<Base, Condition> = NotFilterFlagsLow<
 >[keyof Base];
 
 /**
- * SubType type - Auto-generated expression
+ * Picks from `Base` the properties whose values extend `Condition`.
+ *
+ * @template Base - Object to narrow.
+ * @template Condition - Type that selected values must extend.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -617,7 +770,11 @@ export type SubType<Base extends object, Condition> = Pick<
 >;
 
 /**
- * DeepSubType type - Auto-generated expression
+ * Recursively picks properties of `Base` whose values extend `Condition`,
+ * including nested objects.
+ *
+ * @template Base - Object to narrow at every level.
+ * @template Condition - Type that selected values must extend.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -633,7 +790,10 @@ export type DeepSubType<Base extends object, Condition> = {
 };
 
 /**
- * NotSubType type - Auto-generated expression
+ * Picks from `Base` the properties whose values do not extend `Condition`.
+ *
+ * @template Base - Object to narrow.
+ * @template Condition - Type that excluded values must not extend.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -648,7 +808,11 @@ export type NotSubType<Base extends object, Condition> = Pick<
 >;
 
 /**
- * DeepNotSubType type - Auto-generated expression
+ * Recursively picks properties of `Base` whose values do not extend `Condition`,
+ * including nested objects.
+ *
+ * @template Base - Object to narrow at every level.
+ * @template Condition - Type that excluded values must not extend.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -664,7 +828,10 @@ export type DeepNotSubType<Base extends object, Condition> = {
 };
 
 /**
- * SubTypeLow type - Auto-generated expression
+ * Picks from `Base` the properties whose values are supertypes of `Condition`.
+ *
+ * @template Base - Object to narrow.
+ * @template Condition - Type that selected values must accommodate.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -679,7 +846,10 @@ export type SubTypeLow<Base extends object, Condition> = Pick<
 >;
 
 /**
- * NotSubTypeLow type - Auto-generated expression
+ * Picks from `Base` the properties whose values are not supertypes of `Condition`.
+ *
+ * @template Base - Object to narrow.
+ * @template Condition - Type that excluded values must not accommodate.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -695,12 +865,19 @@ export type NotSubTypeLow<Base extends object, Condition> = Pick<
 
 // #endregion
 
+/**
+ * Recursive index-signature shape underlying type {@linkcode DeepNever}.
+ */
 interface _Never {
+  /**
+   * Never-valued entry assigned to every key of type {@linkcode Keys}.
+   */
   [key: Keys]: DeepNever;
 }
 
 /**
- * DeepNever type - Auto-generated expression
+ * Marker type built from interface {@linkcode _Never} used to exclude never-like
+ * properties from other types.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -712,7 +889,7 @@ interface _Never {
 export type DeepNever = never | _Never;
 
 /**
- * Dn type - Auto-generated expression
+ * Short alias for type {@linkcode DeepNever}.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -724,7 +901,9 @@ export type DeepNever = never | _Never;
 export type Dn = DeepNever;
 
 /**
- * Neverify type - Auto-generated expression
+ * Drops `T` when it matches type {@linkcode DeepNever}; otherwise returns `T`.
+ *
+ * @template T - Type to filter.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -736,7 +915,7 @@ export type Dn = DeepNever;
 export type Neverify<T> = T extends DeepNever ? never : T;
 
 /**
- * Ru type - Auto-generated expression
+ * Record with keys of type {@linkcode Keys} and unknown values.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -748,7 +927,7 @@ export type Neverify<T> = T extends DeepNever ? never : T;
 export type Ru = Record<Keys, unknown>;
 
 /**
- * Rn type - Auto-generated expression
+ * Record with keys of type {@linkcode Keys} and `never` values.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -760,7 +939,7 @@ export type Ru = Record<Keys, unknown>;
 export type Rn = Record<Keys, never>;
 
 /**
- * Ra type - Auto-generated expression
+ * Record with keys of type {@linkcode Keys} and `any` values.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -817,17 +996,7 @@ type RecursiveObjectKeys<T, Schema> = {
  * type Invalid = NoExtraKeys<{ name: 'test'; extra: true }, MySchema>;
  * ```
  *
- * @see {@linkcode NoExtraKeysStrict} for a stricter version that requires exact match.
- */
-/**
- * NoExtraKeys type - Auto-generated expression
- *
- * ⚠️ WARNING: This expression is auto-generated and should not be modified.
- * Any manual changes will be overwritten during the next generation.
- *
- * @generated
- * @readonly
- * @author chlbri (bri_lvi@icloud.com)
+ * @see -- type {@linkcode NoExtraKeysStrict} for a stricter version that requires exact match.
  */
 export type NoExtraKeys<T, Schema> = T & {
   [K in Exclude<keyof T, keyof Schema>]: never;
@@ -860,20 +1029,10 @@ export type NoExtraKeys<T, Schema> = T & {
  * type Strict = NoExtraKeysStrict<{ name: 'test'; value: 1 }, MySchema>;
  * ```
  */
-/**
- * NoExtraKeysStrict type - Auto-generated expression
- *
- * ⚠️ WARNING: This expression is auto-generated and should not be modified.
- * Any manual changes will be overwritten during the next generation.
- *
- * @generated
- * @readonly
- * @author chlbri (bri_lvi@icloud.com)
- */
 export type NoExtraKeysStrict<T extends Schema, Schema> = NoExtraKeys<T, Schema>;
 
 /**
- * StateValue type - Auto-generated expression
+ * Leaf string state identifier or a nested map of type {@linkcode StateValueMap}.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -885,7 +1044,8 @@ export type NoExtraKeysStrict<T extends Schema, Schema> = NoExtraKeys<T, Schema>
 export type StateValue = string | StateValueMap;
 
 /**
- * StateValueMap interface - Auto-generated expression
+ * Map of string keys to values of type {@linkcode StateValue}, allowing nested
+ * state trees.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -901,7 +1061,9 @@ export interface StateValueMap {
 // #endregion NoExtraKeys
 
 /**
- * Identitfy type - Auto-generated expression
+ * Adds a string `__id` brand to object `T`, leaving other types unchanged.
+ *
+ * @template T - Type to brand when it is an object.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.

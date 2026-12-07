@@ -9,8 +9,9 @@ import { generator, type GeneratorOptions } from '../core/generator';
 /**
  * CLI command: `i18n-cli watch`
  *
- * Watches `*.i18n.ts` files and regenerates `i18n.gen.ts` on every change.
- * Regenerations are serialized and debounced by `node-watch`.
+ * Watches `*.i18n.ts` files and regenerates `i18n.gen.ts` on every change via
+ * {@linkcode generator}. Regenerations are serialized and debounced by
+ * `node-watch`.
  *
  * @example
  * ```bash
@@ -53,6 +54,15 @@ export const watch = command({
         'Directory the glob is applied to (defaults to the current directory)',
     }),
   },
+
+  /**
+   * Generates once on startup, then regenerates on each detected file change.
+   *
+   * @param options - CLI options of type {@linkcode GeneratorOptions}, forwarded
+   *   to {@linkcode generator}.
+   *
+   * @returns The watcher started by {@linkcode nodeWatch}.
+   */
   handler: async (options: GeneratorOptions) => {
     await generator(options);
 
@@ -61,6 +71,18 @@ export const watch = command({
      * output file.
      */
     let queue: Promise<unknown> = Promise.resolve();
+
+    /**
+     * Appends a regeneration task to the queue.
+     *
+     * Failures are logged and swallowed so one broken change cannot block later
+     * regenerations.
+     *
+     * @param task - Regeneration task to append, normally a call to
+     *   {@linkcode generator}.
+     *
+     * @returns The pending queue, settling after `task` has run.
+     */
     const enqueue = (task: () => Promise<unknown>) => {
       queue = queue.then(task).catch(error => {
         console.error('[i18n-cli] Generation failed:', error);

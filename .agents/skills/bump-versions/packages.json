@@ -1,1 +1,1 @@
-{ "packages": ["packages/i18n"] }
+{ "packages": ["packages/i18n", "packages/cli"] }

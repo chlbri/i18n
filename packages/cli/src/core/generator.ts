@@ -35,9 +35,12 @@ export type GeneratorOptions = {
  * Generation is hermetic (no runtime imports) and deterministic (entries are
  * sorted by name).
  *
- * @param options - Generator options.
+ * @param options - Generator options of type {@linkcode GeneratorOptions}.
  *
  * @returns The generated content when `dryRun` is enabled, otherwise `void`.
+ *
+ * @see {@linkcode extractMachines}, {@linkcode buildMetadata},
+ *   {@linkcode emitRegistry}
  */
 export const generator = async (
   options: GeneratorOptions,

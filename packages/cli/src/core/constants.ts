@@ -4,7 +4,7 @@ export const BIN = 'i18n-cli';
 /** Default output file name for the generated registry declarations. */
 export const DEFAULT_OUTPUT = 'i18n.gen.ts';
 
-/** Library whose `Register` interface is augmented by the generated file. */
+/** Library whose interface {@linkcode Register} is augmented by the generated file. */
 export const LIB = '@bemedev/i18n';
 
 /** Default glob matching i18n machine source files. */

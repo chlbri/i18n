@@ -7,7 +7,7 @@
  */
 export const CUSTOM_MESSAGE = Symbol.for('@bemedev/i18n.cli.custom');
 
-/** Plain, serialisable representation of a `CustomMessage`. */
+/** Plain, serialisable representation of class {@linkcode CustomMessage}. */
 export type CustomMessageValue = {
   [CUSTOM_MESSAGE]: true;
   /** The message template, e.g. `'Hello {name}'`. */
@@ -17,7 +17,7 @@ export type CustomMessageValue = {
 };
 
 /**
- * Checks whether an evaluated value is a {@linkcode CustomMessageValue}.
+ * Checks whether an evaluated value is type {@linkcode CustomMessageValue}.
  *
  * @param value - Evaluated value to test.
  *
@@ -59,7 +59,11 @@ const TRANSPARENT_KINDS = new Set([
  *
  * @returns The evaluated value.
  *
- * @throws Error when the node cannot be evaluated statically.
+ * @throws type {@linkcode Error} when the node cannot be evaluated statically.
+ *
+ * @see {@linkcode TRANSPARENT_KINDS}, {@linkcode evaluateObject},
+ *   {@linkcode evaluateFunction}, {@linkcode evaluateBlock},
+ *   {@linkcode evaluateCall}, {@linkcode resolveReference}
  */
 export const evaluateNode = (node: any, context: EvalContext): any => {
   if (!node) return undefined;

@@ -5,7 +5,7 @@ import type { Metadata } from './metadata';
 export type EmittedEntry = {
   /** Machine name used as the registry key. */
   name: string;
-  /** Pre-computed metadata. */
+  /** Pre-computed type {@linkcode Metadata}. */
   meta: Metadata;
 };
 
@@ -22,10 +22,12 @@ const quote = (value: string) =>
 /**
  * Formats a record as an indented TypeScript object type.
  *
- * @param record - Path to type mapping.
+ * @param record - Path-to-type mapping of type {@linkcode Record}.
  * @param indent - Indentation level of the closing brace.
  *
  * @returns A TypeScript object type.
+ *
+ * @see {@linkcode quote}
  */
 const emitRecord = (record: Record<string, string>, indent: number): string => {
   const entries = Object.entries(record);
@@ -42,11 +44,14 @@ const emitRecord = (record: Record<string, string>, indent: number): string => {
 };
 
 /**
- * Emits the `Register` interface entry of one machine.
+ * Emits the interface {@linkcode Register} entry of one machine.
  *
- * @param entry - Machine name and metadata.
+ * @param entry - Entry of type {@linkcode EmittedEntry}, holding the machine name
+ *   and metadata.
  *
  * @returns A formatted interface entry.
+ *
+ * @see {@linkcode emitRecord}
  */
 export const emitEntry = ({ name, meta }: EmittedEntry): string => {
   const paths =
@@ -65,9 +70,12 @@ export const emitEntry = ({ name, meta }: EmittedEntry): string => {
 /**
  * Emits the full `i18n.gen.ts` module augmentation.
  *
- * @param entries - Registry entries, already sorted and deduplicated.
+ * @param entries - Registry entries of type {@linkcode EmittedEntry}, already
+ *   sorted and deduplicated.
  *
  * @returns The generated file content.
+ *
+ * @see {@linkcode emitEntry}
  */
 export const emitRegistry = (entries: EmittedEntry[]): string => {
   const body = entries.map(emitEntry).join('\n\n');

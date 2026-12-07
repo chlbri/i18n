@@ -1,5 +1,8 @@
 /**
- * PromisifyMethod type - Auto-generated expression
+ * Wraps a function type {@linkcode T} so that its result is wrapped in a promise,
+ * leaving already asynchronous functions unchanged.
+ *
+ * @template T - The callable type to promisify.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -15,7 +18,10 @@ export type PromisifyMethod<T> = T extends (...args: infer P) => infer R
   : never;
 
 /**
- * PromisifyObject type - Auto-generated expression
+ * Augments an object with `Async`-suffixed counterparts of its methods, each
+ * produced by type {@linkcode PromisifyMethod}.
+ *
+ * @template T - The object whose methods should receive async variants.
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.

@@ -2,12 +2,34 @@ import type { Fn } from './bemedev/globals/types';
 import { CustomMessage } from './message';
 import type { DefineTransition_F, LanguageMessages, ParamOptions } from './types';
 
+/**
+ * Creates a message leaf with formatting options for a translation config.
+ *
+ * @param args - The message string followed by its optional formatting options.
+ * @returns A new class {@linkcode CustomMessage} holding the message and its options.
+ * @see type {@linkcode DefineTransition_F}
+ */
 export const defineTranslation: DefineTransition_F = (...args) => {
   return new CustomMessage<any, any>(args[0], args[1] || {});
 };
 
+/**
+ * Adds extra properties to a function while preserving its call signature.
+ *
+ * @template Main - Base function type, extending type {@linkcode Fn}.
+ * @template Tr - Object type holding the extra properties.
+ */
 export type FnBasic<Main extends Fn, Tr extends object> = Tr & Main;
 
+/**
+ * Attaches extension properties to a function without replacing it.
+ *
+ * @template Main - Base function type to extend.
+ * @template Tr - Shape of the attached properties.
+ * @param main - Function to extend.
+ * @param extensions - Optional properties to assign to the function.
+ * @returns The original function, typed as type {@linkcode FnBasic}.
+ */
 export const addFn = <Main extends Fn, const Tr extends object = object>(
   main: Main,
   extensions?: Tr,
@@ -26,8 +48,13 @@ export const addFn = <Main extends Fn, const Tr extends object = object>(
  *
  * When a whole object or array is translated, arguments are keyed by the full
  * dot-path of each leaf (for example `{ 'nested.one': { LINE: 'x' } }`). A
- * custom-message leaf therefore receives only its own slice, while a container
- * forwards the whole map so deeper leaves can still be resolved.
+ * class {@linkcode CustomMessage} leaf therefore receives only its own slice,
+ * while a container forwards the whole map so deeper leaves can be resolved.
+ *
+ * @param translation - The node being translated.
+ * @param KEY - Dot-path of that node.
+ * @param args - Arguments keyed by the full path of each leaf.
+ * @returns The arguments to forward, or an empty object for leaves.
  */
 export const innerArgs = (translation: any, KEY: string, args?: any) => {
   if (translation instanceof CustomMessage) return args?.[KEY];
@@ -38,9 +65,15 @@ export const innerArgs = (translation: any, KEY: string, args?: any) => {
 /**
  * Translates a node of a recursive translation tree.
  *
- * Plain strings, {@linkcode CustomMessage} values, arrays and nested objects are
+ * Plain strings, class {@linkcode CustomMessage} values, arrays and nested objects are
  * all supported. Only strings and custom messages are considered leaves: the
  * function returns a fully translated object or array for the other shapes.
+ *
+ * @param locale - Locale passed to the `Intl` formatters.
+ * @param translations - Recursive bag of messages of type {@linkcode LanguageMessages}.
+ * @param key - Dot-path of the node to translate.
+ * @param args - Arguments keyed by the full path of each leaf.
+ * @returns The translated string, a fully translated object or array, or `undefined`.
  */
 export function getTranslation(
   locale: string,
@@ -89,6 +122,10 @@ export function getTranslation(
  *
  * Literal keys win over traversal, which keeps flat dot-separated keys working
  * exactly like nested keys. Array elements are addressed with `.[index]`.
+ *
+ * @param obj - Recursive message bag of type {@linkcode LanguageMessages}.
+ * @param key - Dot-path of the node, including `[index]` segments for arrays.
+ * @returns The raw node, or `undefined` when a path segment is missing.
  */
 const getTranslationByKey = (obj: LanguageMessages, key: string): any => {
   if (obj != null && typeof obj === 'object' && key in obj) {
@@ -116,6 +153,16 @@ const getTranslationByKey = (obj: LanguageMessages, key: string): any => {
   return current;
 };
 
+/**
+ * Replaces typed placeholders in a message with locale-aware formatted values.
+ *
+ * @param locale - Locale passed to the `Intl` formatters.
+ * @param str - Message template containing argument placeholders.
+ * @param args - Values keyed by placeholder name.
+ * @param translationParams - Formatting options of type {@linkcode ParamOptions}.
+ * @returns The message with every supplied argument substituted.
+ * @see {@linkcode getTranslation}
+ */
 function performSubstitution(
   locale: string,
   str: string,
@@ -177,6 +224,13 @@ function performSubstitution(
   }, str);
 }
 
+/**
+ * Resolves a translation config from a plain object or a definition callback.
+ *
+ * @template | {@linkcode LanguageMessages} `R` - Shape of the resolved config.
+ * @param func - A plain config or a callback receiving {@linkcode defineTranslation}.
+ * @returns The resolved config of type `R`.
+ */
 export const createConfig = <const R extends LanguageMessages>(
   func: ((define: typeof defineTranslation) => R) | R,
 ) => {
