@@ -113,16 +113,54 @@ invite.to('es-ES');
 machine.translateWithLocale('en', { key: 'greetings', args: { name: 'Ada' } });
 ```
 
-### Flat keys with dots
+### Nested keys and dot paths
 
-You can organize your translation keys using dots, but the configuration structure
-itself must be flat. Nested objects and arrays are not supported.
+Configurations may use nested objects and arrays, or flat dot-separated keys. Nested
+values are addressed by their dot path (array elements use `.[index]`) and are
+translated recursively.
 
 ```ts
-const m = create({ 'nested.data': 'Hello world' }, 'en');
+const m = create(
+  {
+    nested: { data: 'Hello world', list: ['first', 'second'] },
+    'flat.key': 'Also supported',
+  },
+  'en',
+);
 
 m.translate('nested.data').to('en'); // => 'Hello world'
+m.translate('nested.list.[0]').to('en'); // => 'first'
+m.translate('flat.key').to('en'); // => 'Also supported'
 ```
+
+## Pre-computed typings with the CLI
+
+For large translation trees, let [`@bemedev/i18n-cli`](../cli) pre-compute the
+registry once and augment the `Register` interface. Name machines as the first
+argument of `create`:
+
+```ts
+// accounts.i18n.ts
+import { create } from '@bemedev/i18n';
+
+export const machine = create(
+  'accounts',
+  dt => ({
+    greetings: dt('Hello {name}!'),
+    nested: { title: 'Accounts', count: dt('{count:number} items') },
+  }),
+  'en',
+);
+```
+
+```bash
+i18n-cli generate   # writes i18n.gen.ts
+i18n-cli watch      # regenerate on every change
+```
+
+The generated declaration makes `create('accounts', ...)` return a `NamedI18n` whose
+`translate` and `translateWithLocale` signatures come from the pre-computed metadata,
+so TypeScript never expands the recursive tree at the call site.
 
 ## Type safety
 

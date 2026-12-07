@@ -6,6 +6,31 @@
 <details>
 <summary>
 
+## **[1.1.0] - 07/12/2026** => _10:48_
+
+</summary>
+
+- **Features**:
+  - Add CLI-generated registry support through `Register` module augmentation, with
+    `NamedI18n` machines whose typings are pre-computed by `@bemedev/i18n-cli`.
+  - Restore nested objects and arrays in translation configurations while keeping
+    flat dot-separated keys supported.
+- **Fixes**:
+  - Keep `LanguageMessages` lazy so CLI metadata utilities do not fail with
+    `TS2589: Type instantiation is excessively deep and possibly infinite`.
+- **Refactor**:
+  - Migrate the package to the pnpm workspace and Vite+ toolchain.
+- **Docs**:
+  - Add comprehensive JSDoc across the public API and document the CLI workflow.
+- <u>Test coverage **_100%_**</u>
+
+</details>
+
+<br/>
+
+<details>
+<summary>
+
 ## **[0.7.0] - 24/06/2026** => _12:31_
 
 </summary>

@@ -17263,5 +17263,3 @@ declare module '@bemedev/i18n' {
     };
   }
 }
-
-export {};

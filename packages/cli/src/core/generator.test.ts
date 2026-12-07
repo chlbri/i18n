@@ -75,7 +75,7 @@ describe('generator', () => {
       const content = await readFile(join(cwd, 'i18n.gen.ts'), 'utf-8');
 
       expect(content).toContain(`declare module '@bemedev/i18n'`);
-      expect(content).toContain(`export {};`);
+      expect(content).not.toContain(`export {};`);
     });
   });
 });

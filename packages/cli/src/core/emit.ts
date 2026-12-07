@@ -101,8 +101,6 @@ export const emitRegistry = (entries: EmittedEntry[]): string => {
     ``,
     `  }`,
     `}`,
-    ``,
-    `export {};`,
   );
 
   return lines.join('\n');

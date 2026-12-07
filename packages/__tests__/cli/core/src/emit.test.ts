@@ -97,8 +97,8 @@ describe('#02 => emitRegistry', () => {
     expect(registry).toContain('  interface Register {');
   });
 
-  test('#05 => ends with an empty export', () => {
-    expect(registry).toContain('export {};');
+  test('#05 => does not end with an empty export', () => {
+    expect(registry).not.toContain('export {};');
   });
 
   test('#06 => does not import the message type unnecessarily', () => {
