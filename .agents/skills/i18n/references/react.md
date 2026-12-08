@@ -17,7 +17,132 @@ If several machines share the same locales, define the union once (for example i
 `src/i18n/locales.ts`) and reuse it. Keep the machine's `locales` list and the union
 in sync.
 
-## Locale context (recommended default)
+## Locale as an `@bemedev/app` state machine (preferred)
+
+When the app already uses `@bemedev/app`, do **not** add a React context provider.
+Model the locale as machine states and put the service in the router context.
+
+```ts
+// src/machines/locale.ts
+import { createMachine } from '@bemedev/app';
+import { type } from '@bemedev/app-contract/typings';
+
+export const LOCALES = ['en', 'fr-FR', 'es-ES'] as const;
+export type Locale = (typeof LOCALES)[number];
+
+export const LOCALE_EVENT = {
+  en: 'EN',
+  'fr-FR': 'FR',
+  'es-ES': 'ES',
+} as const satisfies Record<Locale, string>;
+
+export const localeMachine = createMachine(
+  {
+    initial: 'en',
+    on: {
+      EN: { target: '/en', actions: 'persist' },
+      FR: { target: '/fr-FR', actions: 'persist' },
+      ES: { target: '/es-ES', actions: 'persist' },
+    },
+    states: { en: {}, 'fr-FR': {}, 'es-ES': {} },
+  },
+  { eventsMap: type({ EN: 'never', FR: 'never', ES: 'never' }), sync: true },
+).provideOptions(({ action }) => ({
+  actions: {
+    persist: action(({ value }) => {
+      if (typeof document === 'undefined') return;
+
+      const locale = value as Locale;
+      document.documentElement.lang = locale;
+      document.cookie = `locale=${locale}; path=/; max-age=31536000; samesite=lax`;
+    }),
+  },
+}));
+```
+
+Create one service in the root route context, then expose a `useLocale` hook:
+
+```tsx
+// src/i18n/locale.tsx
+import { useService } from '@bemedev/app-reactjs';
+import { useRouteContext } from '@tanstack/react-router';
+import { useCallback, useEffect } from 'react';
+
+import { LOCALE_EVENT, LOCALES, type Locale } from '#/machines/locale';
+import { useStartMachine } from '#/ui/helpers';
+
+const readCookieLocale = (): Locale => {
+  const match = document.cookie.match(/(?:^|;\s*)locale=([^;]+)/);
+  const value = match?.[1] ? decodeURIComponent(match[1]) : 'en';
+  return (LOCALES as readonly string[]).includes(value) ? (value as Locale) : 'en';
+};
+
+export const useLocale = () => {
+  const service = useRouteContext({
+    from: '__root__',
+    select: s => s.localeService,
+  });
+  const hooks = useService(service);
+  const locale = hooks.state({ selector: ({ value }) => value as Locale });
+
+  const setLocale = useCallback(
+    (next: Locale) => service.send(LOCALE_EVENT[next]),
+    [service],
+  );
+
+  return { locale, setLocale };
+};
+
+/** Starts the service and replays the stored cookie after hydration. */
+export const LocaleSync = () => {
+  const service = useRouteContext({
+    from: '__root__',
+    select: s => s.localeService,
+  });
+  useStartMachine(service);
+
+  useEffect(() => {
+    const stored = readCookieLocale();
+    if (stored !== service.value) service.send(LOCALE_EVENT[stored]);
+  }, [service]);
+
+  return null;
+};
+```
+
+```tsx
+// src/routes/__root.tsx
+context: () => ({
+  docsService: createDocsService(),
+  localeService: createLocaleService(),
+}),
+
+shellComponent: RootShell,
+
+function RootShell({ children }: { children: ReactNode }) {
+  return (
+    <html lang='en' suppressHydrationWarning>
+      <body>
+        <LocaleSync />
+        {children}
+      </body>
+    </html>
+  );
+}
+```
+
+Rules:
+
+- One state per locale, one event per locale. State names are the locale codes.
+- Persist the cookie from a machine action, not from component effects.
+- `useLocale()` subscribes through `useService`; there is no provider to wrap.
+- `LocaleSync` starts the service and replays the cookie after hydration, so SSR and
+  the first client render agree. Read the cookie in `beforeLoad` and seed the service
+  only if server-rendered language is required.
+- If the app does already have an `@bemedev/app` runtime, do not mix in a second
+  locale state carried by React context.
+
+## Locale context (fallback when there is no state-machine runtime)
 
 A context that stores only the locale is enough. Pages keep using the machine's typed
 `translate`:
@@ -260,11 +385,14 @@ If the app already has a locale provider or a route-level locale, reuse it:
 ## Checklist
 
 - [ ] Locale union derived from the composed machine.
-- [ ] One locale context/provider, or the app's existing one.
+- [ ] In a `@bemedev/app` project, one locale **machine/service**; in a plain React
+      app, one context provider or the app's existing one.
 - [ ] `translate(key, args).to(locale)` used at call sites; no lossy generic `t`
       wrapper.
 - [ ] Locale switcher is accessible and persists the choice.
 - [ ] `<html lang>` updated with the locale.
-- [ ] SSR renders the stored locale; no `localStorage` read during render.
+- [ ] SSR renders the stored locale; no `localStorage` read during render. With a
+      locale machine, replay the cookie from an effect after hydration unless you
+      seed the service in `beforeLoad`.
 - [ ] `head`/`document.title` handled consistently.
 - [ ] Rich text split into keys, not injected as HTML.

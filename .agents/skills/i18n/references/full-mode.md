@@ -21,6 +21,21 @@ src/i18n/
 The file must end in `.i18n.ts` for the CLI to discover it. The machine name is the
 registry key and must be unique across the project.
 
+A machine can live next to its page in a `-` prefixed folder, which the router
+ignores:
+
+```text
+src/routes/(home)/
+  index.tsx
+  -i18n/
+    home.i18n.ts
+    i18n.gen.ts
+```
+
+Use `--cwd "src/routes/(home)/-i18n"` for that layout. The CLI writes `i18n.gen.ts`
+next to the machine, so the folder must be inside `tsconfig.include` (the default
+`**/*.ts` covers it).
+
 ## Template
 
 ```ts
@@ -154,16 +169,40 @@ translation workflow, prefer `--light`, which makes missing keys a compile error
 
 ## CLI
 
+A named machine (`create('quiz', ...)`) is typed through the generated registry. The
+CLI must run **before** any component imports `translate` or the typechecker runs:
+
 ```bash
-i18n-cli generate --cwd src/i18n
+cd <package-with-the-cli>
+pnpm exec i18n-cli generate --cwd src/i18n
 ```
+
+Expected output:
+
+```text
+[i18n-cli] Written: i18n.gen.ts (1 machine(s))
+```
+
+If the CLI reports `0 machine(s)` or writes nothing, `--cwd` points at the wrong
+folder, or the machine was not written as `create('name', ...)`.
 
 Only the base config of `create('quiz', ...)` is registered; the `provideTranslation`
 chain is ignored by the extractor. That is expected: the registry describes the
 key/parameter shape, which is identical across locales.
 
+Order of operations for a new page:
+
+1. Write `page.i18n.ts` (base config + every locale).
+2. Run `i18n-cli generate --cwd src/i18n`.
+3. Wire `translate(key, args).to(locale)` into the `.tsx` files.
+4. Run the typechecker.
+
+Re-run step 2 after changing keys or parameters; a stale `i18n.gen.ts` keeps deleted
+keys alive and rejects new ones.
+
 The named `create` call only type-checks after `i18n.gen.ts` exists and is included
-in the program. On first setup: write the machine, run the CLI, then typecheck.
+in the program. On first setup: write the machine, run the CLI, then typecheck. The
+same applies after renaming the machine or changing a key/parameter.
 
 ## Checklist
 
