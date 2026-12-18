@@ -20,7 +20,7 @@ export default defineConfig({
     clean: true,
     fixedExtension: false,
     nodeProtocol: 'strip',
-    platform: 'node',
+    platform: 'neutral',
   },
 
   run: {

@@ -1,6 +1,6 @@
 {
   "name": "@bemedev/i18n",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Internationalization library for Bemedev projects, providing utilities for managing translations and locale-specific content.",
   "keywords": [
     "bemedev",
@@ -42,7 +42,59 @@
   "type": "module",
   "main": "lib/index.js",
   "module": "lib/index.js",
+  "react-native": "lib/index.js",
   "types": "lib/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "react-native": "./lib/index.js",
+      "import": "./lib/index.js",
+      "default": "./lib/index.js"
+    },
+    "./class": {
+      "types": "./lib/class.d.ts",
+      "react-native": "./lib/class.js",
+      "import": "./lib/class.js",
+      "default": "./lib/class.js"
+    },
+    "./helpers": {
+      "types": "./lib/helpers.d.ts",
+      "react-native": "./lib/helpers.js",
+      "import": "./lib/helpers.js",
+      "default": "./lib/helpers.js"
+    },
+    "./intl": {
+      "types": "./lib/intl.d.ts",
+      "react-native": "./lib/intl.js",
+      "import": "./lib/intl.js",
+      "default": "./lib/intl.js"
+    },
+    "./message": {
+      "types": "./lib/message.d.ts",
+      "react-native": "./lib/message.js",
+      "import": "./lib/message.js",
+      "default": "./lib/message.js"
+    },
+    "./registry": {
+      "types": "./lib/registry.d.ts",
+      "react-native": "./lib/registry.js",
+      "import": "./lib/registry.js",
+      "default": "./lib/registry.js"
+    },
+    "./translation": {
+      "types": "./lib/translation.d.ts",
+      "react-native": "./lib/translation.js",
+      "import": "./lib/translation.js",
+      "default": "./lib/translation.js"
+    },
+    "./types": {
+      "types": "./lib/types.d.ts",
+      "react-native": "./lib/types.js",
+      "import": "./lib/types.js",
+      "default": "./lib/types.js"
+    }
+  },
   "scripts": {
     "p-q": "pretty-quick",
     "posttest": "vp fmt",

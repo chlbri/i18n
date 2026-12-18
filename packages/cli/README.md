@@ -13,6 +13,9 @@ every `translate()` call, the compiler reads the pre-computed metadata.
 pnpm add -D @bemedev/i18n-cli @bemedev/i18n
 ```
 
+The CLI runs in Node.js (>= 24) and is a build-time tool: run it from your project
+scripts and do not bundle it into browser or React Native runtime code.
+
 ## Usage
 
 Create a machine in a `*.i18n.ts` file, with the name as the first argument:

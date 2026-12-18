@@ -1,5 +1,5 @@
 {
   "extends": "../../tsconfig.json",
-  "compilerOptions": { "outDir": "./lib", "rootDir": "./src" },
+  "compilerOptions": { "outDir": "./lib", "rootDir": "./src", "lib": ["ESNext"] },
   "exclude": ["./vite.config.ts", "./vitest.config.ts"]
 }

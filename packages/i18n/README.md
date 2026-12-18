@@ -12,6 +12,7 @@ types.
 - ✅ Dot-path structured keys for organization
 - ✅ Locale fallback (en, en-US ➜ en)
 - ✅ Zero-deps runtime, tiny footprint
+- ✅ Works in Node, browsers and React Native (Hermes) with `Intl` fallbacks
 
 <br/>
 
@@ -133,6 +134,30 @@ m.translate('nested.list.[0]').to('en'); // => 'first'
 m.translate('flat.key').to('en'); // => 'Also supported'
 ```
 
+## React Native
+
+`@bemedev/i18n` has no DOM or Node runtime dependency and works on React Native
+(Hermes) out of the box:
+
+- `Intl.ListFormat` is not implemented by Hermes, so lists fall back to a manual
+  join: `a, b and c` (conjunction), `a, b or c` (disjunction) or `a, b, c` (unit).
+- Missing `Intl.NumberFormat`, `Intl.PluralRules` or `Intl.DateTimeFormat` (or a
+  formatter that throws for a locale or option) fall back to `String(value)` or the
+  `one`/`other` plural rule.
+- When the selected plural rule is absent from the message configuration, the `other`
+  form is used.
+- `Intl` is resolved lazily on every call, so polyfills loaded later at the app entry
+  point are picked up automatically.
+
+The package exposes a `react-native` condition/field and `sideEffects: false`, so
+Metro resolves `lib/index.js` directly. The Node-only `@bemedev/i18n-cli` is a
+build-time tool: run it in your project tooling and import only `@bemedev/i18n` in
+the app bundle.
+
+For full CLDR formatting parity on Hermes, install `@formatjs` polyfills
+(`intl-listformat`, `intl-numberformat`, `intl-pluralrules`, `intl-datetimeformat`)
+at the app entry point; the library uses them when present.
+
 ## Pre-computed typings with the CLI
 
 For large translation trees, let [`@bemedev/i18n-cli`](../cli) pre-compute the
@@ -195,6 +220,9 @@ import type {
   _Translations, // Make all translations optional
   _Params, // Extract parameters for a translation key
   CheckParams, // Validate parameter requirements
+  PluralRule, // CLDR plural categories, declared locally for React Native
+  PluralRuleType, // `cardinal` | `ordinal`
+  ListFormatOptions, // Structural mirror of `Intl.ListFormatOptions`
 } from '@bemedev/i18n/types';
 
 // Example usage

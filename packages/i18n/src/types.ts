@@ -18,6 +18,34 @@ type StateValeMap = { [key: string]: StateValue };
 export type StateValue = string | StateValeMap;
 
 /**
+ * CLDR plural categories selected by `Intl.PluralRules`.
+ *
+ * Stored locally so declarations do not depend on the ES2021 `Intl` lib.
+ *
+ * @see class {@linkcode Intl.PluralRules}
+ */
+export type PluralRule = 'zero' | 'one' | 'two' | 'few' | 'many' | 'other';
+
+/**
+ * Kind of plural rule used by `Intl.PluralRules`.
+ */
+export type PluralRuleType = 'cardinal' | 'ordinal';
+
+/**
+ * Structural mirror of `Intl.ListFormatOptions`.
+ *
+ * Declared locally so declarations do not require the ES2021 `Intl` lib.
+ */
+export interface ListFormatOptions {
+  /** Algorithm used to match locales. */
+  localeMatcher?: 'best fit' | 'lookup';
+  /** List type, `conjunction` by default. */
+  type?: 'conjunction' | 'disjunction' | 'unit';
+  /** List length style, `long` by default. */
+  style?: 'long' | 'short' | 'narrow';
+}
+
+/**
  * Plural forms for a set of message keys.
  *
  * The `other` form is mandatory because `Intl.PluralRules` always falls back to
@@ -28,10 +56,10 @@ export type StateValue = string | StateValeMap;
  * @template | {@linkcode Keys} `S` - Keys of the messages that define plural forms.
  */
 export type Plural<S extends Keys> = {
-  [K in S]: Partial<Record<Exclude<Intl.LDMLPluralRule, 'other'>, string>> & {
+  [K in S]: Partial<Record<Exclude<PluralRule, 'other'>, string>> & {
     other: `{?}${string}`; // {?} is a special placeholder for plural rules
     formatter?: Intl.NumberFormatOptions;
-    type?: Intl.PluralRuleType;
+    type?: PluralRuleType;
   };
 };
 
@@ -61,14 +89,14 @@ export type ParamOptions = {
   number?: Record<string, Intl.NumberFormatOptions>;
   plural?: Record<
     string,
-    Partial<Record<Exclude<Intl.LDMLPluralRule, 'other'>, string>> & {
+    Partial<Record<Exclude<PluralRule, 'other'>, string>> & {
       other: string;
       formatter?: Intl.NumberFormatOptions;
-      type?: Intl.PluralRuleType;
+      type?: PluralRuleType;
     }
   >;
   enum?: Record<string, Record<string, string>>;
-  list?: Record<string, Intl.ListFormatOptions>;
+  list?: Record<string, ListFormatOptions>;
 };
 
 /**
@@ -92,7 +120,7 @@ type ParseOptionType<
     : ParamType extends 'date'
       ? { date?: DateArgs<ParamName> }
       : ParamType extends 'list'
-        ? { list?: { [K in ParamName]?: Intl.ListFormatOptions } }
+        ? { list?: { [K in ParamName]?: ListFormatOptions } }
         : ParamType extends 'enum'
           ? { enum: { [K in ParamName]: Record<string, string> } }
           : never;

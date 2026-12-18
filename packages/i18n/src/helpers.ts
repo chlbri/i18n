@@ -1,4 +1,5 @@
 import type { Fn } from './bemedev/globals/types';
+import { formatDate, formatList, formatNumber, selectPlural } from './intl';
 import { CustomMessage } from './message';
 import type { DefineTransition_F, LanguageMessages, ParamOptions } from './types';
 
@@ -178,18 +179,11 @@ function performSubstitution(
     switch (argType) {
       case 'plural': {
         const pluralMap = translationParams.plural?.[argKey];
-        const pluralRules = new Intl.PluralRules(locale, { type: pluralMap?.type });
+        const rule = selectPlural(locale, argValue, pluralMap?.type);
+        const replacement = pluralMap![rule] ?? pluralMap!.other;
 
-        const replacement = pluralMap![pluralRules.select(argValue)]!;
-
-        const numberFormatter = new Intl.NumberFormat(
-          locale,
-          translationParams.plural?.[argKey]?.formatter,
-        );
-        return result.replace(
-          replaceKey,
-          replacement.replace(`{?}`, numberFormatter.format(argValue)),
-        );
+        const count = formatNumber(locale, argValue, pluralMap?.formatter);
+        return result.replace(replaceKey, replacement.replace(`{?}`, count));
       }
       case 'enum': {
         const replacement = translationParams.enum![argKey][argValue];
@@ -197,26 +191,22 @@ function performSubstitution(
         return result.replace(replaceKey, replacement);
       }
       case 'number': {
-        const numberFormat = new Intl.NumberFormat(
-          locale,
-          translationParams.number?.[argKey],
+        return result.replace(
+          replaceKey,
+          formatNumber(locale, argValue, translationParams.number?.[argKey]),
         );
-
-        return result.replace(replaceKey, numberFormat.format(argValue));
       }
       case 'list': {
-        const formatter = new Intl.ListFormat(
-          locale,
-          translationParams.list?.[argKey],
+        return result.replace(
+          replaceKey,
+          formatList(locale, argValue, translationParams.list?.[argKey]),
         );
-        return result.replace(replaceKey, formatter.format(argValue));
       }
       case 'date': {
-        const dateFormat = new Intl.DateTimeFormat(
-          locale,
-          translationParams.date?.[argKey],
+        return result.replace(
+          replaceKey,
+          formatDate(locale, argValue, translationParams.date?.[argKey]),
         );
-        return result.replace(replaceKey, dateFormat.format(argValue));
       }
       default:
         return result.replace(replaceKey, String(argValue));

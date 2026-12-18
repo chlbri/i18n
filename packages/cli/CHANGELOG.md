@@ -6,6 +6,21 @@
 <details>
 <summary>
 
+## **[1.2.0] - 18/12/2026** => _18:03_
+
+</summary>
+
+- **Dependencies**:
+  - Align version with `@bemedev/i18n` 1.2.0.
+- <u>Test coverage **_100%_**</u>
+
+</details>
+
+<br/>
+
+<details>
+<summary>
+
 ## **[1.1.0] - 07/12/2026** => _10:48_
 
 </summary>

@@ -6,6 +6,35 @@
 <details>
 <summary>
 
+## **[1.2.0] - 18/12/2026** => _18:03_
+
+</summary>
+
+- **Features**:
+  - Make the runtime compatible with React Native (Hermes): guard `Intl` formatters
+    (`NumberFormat`, `PluralRules`, `DateTimeFormat`, `ListFormat`) with fallbacks
+    and resolve them lazily so polyfills loaded later are picked up.
+  - Expose `react-native`, `import` and `types` conditions in `exports` with a
+    `react-native` entry field and `sideEffects: false`.
+  - Add local `PluralRule`, `PluralRuleType` and `ListFormatOptions` types so
+    declarations no longer require newer `Intl` TypeScript libs.
+- **Fixes**:
+  - Fall back to the `other` plural form when the selected plural rule is not
+    declared in the message configuration.
+- **Docs**:
+  - Document React Native support, formatter fallbacks and optional polyfills.
+- **Refactor**:
+  - Route all `Intl` formatting through a single adapter and build for the `neutral`
+    platform.
+- <u>Test coverage **_100%_**</u>
+
+</details>
+
+<br/>
+
+<details>
+<summary>
+
 ## **[1.1.0] - 07/12/2026** => _10:48_
 
 </summary>
