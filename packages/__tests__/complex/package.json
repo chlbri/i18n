@@ -9,6 +9,7 @@
     "pretest": "vp run generate",
     "p-q": "pretty-quick",
     "posttest": "vp fmt",
+    "publish:first": "vp run pretest && pnpm publish --access public --no-git-checks",
     "test:coverage": "vp test run",
     "test": "vp run test:coverage --no-coverage",
     "test:only": "vp run test",
