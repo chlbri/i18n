@@ -6,6 +6,34 @@
 <details>
 <summary>
 
+## **[1.3.0] - 25/12/2026** => _12:12_
+
+</summary>
+
+- **Features**:
+  - Add deep recursive locale fallback: resolve nested object properties and array
+    elements across ordered locale candidates, merging partial translations at any
+    depth, including missing array elements.
+  - Treat numbers and booleans as translation leaves, preserving their primitive
+    types across locale overrides, derived translations and pre-computed metadata.
+  - Key container translation arguments relative to the requested path (for example
+    `translate('user', { greeting: { name } })`), while continuing to accept full
+    dot-paths as a fallback.
+- **Refactor**:
+  - Replace the locale fallback loop with `resolveTranslation`, which resolves a node
+    across every candidate locale recursively.
+- **Docs**:
+  - Document recursive nested fallback, number and boolean leaves, and relative
+    container arguments in the README.
+- <u>Test coverage **_100%_**</u>
+
+</details>
+
+<br/>
+
+<details>
+<summary>
+
 ## **[1.2.0] - 18/12/2026** => _18:03_
 
 </summary>

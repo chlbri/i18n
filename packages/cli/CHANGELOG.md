@@ -6,6 +6,29 @@
 <details>
 <summary>
 
+## **[1.3.0] - 25/12/2026** => _12:12_
+
+</summary>
+
+- **Features**:
+  - Pre-compute number and boolean translation leaves in the generated metadata,
+    preserving their primitive types.
+  - Emit deeply partial translation shapes: nested object entries are wrapped in
+    `Partial` and array items accept `undefined`, allowing sparse secondary locales.
+- **Refactor**:
+  - Align metadata generation with recursive locale fallback so partial locales merge
+    with the root configuration at any depth.
+- **Docs**:
+  - Note primitive leaves and partial nested translation support in the README.
+- <u>Test coverage **_100%_**</u>
+
+</details>
+
+<br/>
+
+<details>
+<summary>
+
 ## **[1.2.0] - 18/12/2026** => _18:03_
 
 </summary>

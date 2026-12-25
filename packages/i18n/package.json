@@ -1,6 +1,6 @@
 {
   "name": "@bemedev/i18n",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Internationalization library for Bemedev projects, providing utilities for managing translations and locale-specific content.",
   "keywords": [
     "bemedev",

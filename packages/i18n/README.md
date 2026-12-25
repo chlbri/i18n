@@ -134,6 +134,36 @@ m.translate('nested.list.[0]').to('en'); // => 'first'
 m.translate('flat.key').to('en'); // => 'Also supported'
 ```
 
+### Recursive fallback and nested arguments
+
+Nested objects and arrays are resolved recursively across the locale fallback chain.
+A secondary locale may provide only part of an object or array; missing properties
+and array elements fall back to the parent or main locale. Numbers and booleans are
+leaf values and keep their primitive type.
+
+When translating a whole container, arguments are keyed relative to the requested
+path. Full dot-paths remain accepted as a fallback.
+
+```ts
+const machine = create(
+  {
+    user: {
+      greeting: 'Hello {name}',
+      info: { age: 'Age: {age:number}' },
+      count: 0,
+      active: true,
+    },
+  },
+  'en',
+).provideTranslation('fr', { user: { greeting: 'Bonjour {name}' } });
+
+// Relative keys for a container
+machine
+  .translate('user', { greeting: { name: 'Ada' }, 'info.age': { age: 36 } })
+  .to('fr');
+// => { greeting: 'Bonjour Ada', info: { age: 'Age: 36' }, count: 0, active: true }
+```
+
 ## React Native
 
 `@bemedev/i18n` has no DOM or Node runtime dependency and works on React Native

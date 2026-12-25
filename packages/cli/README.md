@@ -67,6 +67,11 @@ Because the first argument matches a registry entry, `create` returns a `NamedI1
 whose `translate` / `translateWithLocale` signatures come straight from the generated
 metadata.
 
+Numbers and booleans are pre-computed as primitive leaves, while nested objects are
+wrapped in `Partial` and array items accept `undefined`. Secondary locales can
+therefore omit nested properties or array elements and fall back to the main locale
+at runtime.
+
 ## Commands
 
 | Command             | Description                                |
