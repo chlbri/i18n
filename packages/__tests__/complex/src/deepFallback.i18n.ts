@@ -19,6 +19,8 @@ export const deepFallbackMachine = create(
               teams: [
                 {
                   label: 'Core',
+                  headcount: 12,
+                  remote: true,
                   status: dt('Status: {state:enum}', {
                     enum: { state: { active: 'Active', paused: 'Paused' } },
                   }),
@@ -26,17 +28,23 @@ export const deepFallbackMachine = create(
                     {
                       role: 'Staff Engineer',
                       bio: 'Member {alias}',
+                      level: 4,
+                      certified: true,
                       skills: ['TypeScript', 'Rust', 'SQL'],
                     },
                     {
                       role: 'Senior Engineer',
                       bio: 'Member {alias}',
+                      level: 2,
+                      certified: false,
                       skills: ['Go', 'Docker'],
                     },
                   ],
                 },
                 {
                   label: 'Infra',
+                  headcount: 5,
+                  remote: false,
                   status: dt('Status: {state:enum}', {
                     enum: { state: { active: 'Active', paused: 'Paused' } },
                   }),
@@ -44,6 +52,8 @@ export const deepFallbackMachine = create(
                     {
                       role: 'SRE',
                       bio: 'Member {alias}',
+                      level: 3,
+                      certified: true,
                       skills: ['Kubernetes', 'Terraform'],
                     },
                   ],
@@ -114,11 +124,19 @@ export const deepFallbackMachine = create(
               teams: [
                 {
                   label: 'Noyau',
+                  headcount: 15,
+                  remote: false,
                   status: dt('Statut : {state:enum}', {
                     enum: { state: { active: 'Actif', paused: 'En pause' } },
                   }),
                   members: [
-                    { role: 'Ingénieur Staff', skills: [undefined, 'Rust FR'] },
+                    {
+                      role: 'Ingénieur Staff',
+                      level: 5,
+                      certified: false,
+                      skills: [undefined, 'Rust FR'],
+                    },
+                    { certified: true },
                   ],
                 },
               ],
@@ -142,7 +160,17 @@ export const deepFallbackMachine = create(
             {
               budget: dt('{amount:number} $ CA'),
               teams: [
-                { members: [{ bio: 'Membre {alias}', skills: ['TypeScript QC'] }] },
+                {
+                  remote: true,
+                  members: [
+                    {
+                      bio: 'Membre {alias}',
+                      certified: true,
+                      skills: ['TypeScript QC'],
+                    },
+                    { level: 9 },
+                  ],
+                },
                 { label: 'Infra QC' },
               ],
             },

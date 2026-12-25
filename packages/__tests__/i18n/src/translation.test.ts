@@ -21,13 +21,10 @@ describe('#01 => translation', () => {
     );
 
     describe('#01 => should translate simple keys', () => {
-      test('#01 => greeting key', () => {
-        expect(translate('greeting')).toBe('Hello');
-      });
+      test('#01 => greeting key', () => expect(translate('greeting')).toBe('Hello'));
 
-      test('#02 => farewell key', () => {
-        expect(translate('farewell')).toBe('Goodbye');
-      });
+      test('#02 => farewell key', () =>
+        expect(translate('farewell')).toBe('Goodbye'));
     });
 
     test('#02 => should translate with parameters', () => {
@@ -80,9 +77,7 @@ describe('#01 => translation', () => {
         expect(result).toMatch(/Today is/);
       });
 
-      test('#02 => contains the year 2025', () => {
-        expect(result).toMatch(/2025/);
-      });
+      test('#02 => contains the year 2025', () => expect(result).toMatch(/2025/));
     });
 
     describe('#03 => should handle plural formatting', () => {

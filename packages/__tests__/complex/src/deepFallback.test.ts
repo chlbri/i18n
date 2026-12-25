@@ -52,27 +52,37 @@ describe('deep recursive fallback with CLI-generated registry', () => {
               teams: [
                 {
                   label: 'Noyau',
+                  headcount: 15,
+                  remote: false,
                   status: 'Statut : Actif',
                   members: [
                     {
                       role: 'Ingénieur Staff',
                       bio: 'Member neo',
+                      level: 5,
+                      certified: false,
                       skills: ['TypeScript', 'Rust FR', 'SQL'],
                     },
                     {
                       role: 'Senior Engineer',
                       bio: 'Member trinity',
+                      level: 2,
+                      certified: true,
                       skills: ['Go', 'Docker'],
                     },
                   ],
                 },
                 {
                   label: 'Infra',
+                  headcount: 5,
+                  remote: false,
                   status: 'Status: Paused',
                   members: [
                     {
                       role: 'SRE',
                       bio: 'Member morpheus',
+                      level: 3,
+                      certified: true,
                       skills: ['Kubernetes', 'Terraform'],
                     },
                   ],
@@ -143,9 +153,17 @@ describe('deep recursive fallback with CLI-generated registry', () => {
       {
         role: 'Ingénieur Staff',
         bio: 'Member neo',
+        level: 5,
+        certified: false,
         skills: ['TypeScript', 'Rust FR', 'SQL'],
       },
-      { role: 'Senior Engineer', bio: 'Member trinity', skills: ['Go', 'Docker'] },
+      {
+        role: 'Senior Engineer',
+        bio: 'Member trinity',
+        level: 2,
+        certified: true,
+        skills: ['Go', 'Docker'],
+      },
     ]);
   });
 
@@ -179,14 +197,24 @@ describe('deep recursive fallback with CLI-generated registry', () => {
   test('#10 => merges the first team across the locale chain', () => {
     expect(frCaOut.divisions[0].departments[0].teams[0]).toEqual({
       label: 'Noyau',
+      headcount: 15,
+      remote: true,
       status: 'Statut : Actif',
       members: [
         {
           role: 'Ingénieur Staff',
           bio: 'Membre neo',
+          level: 5,
+          certified: true,
           skills: ['TypeScript QC', 'Rust FR', 'SQL'],
         },
-        { role: 'Senior Engineer', bio: 'Member trinity', skills: ['Go', 'Docker'] },
+        {
+          role: 'Senior Engineer',
+          bio: 'Member trinity',
+          level: 9,
+          certified: true,
+          skills: ['Go', 'Docker'],
+        },
       ],
     });
   });
@@ -194,9 +222,17 @@ describe('deep recursive fallback with CLI-generated registry', () => {
   test('#11 => merges the second team across the locale chain', () => {
     expect(frCaOut.divisions[0].departments[0].teams[1]).toEqual({
       label: 'Infra QC',
+      headcount: 5,
+      remote: false,
       status: 'Status: Paused',
       members: [
-        { role: 'SRE', bio: 'Member morpheus', skills: ['Kubernetes', 'Terraform'] },
+        {
+          role: 'SRE',
+          bio: 'Member morpheus',
+          level: 3,
+          certified: true,
+          skills: ['Kubernetes', 'Terraform'],
+        },
       ],
     });
   });
@@ -313,4 +349,73 @@ describe('deep recursive fallback with CLI-generated registry', () => {
   test('#21 => deepFallbackMachine.locales are en, fr and fr-CA', () => {
     expect(deepFallbackMachine.locales).toEqual(['en', 'fr', 'fr-CA']);
   });
+
+  test('#22 => translates a deeply nested number leaf for the locale', () =>
+    expect(
+      translate('organization.divisions.[0].departments.[0].teams.[0].headcount').to(
+        'fr',
+      ),
+    ).toBe(15));
+
+  test('#23 => falls back a deeply nested number leaf to the master locale', () =>
+    expect(
+      translate('organization.divisions.[0].departments.[0].teams.[0].headcount').to(
+        'en',
+      ),
+    ).toBe(12));
+
+  test('#24 => merges a deeply nested number leaf from the locale chain', () =>
+    expect(
+      translate(
+        'organization.divisions.[0].departments.[0].teams.[0].members.[0].level',
+      ).to('fr-CA'),
+    ).toBe(5));
+
+  test('#25 => overrides a deeply nested number leaf in a child locale', () =>
+    expect(
+      translate(
+        'organization.divisions.[0].departments.[0].teams.[0].members.[1].level',
+      ).to('fr-CA'),
+    ).toBe(9));
+
+  test('#26 => translates a deeply nested boolean leaf for the locale', () =>
+    expect(
+      translate('organization.divisions.[0].departments.[0].teams.[0].remote').to(
+        'fr',
+      ),
+    ).toBe(false));
+
+  test('#27 => overrides a deeply nested boolean leaf in a child locale', () =>
+    expect(
+      translate('organization.divisions.[0].departments.[0].teams.[0].remote').to(
+        'fr-CA',
+      ),
+    ).toBe(true));
+
+  test('#28 => merges a deeply nested boolean leaf from the locale chain', () =>
+    expect(
+      translate(
+        'organization.divisions.[0].departments.[0].teams.[0].members.[1].certified',
+      ).to('fr-CA'),
+    ).toBe(true));
+
+  test('#29 => falls back a deeply nested boolean leaf to the master locale', () =>
+    expect(
+      translate('organization.divisions.[0].departments.[0].teams.[1].remote').to(
+        'fr',
+      ),
+    ).toBe(false));
+
+  test('#30 => translates a deep container including number and boolean leaves', () =>
+    expect(
+      translate('organization.divisions.[0].departments.[0].teams.[0].members.[0]', {
+        bio: { alias: 'neo' },
+      }).to('fr'),
+    ).toEqual({
+      role: 'Ingénieur Staff',
+      bio: 'Member neo',
+      level: 5,
+      certified: false,
+      skills: ['TypeScript', 'Rust FR', 'SQL'],
+    }));
 });

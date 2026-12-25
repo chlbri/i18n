@@ -11,9 +11,7 @@ describe('#01 => extractMachines', () => {
     expect(extractMachines('/missing.i18n.ts', nextProject())).toEqual([]);
   });
 
-  test('#02 => finds factory calls', () => {
-    expect(extract(source)).toHaveLength(1);
-  });
+  test('#02 => finds factory calls', () => expect(extract(source)).toHaveLength(1));
 
   test('#03 => ignores other calls', () => {
     expect(
@@ -40,21 +38,10 @@ describe('#01 => extractMachines', () => {
       "export const machine = create('alpha', { hello: 'Hi' }, 'en', 'fr');",
     );
 
-    test('#01 => name', () => {
-      expect(machine.name).toBe('alpha');
-    });
-
-    test('#02 => config', () => {
-      expect(machine.config).toEqual({ hello: 'Hi' });
-    });
-
-    test('#03 => locales', () => {
-      expect(machine.locales).toEqual(['en', 'fr']);
-    });
-
-    test('#04 => file', () => {
-      expect(machine.file).toBe('/fixture.i18n.ts');
-    });
+    test('#01 => name', () => expect(machine.name).toBe('alpha'));
+    test('#02 => config', () => expect(machine.config).toEqual({ hello: 'Hi' }));
+    test('#03 => locales', () => expect(machine.locales).toEqual(['en', 'fr']));
+    test('#04 => file', () => expect(machine.file).toBe('/fixture.i18n.ts'));
   });
 
   describe('#07 => other factory shapes', () => {

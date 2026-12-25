@@ -29,7 +29,7 @@ describe('nested.greetings', () => {
     ),
   );
 
-  describe('#04 => translateWithLocale cov', () => {
+  describe('#03 => translateWithLocale cov', () => {
     const { acceptation, success } = createTests(translateWithLocale);
 
     describe('#01 => Acceptation', acceptation);

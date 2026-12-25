@@ -17308,10 +17308,13 @@ declare module '@bemedev/i18n' {
         | 'organization.divisions.[0].departments.[0].name'
         | 'organization.divisions.[0].departments.[0].teams'
         | 'organization.divisions.[0].departments.[0].teams.[0]'
+        | 'organization.divisions.[0].departments.[0].teams.[0].headcount'
         | 'organization.divisions.[0].departments.[0].teams.[0].label'
         | 'organization.divisions.[0].departments.[0].teams.[0].members'
         | 'organization.divisions.[0].departments.[0].teams.[0].members.[0]'
         | 'organization.divisions.[0].departments.[0].teams.[0].members.[0].bio'
+        | 'organization.divisions.[0].departments.[0].teams.[0].members.[0].certified'
+        | 'organization.divisions.[0].departments.[0].teams.[0].members.[0].level'
         | 'organization.divisions.[0].departments.[0].teams.[0].members.[0].role'
         | 'organization.divisions.[0].departments.[0].teams.[0].members.[0].skills'
         | 'organization.divisions.[0].departments.[0].teams.[0].members.[0].skills.[0]'
@@ -17319,20 +17322,27 @@ declare module '@bemedev/i18n' {
         | 'organization.divisions.[0].departments.[0].teams.[0].members.[0].skills.[2]'
         | 'organization.divisions.[0].departments.[0].teams.[0].members.[1]'
         | 'organization.divisions.[0].departments.[0].teams.[0].members.[1].bio'
+        | 'organization.divisions.[0].departments.[0].teams.[0].members.[1].certified'
+        | 'organization.divisions.[0].departments.[0].teams.[0].members.[1].level'
         | 'organization.divisions.[0].departments.[0].teams.[0].members.[1].role'
         | 'organization.divisions.[0].departments.[0].teams.[0].members.[1].skills'
         | 'organization.divisions.[0].departments.[0].teams.[0].members.[1].skills.[0]'
         | 'organization.divisions.[0].departments.[0].teams.[0].members.[1].skills.[1]'
+        | 'organization.divisions.[0].departments.[0].teams.[0].remote'
         | 'organization.divisions.[0].departments.[0].teams.[0].status'
         | 'organization.divisions.[0].departments.[0].teams.[1]'
+        | 'organization.divisions.[0].departments.[0].teams.[1].headcount'
         | 'organization.divisions.[0].departments.[0].teams.[1].label'
         | 'organization.divisions.[0].departments.[0].teams.[1].members'
         | 'organization.divisions.[0].departments.[0].teams.[1].members.[0]'
         | 'organization.divisions.[0].departments.[0].teams.[1].members.[0].bio'
+        | 'organization.divisions.[0].departments.[0].teams.[1].members.[0].certified'
+        | 'organization.divisions.[0].departments.[0].teams.[1].members.[0].level'
         | 'organization.divisions.[0].departments.[0].teams.[1].members.[0].role'
         | 'organization.divisions.[0].departments.[0].teams.[1].members.[0].skills'
         | 'organization.divisions.[0].departments.[0].teams.[1].members.[0].skills.[0]'
         | 'organization.divisions.[0].departments.[0].teams.[1].members.[0].skills.[1]'
+        | 'organization.divisions.[0].departments.[0].teams.[1].remote'
         | 'organization.divisions.[0].departments.[0].teams.[1].status'
         | 'organization.divisions.[0].departments.[1]'
         | 'organization.divisions.[0].departments.[1].budget'
@@ -17413,10 +17423,172 @@ declare module '@bemedev/i18n' {
         organization: {
           name: string;
           summary: string;
-          divisions: Array<{
-            title: string;
-            lead: { name: string; greeting: string };
-            departments: Array<{
+          divisions: Array<
+            | {
+                title: string;
+                lead: { name: string; greeting: string };
+                departments: Array<
+                  | {
+                      name: string;
+                      budget: string;
+                      teams: Array<{
+                        label: string;
+                        headcount: number;
+                        remote: boolean;
+                        status: string;
+                        members: Array<{
+                          role: string;
+                          bio: string;
+                          level: number;
+                          certified: boolean;
+                          skills: Array<string>;
+                        }>;
+                      }>;
+                    }
+                  | {
+                      name: string;
+                      budget: string;
+                      teams: Array<{
+                        label: string;
+                        status: string;
+                        members: Array<{
+                          role: string;
+                          bio: string;
+                          skills: Array<string>;
+                        }>;
+                      }>;
+                    }
+                >;
+              }
+            | {
+                title: string;
+                lead: { name: string; greeting: string };
+                departments: Array<{
+                  name: string;
+                  budget: string;
+                  teams: Array<{
+                    label: string;
+                    status: string;
+                    members: Array<{
+                      role: string;
+                      bio: string;
+                      skills: Array<string>;
+                    }>;
+                  }>;
+                }>;
+              }
+          >;
+        };
+        'organization.divisions': Array<
+          | {
+              title: string;
+              lead: { name: string; greeting: string };
+              departments: Array<
+                | {
+                    name: string;
+                    budget: string;
+                    teams: Array<{
+                      label: string;
+                      headcount: number;
+                      remote: boolean;
+                      status: string;
+                      members: Array<{
+                        role: string;
+                        bio: string;
+                        level: number;
+                        certified: boolean;
+                        skills: Array<string>;
+                      }>;
+                    }>;
+                  }
+                | {
+                    name: string;
+                    budget: string;
+                    teams: Array<{
+                      label: string;
+                      status: string;
+                      members: Array<{
+                        role: string;
+                        bio: string;
+                        skills: Array<string>;
+                      }>;
+                    }>;
+                  }
+              >;
+            }
+          | {
+              title: string;
+              lead: { name: string; greeting: string };
+              departments: Array<{
+                name: string;
+                budget: string;
+                teams: Array<{
+                  label: string;
+                  status: string;
+                  members: Array<{
+                    role: string;
+                    bio: string;
+                    skills: Array<string>;
+                  }>;
+                }>;
+              }>;
+            }
+        >;
+        'organization.divisions.[0]': {
+          title: string;
+          lead: { name: string; greeting: string };
+          departments: Array<
+            | {
+                name: string;
+                budget: string;
+                teams: Array<{
+                  label: string;
+                  headcount: number;
+                  remote: boolean;
+                  status: string;
+                  members: Array<{
+                    role: string;
+                    bio: string;
+                    level: number;
+                    certified: boolean;
+                    skills: Array<string>;
+                  }>;
+                }>;
+              }
+            | {
+                name: string;
+                budget: string;
+                teams: Array<{
+                  label: string;
+                  status: string;
+                  members: Array<{
+                    role: string;
+                    bio: string;
+                    skills: Array<string>;
+                  }>;
+                }>;
+              }
+          >;
+        };
+        'organization.divisions.[0].departments': Array<
+          | {
+              name: string;
+              budget: string;
+              teams: Array<{
+                label: string;
+                headcount: number;
+                remote: boolean;
+                status: string;
+                members: Array<{
+                  role: string;
+                  bio: string;
+                  level: number;
+                  certified: boolean;
+                  skills: Array<string>;
+                }>;
+              }>;
+            }
+          | {
               name: string;
               budget: string;
               teams: Array<{
@@ -17424,77 +17596,72 @@ declare module '@bemedev/i18n' {
                 status: string;
                 members: Array<{ role: string; bio: string; skills: Array<string> }>;
               }>;
-            }>;
-          }>;
-        };
-        'organization.divisions': Array<{
-          title: string;
-          lead: { name: string; greeting: string };
-          departments: Array<{
-            name: string;
-            budget: string;
-            teams: Array<{
-              label: string;
-              status: string;
-              members: Array<{ role: string; bio: string; skills: Array<string> }>;
-            }>;
-          }>;
-        }>;
-        'organization.divisions.[0]': {
-          title: string;
-          lead: { name: string; greeting: string };
-          departments: Array<{
-            name: string;
-            budget: string;
-            teams: Array<{
-              label: string;
-              status: string;
-              members: Array<{ role: string; bio: string; skills: Array<string> }>;
-            }>;
-          }>;
-        };
-        'organization.divisions.[0].departments': Array<{
-          name: string;
-          budget: string;
-          teams: Array<{
-            label: string;
-            status: string;
-            members: Array<{ role: string; bio: string; skills: Array<string> }>;
-          }>;
-        }>;
+            }
+        >;
         'organization.divisions.[0].departments.[0]': {
           name: string;
           budget: string;
           teams: Array<{
             label: string;
+            headcount: number;
+            remote: boolean;
             status: string;
-            members: Array<{ role: string; bio: string; skills: Array<string> }>;
+            members: Array<{
+              role: string;
+              bio: string;
+              level: number;
+              certified: boolean;
+              skills: Array<string>;
+            }>;
           }>;
         };
         'organization.divisions.[0].departments.[0].budget': string;
         'organization.divisions.[0].departments.[0].name': string;
         'organization.divisions.[0].departments.[0].teams': Array<{
           label: string;
+          headcount: number;
+          remote: boolean;
           status: string;
-          members: Array<{ role: string; bio: string; skills: Array<string> }>;
+          members: Array<{
+            role: string;
+            bio: string;
+            level: number;
+            certified: boolean;
+            skills: Array<string>;
+          }>;
         }>;
         'organization.divisions.[0].departments.[0].teams.[0]': {
           label: string;
+          headcount: number;
+          remote: boolean;
           status: string;
-          members: Array<{ role: string; bio: string; skills: Array<string> }>;
+          members: Array<{
+            role: string;
+            bio: string;
+            level: number;
+            certified: boolean;
+            skills: Array<string>;
+          }>;
         };
+        'organization.divisions.[0].departments.[0].teams.[0].headcount': number;
         'organization.divisions.[0].departments.[0].teams.[0].label': string;
         'organization.divisions.[0].departments.[0].teams.[0].members': Array<{
           role: string;
           bio: string;
+          level: number;
+          certified: boolean;
           skills: Array<string>;
         }>;
         'organization.divisions.[0].departments.[0].teams.[0].members.[0]': {
           role: string;
           bio: string;
+          level: number;
+          certified: boolean;
           skills: Array<string>;
         };
         'organization.divisions.[0].departments.[0].teams.[0].members.[0].bio': string;
+        'organization.divisions.[0].departments.[0].teams.[0].members.[0].certified': boolean;
+        'organization.divisions.[0].departments.[0].teams.[0].members.[0].level': number;
         'organization.divisions.[0].departments.[0].teams.[0].members.[0].role': string;
         'organization.divisions.[0].departments.[0].teams.[0].members.[0].skills': Array<string>;
         'organization.divisions.[0].departments.[0].teams.[0].members.[0].skills.[0]': string;
@@ -17503,35 +17670,56 @@ declare module '@bemedev/i18n' {
         'organization.divisions.[0].departments.[0].teams.[0].members.[1]': {
           role: string;
           bio: string;
+          level: number;
+          certified: boolean;
           skills: Array<string>;
         };
         'organization.divisions.[0].departments.[0].teams.[0].members.[1].bio': string;
+        'organization.divisions.[0].departments.[0].teams.[0].members.[1].certified': boolean;
+        'organization.divisions.[0].departments.[0].teams.[0].members.[1].level': number;
         'organization.divisions.[0].departments.[0].teams.[0].members.[1].role': string;
         'organization.divisions.[0].departments.[0].teams.[0].members.[1].skills': Array<string>;
         'organization.divisions.[0].departments.[0].teams.[0].members.[1].skills.[0]': string;
         'organization.divisions.[0].departments.[0].teams.[0].members.[1].skills.[1]': string;
+        'organization.divisions.[0].departments.[0].teams.[0].remote': boolean;
         'organization.divisions.[0].departments.[0].teams.[0].status': string;
         'organization.divisions.[0].departments.[0].teams.[1]': {
           label: string;
+          headcount: number;
+          remote: boolean;
           status: string;
-          members: Array<{ role: string; bio: string; skills: Array<string> }>;
+          members: Array<{
+            role: string;
+            bio: string;
+            level: number;
+            certified: boolean;
+            skills: Array<string>;
+          }>;
         };
+        'organization.divisions.[0].departments.[0].teams.[1].headcount': number;
         'organization.divisions.[0].departments.[0].teams.[1].label': string;
         'organization.divisions.[0].departments.[0].teams.[1].members': Array<{
           role: string;
           bio: string;
+          level: number;
+          certified: boolean;
           skills: Array<string>;
         }>;
         'organization.divisions.[0].departments.[0].teams.[1].members.[0]': {
           role: string;
           bio: string;
+          level: number;
+          certified: boolean;
           skills: Array<string>;
         };
         'organization.divisions.[0].departments.[0].teams.[1].members.[0].bio': string;
+        'organization.divisions.[0].departments.[0].teams.[1].members.[0].certified': boolean;
+        'organization.divisions.[0].departments.[0].teams.[1].members.[0].level': number;
         'organization.divisions.[0].departments.[0].teams.[1].members.[0].role': string;
         'organization.divisions.[0].departments.[0].teams.[1].members.[0].skills': Array<string>;
         'organization.divisions.[0].departments.[0].teams.[1].members.[0].skills.[0]': string;
         'organization.divisions.[0].departments.[0].teams.[1].members.[0].skills.[1]': string;
+        'organization.divisions.[0].departments.[0].teams.[1].remote': boolean;
         'organization.divisions.[0].departments.[0].teams.[1].status': string;
         'organization.divisions.[0].departments.[1]': {
           name: string;
@@ -17647,6 +17835,55 @@ declare module '@bemedev/i18n' {
           name: _I18nMessage;
           summary: _I18nMessage;
           divisions: Array<
+            | Partial<{
+                title: _I18nMessage;
+                lead: Partial<{ name: _I18nMessage; greeting: _I18nMessage }>;
+                departments: Array<
+                  | Partial<{
+                      name: _I18nMessage;
+                      budget: _I18nMessage;
+                      teams: Array<
+                        | Partial<{
+                            label: _I18nMessage;
+                            headcount: number;
+                            remote: boolean;
+                            status: _I18nMessage;
+                            members: Array<
+                              | Partial<{
+                                  role: _I18nMessage;
+                                  bio: _I18nMessage;
+                                  level: number;
+                                  certified: boolean;
+                                  skills: Array<_I18nMessage | undefined>;
+                                }>
+                              | undefined
+                            >;
+                          }>
+                        | undefined
+                      >;
+                    }>
+                  | Partial<{
+                      name: _I18nMessage;
+                      budget: _I18nMessage;
+                      teams: Array<
+                        | Partial<{
+                            label: _I18nMessage;
+                            status: _I18nMessage;
+                            members: Array<
+                              | Partial<{
+                                  role: _I18nMessage;
+                                  bio: _I18nMessage;
+                                  skills: Array<_I18nMessage | undefined>;
+                                }>
+                              | undefined
+                            >;
+                          }>
+                        | undefined
+                      >;
+                    }>
+                  | undefined
+                >;
+              }>
             | Partial<{
                 title: _I18nMessage;
                 lead: Partial<{ name: _I18nMessage; greeting: _I18nMessage }>;

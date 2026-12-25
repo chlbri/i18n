@@ -37,9 +37,7 @@ describe('Coverage', () => {
     test('#03.03 => expected contains resolved locales', () =>
       expect(expected).toEqual(expect.arrayContaining(locales)));
 
-    test('#03.04 => config', () => {
-      expect(config).toEqual(_config);
-    });
+    test('#03.04 => config', () => expect(config).toEqual(_config));
   });
 
   describe('#04 => Config', () => {
@@ -51,9 +49,7 @@ describe('Coverage', () => {
       }),
     }));
 
-    test('#04.01 => Localee is string', () => {
-      expect(config.localee).toEqual('en');
-    });
+    test('#04.01 => Localee is string', () => expect(config.localee).toEqual('en'));
 
     test('#04.02 => Greetings is string', () => {
       expect(config.greetings).toEqual(
