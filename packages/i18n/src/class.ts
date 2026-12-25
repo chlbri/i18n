@@ -1,5 +1,5 @@
 import { _unknown } from './bemedev/globals/utils/_unknown';
-import { addFn, defineTranslation, getTranslation } from './helpers';
+import { addFn, defineTranslation, resolveTranslation } from './helpers';
 import type { Register } from './registry';
 import type {
   _Translations,
@@ -171,8 +171,10 @@ class I18n<
   /**
    * Translates a message for an explicit locale, walking the locale fallback chain.
    *
-   * Every candidate is resolved through {@linkcode getTranslation}, starting
-   * with the requested locale and its parents, then the installed locales.
+   * Candidates are resolved recursively through {@linkcode resolveTranslation},
+   * starting with the requested locale and its parents, then the installed
+   * locales, so untranslated nested object properties and array elements fall
+   * back to parent or main translations.
    *
    * @param locale - Locale to resolve the message for.
    * @param values - A plain path string or an object with `key` and `args`.
@@ -189,28 +191,18 @@ class I18n<
       ),
     ]);
 
-    let out1 = '';
+    const _values: any =
+      typeof values === 'string' ? { key: values, args: {} } : values;
 
-    for (const locale of orderedLocales) {
-      const translationFile = this._translations[locale];
-      if (translationFile == null) continue;
-      const __values: any = values;
-      const _values: any =
-        typeof __values === 'string' ? { key: __values, args: {} } : __values;
-
-      const translation = getTranslation(
-        locale,
-        translationFile as any,
-        _values.key,
-        _values.args,
-      );
-      if (translation) {
-        out1 = translation;
-        break;
+    const candidates: [string, LanguageMessages][] = [];
+    for (const loc of orderedLocales) {
+      const translationFile = this._translations[loc];
+      if (translationFile != null) {
+        candidates.push([loc, translationFile as any]);
       }
     }
 
-    return out1;
+    return resolveTranslation(candidates, _values.key, _values.args) ?? '';
   }) as TranslateWithLocale_F<M, Locales[number]>;
 
   /**

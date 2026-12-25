@@ -95,7 +95,7 @@ describe('#03 => nested structures', () => {
 
   test('#03 => records the container translation type', () =>
     expect(nested.translation).toBe(
-      "Partial<{ 'outer': { 'inner': _I18nMessage } }>",
+      "Partial<{ 'outer': Partial<{ 'inner': _I18nMessage }> }>",
     ));
 
   describe('#04 => arrays', () => {
@@ -108,7 +108,9 @@ describe('#03 => nested structures', () => {
       expect(array.values.list).toBe('Array<string>'));
 
     test('#03 => uses a translated array', () =>
-      expect(array.translation).toBe("Partial<{ 'list': Array<_I18nMessage> }>"));
+      expect(array.translation).toBe(
+        "Partial<{ 'list': Array<_I18nMessage | undefined> }>",
+      ));
 
     test('#04 => empty array is never', () =>
       expect(buildMetadata({ list: [] }).values.list).toBe('Array<never>'));

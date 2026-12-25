@@ -196,29 +196,29 @@ export type DefineTransition_F = <
 type __Translations<R> =
   R extends CustomMessage<infer S, infer A>
     ? CustomMessage<ExtractParamString<S>, A>
-    : R extends readonly [infer A, ...infer Rest]
-      ? [__Translations<A>, ...__Translations<Rest>]
-      : R extends readonly (infer A)[]
-        ? __Translations<A>[]
-        : R extends object
-          ? {
-              -readonly [K in keyof R]?: __Translations<R[K]>;
-            }
-          : string;
+    : R extends readonly []
+      ? []
+      : R extends readonly [infer A, ...infer Rest]
+        ? [__Translations<A>?, ...__Translations<Rest>]
+        : R extends readonly (infer A)[]
+          ? (__Translations<A> | undefined)[]
+          : R extends object
+            ? {
+                -readonly [K in keyof R]?: __Translations<R[K]>;
+              }
+            : string;
 
 /**
  * Partial locale shape derived from a config tree.
  *
- * Wraps type {@linkcode __Translations} and filters out anything that is not an
- * interface {@linkcode LanguageMessages}, so a secondary locale may omit entries
- * while still being checked against the root config.
+ * Wraps type {@linkcode __Translations} so a secondary locale may omit object
+ * properties or array elements at any depth while still being checked against
+ * the root config.
  *
  * @template | {@linkcode LanguageMessages} `R` - Root configuration tree.
  */
-export type _Translations<R extends LanguageMessages> = Extract<
-  __Translations<R>,
-  LanguageMessages
->;
+export type _Translations<R extends LanguageMessages> =
+  __Translations<R> extends infer T extends object ? T : never;
 
 /**
  * Recursive counterpart of type {@linkcode __Translations} that keeps all keys.

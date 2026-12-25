@@ -205,9 +205,11 @@ const walk = (
     );
 
     const valueType = `Array<${union(items.map(item => item.valueType))}>`;
-    const translationType = `Array<${union(
-      items.map(item => item.translationType),
-    )}>`;
+    const translationItemType =
+      items.length === 0
+        ? 'never'
+        : union([...items.map(item => item.translationType), 'undefined']);
+    const translationType = `Array<${translationItemType}>`;
 
     register(accumulator, path, valueType);
     return { valueType, translationType };
@@ -222,9 +224,12 @@ const walk = (
     const valueType = objectType(
       entries.map(([key, item]) => [key, item.valueType]),
     );
-    const translationType = objectType(
+    const rawTranslationType = objectType(
       entries.map(([key, item]) => [key, item.translationType]),
     );
+    const translationType = path
+      ? `Partial<${rawTranslationType}>`
+      : rawTranslationType;
 
     register(accumulator, path, valueType);
     return { valueType, translationType };

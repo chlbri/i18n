@@ -5388,8 +5388,8 @@ declare module '@bemedev/i18n' {
         '9.99.99': string;
       };
       translation: Partial<{
-        '1': {
-          '10': {
+        '1': Partial<{
+          '10': Partial<{
             '10': _I18nMessage;
             '101': _I18nMessage;
             '102': _I18nMessage;
@@ -5418,8 +5418,8 @@ declare module '@bemedev/i18n' {
             '1058': _I18nMessage;
             '1061': _I18nMessage;
             '1062': _I18nMessage;
-          };
-          '11': {
+          }>;
+          '11': Partial<{
             '11': _I18nMessage;
             '111': _I18nMessage;
             '112': _I18nMessage;
@@ -5430,15 +5430,15 @@ declare module '@bemedev/i18n' {
             '1138': _I18nMessage;
             '1181': _I18nMessage;
             '1188': _I18nMessage;
-          };
-          '12': {
+          }>;
+          '12': Partial<{
             '12': _I18nMessage;
             '121': _I18nMessage;
             '129': _I18nMessage;
             '1291': _I18nMessage;
             '1292': _I18nMessage;
-          };
-          '13': {
+          }>;
+          '13': Partial<{
             '13': _I18nMessage;
             '130': _I18nMessage;
             '131': _I18nMessage;
@@ -5454,8 +5454,8 @@ declare module '@bemedev/i18n' {
             '1309': _I18nMessage;
             '1321': _I18nMessage;
             '1322': _I18nMessage;
-          };
-          '14': {
+          }>;
+          '14': Partial<{
             '14': _I18nMessage;
             '141': _I18nMessage;
             '142': _I18nMessage;
@@ -5468,8 +5468,8 @@ declare module '@bemedev/i18n' {
             '1416': _I18nMessage;
             '1417': _I18nMessage;
             '1418': _I18nMessage;
-          };
-          '15': {
+          }>;
+          '15': Partial<{
             '15': _I18nMessage;
             '151': _I18nMessage;
             '152': _I18nMessage;
@@ -5484,8 +5484,8 @@ declare module '@bemedev/i18n' {
             '1551': _I18nMessage;
             '1561': _I18nMessage;
             '1562': _I18nMessage;
-          };
-          '16': {
+          }>;
+          '16': Partial<{
             '16': _I18nMessage;
             '161': _I18nMessage;
             '162': _I18nMessage;
@@ -5518,8 +5518,8 @@ declare module '@bemedev/i18n' {
             '1684': _I18nMessage;
             '1685': _I18nMessage;
             '1686': _I18nMessage;
-          };
-          '17': {
+          }>;
+          '17': Partial<{
             '17': _I18nMessage;
             '172': _I18nMessage;
             '173': _I18nMessage;
@@ -5528,8 +5528,8 @@ declare module '@bemedev/i18n' {
             '1762': _I18nMessage;
             '1763': _I18nMessage;
             '1768': _I18nMessage;
-          };
-          '18': {
+          }>;
+          '18': Partial<{
             '18': _I18nMessage;
             '181': _I18nMessage;
             '182': _I18nMessage;
@@ -5541,8 +5541,8 @@ declare module '@bemedev/i18n' {
             '188': _I18nMessage;
             '1811': _I18nMessage;
             '1812': _I18nMessage;
-          };
-          '19': {
+          }>;
+          '19': Partial<{
             '19': _I18nMessage;
             '191': _I18nMessage;
             '192': _I18nMessage;
@@ -5557,10 +5557,10 @@ declare module '@bemedev/i18n' {
             '1982': _I18nMessage;
             '1983': _I18nMessage;
             '1988': _I18nMessage;
-          };
-        };
-        '2': {
-          '20': {
+          }>;
+        }>;
+        '2': Partial<{
+          '20': Partial<{
             '20': _I18nMessage;
             '201': _I18nMessage;
             '202': _I18nMessage;
@@ -5580,8 +5580,8 @@ declare module '@bemedev/i18n' {
             '2061': _I18nMessage;
             '2062': _I18nMessage;
             '2068': _I18nMessage;
-          };
-          '21': {
+          }>;
+          '21': Partial<{
             '21': _I18nMessage;
             '211': _I18nMessage;
             '212': _I18nMessage;
@@ -5595,8 +5595,8 @@ declare module '@bemedev/i18n' {
             '2191': _I18nMessage;
             '2193': _I18nMessage;
             '2198': _I18nMessage;
-          };
-          '22': {
+          }>;
+          '22': Partial<{
             '22': _I18nMessage;
             '221': _I18nMessage;
             '222': _I18nMessage;
@@ -5628,8 +5628,8 @@ declare module '@bemedev/i18n' {
             '2292': _I18nMessage;
             '2295': _I18nMessage;
             '2298': _I18nMessage;
-          };
-          '23': {
+          }>;
+          '23': Partial<{
             '23': _I18nMessage;
             '231': _I18nMessage;
             '232': _I18nMessage;
@@ -5661,8 +5661,8 @@ declare module '@bemedev/i18n' {
             '2344': _I18nMessage;
             '2351': _I18nMessage;
             '2358': _I18nMessage;
-          };
-          '24': {
+          }>;
+          '24': Partial<{
             '24': _I18nMessage;
             '241': _I18nMessage;
             '242': _I18nMessage;
@@ -5706,9 +5706,13 @@ declare module '@bemedev/i18n' {
             '2496': _I18nMessage;
             '2497': _I18nMessage;
             '2498': _I18nMessage;
-          };
-          '25': { '25': _I18nMessage; '251': _I18nMessage; '252': _I18nMessage };
-          '26': {
+          }>;
+          '25': Partial<{
+            '25': _I18nMessage;
+            '251': _I18nMessage;
+            '252': _I18nMessage;
+          }>;
+          '26': Partial<{
             '26': _I18nMessage;
             '261': _I18nMessage;
             '262': _I18nMessage;
@@ -5716,8 +5720,8 @@ declare module '@bemedev/i18n' {
             '265': _I18nMessage;
             '266': _I18nMessage;
             '268': _I18nMessage;
-          };
-          '27': {
+          }>;
+          '27': Partial<{
             '27': _I18nMessage;
             '271': _I18nMessage;
             '272': _I18nMessage;
@@ -5764,8 +5768,8 @@ declare module '@bemedev/i18n' {
             '2781': _I18nMessage;
             '2782': _I18nMessage;
             '2785': _I18nMessage;
-          };
-          '28': {
+          }>;
+          '28': Partial<{
             '28': _I18nMessage;
             '281': _I18nMessage;
             '282': _I18nMessage;
@@ -5797,8 +5801,8 @@ declare module '@bemedev/i18n' {
             '2846': _I18nMessage;
             '2847': _I18nMessage;
             '2848': _I18nMessage;
-          };
-          '29': {
+          }>;
+          '29': Partial<{
             '29': _I18nMessage;
             '291': _I18nMessage;
             '292': _I18nMessage;
@@ -5856,10 +5860,10 @@ declare module '@bemedev/i18n' {
             '2975': _I18nMessage;
             '2977': _I18nMessage;
             '2978': _I18nMessage;
-          };
-        };
-        '3': {
-          '31': {
+          }>;
+        }>;
+        '3': Partial<{
+          '31': Partial<{
             '31': _I18nMessage;
             '311': _I18nMessage;
             '312': _I18nMessage;
@@ -5868,14 +5872,14 @@ declare module '@bemedev/i18n' {
             '3112': _I18nMessage;
             '3121': _I18nMessage;
             '3122': _I18nMessage;
-          };
-          '32': {
+          }>;
+          '32': Partial<{
             '32': _I18nMessage;
             '321': _I18nMessage;
             '322': _I18nMessage;
             '323': _I18nMessage;
-          };
-          '33': {
+          }>;
+          '33': Partial<{
             '33': _I18nMessage;
             '331': _I18nMessage;
             '332': _I18nMessage;
@@ -5887,8 +5891,8 @@ declare module '@bemedev/i18n' {
             '3352': _I18nMessage;
             '3353': _I18nMessage;
             '3358': _I18nMessage;
-          };
-          '34': {
+          }>;
+          '34': Partial<{
             '34': _I18nMessage;
             '341': _I18nMessage;
             '342': _I18nMessage;
@@ -5902,8 +5906,8 @@ declare module '@bemedev/i18n' {
             '3432': _I18nMessage;
             '3441': _I18nMessage;
             '3442': _I18nMessage;
-          };
-          '35': {
+          }>;
+          '35': Partial<{
             '35': _I18nMessage;
             '351': _I18nMessage;
             '352': _I18nMessage;
@@ -5911,9 +5915,13 @@ declare module '@bemedev/i18n' {
             '3512': _I18nMessage;
             '3521': _I18nMessage;
             '3522': _I18nMessage;
-          };
-          '36': { '36': _I18nMessage; '361': _I18nMessage; '362': _I18nMessage };
-          '37': {
+          }>;
+          '36': Partial<{
+            '36': _I18nMessage;
+            '361': _I18nMessage;
+            '362': _I18nMessage;
+          }>;
+          '37': Partial<{
             '37': _I18nMessage;
             '371': _I18nMessage;
             '372': _I18nMessage;
@@ -5922,8 +5930,8 @@ declare module '@bemedev/i18n' {
             '3721': _I18nMessage;
             '3722': _I18nMessage;
             '3723': _I18nMessage;
-          };
-          '38': {
+          }>;
+          '38': Partial<{
             '38': _I18nMessage;
             '381': _I18nMessage;
             '382': _I18nMessage;
@@ -5933,8 +5941,8 @@ declare module '@bemedev/i18n' {
             '388': _I18nMessage;
             '3871': _I18nMessage;
             '3872': _I18nMessage;
-          };
-          '39': {
+          }>;
+          '39': Partial<{
             '39': _I18nMessage;
             '391': _I18nMessage;
             '392': _I18nMessage;
@@ -5944,10 +5952,10 @@ declare module '@bemedev/i18n' {
             '396': _I18nMessage;
             '397': _I18nMessage;
             '398': _I18nMessage;
-          };
-        };
-        '4': {
-          '40': {
+          }>;
+        }>;
+        '4': Partial<{
+          '40': Partial<{
             '40': _I18nMessage;
             '401': _I18nMessage;
             '402': _I18nMessage;
@@ -5969,8 +5977,8 @@ declare module '@bemedev/i18n' {
             '4093': _I18nMessage;
             '4094': _I18nMessage;
             '4098': _I18nMessage;
-          };
-          '41': {
+          }>;
+          '41': Partial<{
             '41': _I18nMessage;
             '411': _I18nMessage;
             '412': _I18nMessage;
@@ -5999,8 +6007,8 @@ declare module '@bemedev/i18n' {
             '4192': _I18nMessage;
             '4194': _I18nMessage;
             '4198': _I18nMessage;
-          };
-          '42': {
+          }>;
+          '42': Partial<{
             '42': _I18nMessage;
             '421': _I18nMessage;
             '422': _I18nMessage;
@@ -6026,8 +6034,8 @@ declare module '@bemedev/i18n' {
             '4281': _I18nMessage;
             '4286': _I18nMessage;
             '4287': _I18nMessage;
-          };
-          '43': {
+          }>;
+          '43': Partial<{
             '43': _I18nMessage;
             '431': _I18nMessage;
             '432': _I18nMessage;
@@ -6045,8 +6053,8 @@ declare module '@bemedev/i18n' {
             '4382': _I18nMessage;
             '4386': _I18nMessage;
             '4387': _I18nMessage;
-          };
-          '44': {
+          }>;
+          '44': Partial<{
             '44': _I18nMessage;
             '441': _I18nMessage;
             '442': _I18nMessage;
@@ -6088,16 +6096,16 @@ declare module '@bemedev/i18n' {
             '4495': _I18nMessage;
             '4496': _I18nMessage;
             '4499': _I18nMessage;
-          };
-          '45': {
+          }>;
+          '45': Partial<{
             '45': _I18nMessage;
             '451': _I18nMessage;
             '452': _I18nMessage;
             '458': _I18nMessage;
             '4581': _I18nMessage;
             '4582': _I18nMessage;
-          };
-          '46': {
+          }>;
+          '46': Partial<{
             '46': _I18nMessage;
             '461': _I18nMessage;
             '462': _I18nMessage;
@@ -6116,8 +6124,8 @@ declare module '@bemedev/i18n' {
             '4619': _I18nMessage;
             '4621': _I18nMessage;
             '4626': _I18nMessage;
-          };
-          '47': {
+          }>;
+          '47': Partial<{
             '47': _I18nMessage;
             '471': _I18nMessage;
             '472': _I18nMessage;
@@ -6140,8 +6148,8 @@ declare module '@bemedev/i18n' {
             '4791': _I18nMessage;
             '4792': _I18nMessage;
             '4798': _I18nMessage;
-          };
-          '48': {
+          }>;
+          '48': Partial<{
             '48': _I18nMessage;
             '481': _I18nMessage;
             '482': _I18nMessage;
@@ -6158,8 +6166,8 @@ declare module '@bemedev/i18n' {
             '4852': _I18nMessage;
             '4857': _I18nMessage;
             '4858': _I18nMessage;
-          };
-          '49': {
+          }>;
+          '49': Partial<{
             '49': _I18nMessage;
             '490': _I18nMessage;
             '491': _I18nMessage;
@@ -6181,10 +6189,10 @@ declare module '@bemedev/i18n' {
             '4983': _I18nMessage;
             '4991': _I18nMessage;
             '4998': _I18nMessage;
-          };
-        };
-        '5': {
-          '50': {
+          }>;
+        }>;
+        '5': Partial<{
+          '50': Partial<{
             '50': _I18nMessage;
             '501': _I18nMessage;
             '502': _I18nMessage;
@@ -6210,8 +6218,8 @@ declare module '@bemedev/i18n' {
             '5061': _I18nMessage;
             '5062': _I18nMessage;
             '5063': _I18nMessage;
-          };
-          '51': {
+          }>;
+          '51': Partial<{
             '51': _I18nMessage;
             '511': _I18nMessage;
             '512': _I18nMessage;
@@ -6224,8 +6232,8 @@ declare module '@bemedev/i18n' {
             '5185': _I18nMessage;
             '5186': _I18nMessage;
             '5187': _I18nMessage;
-          };
-          '52': {
+          }>;
+          '52': Partial<{
             '52': _I18nMessage;
             '521': _I18nMessage;
             '522': _I18nMessage;
@@ -6234,31 +6242,31 @@ declare module '@bemedev/i18n' {
             '526': _I18nMessage;
             '5211': _I18nMessage;
             '5212': _I18nMessage;
-          };
-          '53': {
+          }>;
+          '53': Partial<{
             '53': _I18nMessage;
             '531': _I18nMessage;
             '532': _I18nMessage;
             '533': _I18nMessage;
             '536': _I18nMessage;
             '538': _I18nMessage;
-          };
-          '54': {
+          }>;
+          '54': Partial<{
             '54': _I18nMessage;
             '541': _I18nMessage;
             '542': _I18nMessage;
             '543': _I18nMessage;
             '544': _I18nMessage;
             '545': _I18nMessage;
-          };
-          '56': {
+          }>;
+          '56': Partial<{
             '56': _I18nMessage;
             '561': _I18nMessage;
             '564': _I18nMessage;
             '565': _I18nMessage;
             '566': _I18nMessage;
-          };
-          '57': {
+          }>;
+          '57': Partial<{
             '57': _I18nMessage;
             '571': _I18nMessage;
             '572': _I18nMessage;
@@ -6269,15 +6277,15 @@ declare module '@bemedev/i18n' {
             '5722': _I18nMessage;
             '5731': _I18nMessage;
             '5732': _I18nMessage;
-          };
-          '58': {
+          }>;
+          '58': Partial<{
             '58': _I18nMessage;
             '581': _I18nMessage;
             '582': _I18nMessage;
             '585': _I18nMessage;
             '588': _I18nMessage;
-          };
-          '59': {
+          }>;
+          '59': Partial<{
             '59': _I18nMessage;
             '590': _I18nMessage;
             '591': _I18nMessage;
@@ -6285,10 +6293,10 @@ declare module '@bemedev/i18n' {
             '593': _I18nMessage;
             '594': _I18nMessage;
             '599': _I18nMessage;
-          };
-        };
-        '6': {
-          '60': {
+          }>;
+        }>;
+        '6': Partial<{
+          '60': Partial<{
             '60': _I18nMessage;
             '601': _I18nMessage;
             '602': _I18nMessage;
@@ -6329,8 +6337,8 @@ declare module '@bemedev/i18n' {
             '6082': _I18nMessage;
             '6083': _I18nMessage;
             '6089': _I18nMessage;
-          };
-          '61': {
+          }>;
+          '61': Partial<{
             '61': _I18nMessage;
             '611': _I18nMessage;
             '612': _I18nMessage;
@@ -6341,8 +6349,8 @@ declare module '@bemedev/i18n' {
             '6181': _I18nMessage;
             '6182': _I18nMessage;
             '6183': _I18nMessage;
-          };
-          '62': {
+          }>;
+          '62': Partial<{
             '62': _I18nMessage;
             '621': _I18nMessage;
             '622': _I18nMessage;
@@ -6388,8 +6396,8 @@ declare module '@bemedev/i18n' {
             '6282': _I18nMessage;
             '6283': _I18nMessage;
             '6288': _I18nMessage;
-          };
-          '63': {
+          }>;
+          '63': Partial<{
             '63': _I18nMessage;
             '631': _I18nMessage;
             '632': _I18nMessage;
@@ -6421,8 +6429,8 @@ declare module '@bemedev/i18n' {
             '6382': _I18nMessage;
             '6383': _I18nMessage;
             '6384': _I18nMessage;
-          };
-          '64': {
+          }>;
+          '64': Partial<{
             '64': _I18nMessage;
             '641': _I18nMessage;
             '645': _I18nMessage;
@@ -6445,8 +6453,8 @@ declare module '@bemedev/i18n' {
             '6473': _I18nMessage;
             '6474': _I18nMessage;
             '6478': _I18nMessage;
-          };
-          '65': {
+          }>;
+          '65': Partial<{
             '65': _I18nMessage;
             '651': _I18nMessage;
             '652': _I18nMessage;
@@ -6465,8 +6473,8 @@ declare module '@bemedev/i18n' {
             '6593': _I18nMessage;
             '6594': _I18nMessage;
             '6598': _I18nMessage;
-          };
-          '66': {
+          }>;
+          '66': Partial<{
             '66': _I18nMessage;
             '661': _I18nMessage;
             '662': _I18nMessage;
@@ -6505,8 +6513,8 @@ declare module '@bemedev/i18n' {
             '6682': _I18nMessage;
             '6683': _I18nMessage;
             '6684': _I18nMessage;
-          };
-          '67': {
+          }>;
+          '67': Partial<{
             '67': _I18nMessage;
             '671': _I18nMessage;
             '672': _I18nMessage;
@@ -6535,8 +6543,8 @@ declare module '@bemedev/i18n' {
             '6791': _I18nMessage;
             '6795': _I18nMessage;
             '6798': _I18nMessage;
-          };
-          '68': {
+          }>;
+          '68': Partial<{
             '68': _I18nMessage;
             '681': _I18nMessage;
             '687': _I18nMessage;
@@ -6545,8 +6553,8 @@ declare module '@bemedev/i18n' {
             '6813': _I18nMessage;
             '6872': _I18nMessage;
             '6878': _I18nMessage;
-          };
-          '69': {
+          }>;
+          '69': Partial<{
             '69': _I18nMessage;
             '691': _I18nMessage;
             '697': _I18nMessage;
@@ -6556,10 +6564,10 @@ declare module '@bemedev/i18n' {
             '6914': _I18nMessage;
             '6971': _I18nMessage;
             '6972': _I18nMessage;
-          };
-        };
-        '7': {
-          '70': {
+          }>;
+        }>;
+        '7': Partial<{
+          '70': Partial<{
             '70': _I18nMessage;
             '701': _I18nMessage;
             '702': _I18nMessage;
@@ -6600,8 +6608,8 @@ declare module '@bemedev/i18n' {
             '7076': _I18nMessage;
             '7077': _I18nMessage;
             '7078': _I18nMessage;
-          };
-          '71': {
+          }>;
+          '71': Partial<{
             '71': _I18nMessage;
             '711': _I18nMessage;
             '712': _I18nMessage;
@@ -6610,14 +6618,14 @@ declare module '@bemedev/i18n' {
             '7181': _I18nMessage;
             '7182': _I18nMessage;
             '7183': _I18nMessage;
-          };
-          '72': {
+          }>;
+          '72': Partial<{
             '72': _I18nMessage;
             '721': _I18nMessage;
             '722': _I18nMessage;
             '726': _I18nMessage;
-          };
-          '73': {
+          }>;
+          '73': Partial<{
             '73': _I18nMessage;
             '734': _I18nMessage;
             '735': _I18nMessage;
@@ -6629,8 +6637,8 @@ declare module '@bemedev/i18n' {
             '7352': _I18nMessage;
             '7371': _I18nMessage;
             '7372': _I18nMessage;
-          };
-          '75': {
+          }>;
+          '75': Partial<{
             '75': _I18nMessage;
             '752': _I18nMessage;
             '753': _I18nMessage;
@@ -6645,8 +6653,8 @@ declare module '@bemedev/i18n' {
             '7593': _I18nMessage;
             '7594': _I18nMessage;
             '7598': _I18nMessage;
-          };
-          '77': {
+          }>;
+          '77': Partial<{
             '77': _I18nMessage;
             '771': _I18nMessage;
             '772': _I18nMessage;
@@ -6662,9 +6670,13 @@ declare module '@bemedev/i18n' {
             '7791': _I18nMessage;
             '7795': _I18nMessage;
             '7798': _I18nMessage;
-          };
-          '78': { '78': _I18nMessage; '781': _I18nMessage; '787': _I18nMessage };
-          '79': {
+          }>;
+          '78': Partial<{
+            '78': _I18nMessage;
+            '781': _I18nMessage;
+            '787': _I18nMessage;
+          }>;
+          '79': Partial<{
             '79': _I18nMessage;
             '791': _I18nMessage;
             '797': _I18nMessage;
@@ -6675,46 +6687,46 @@ declare module '@bemedev/i18n' {
             '7914': _I18nMessage;
             '7971': _I18nMessage;
             '7972': _I18nMessage;
-          };
-        };
-        '8': {
-          '81': {
+          }>;
+        }>;
+        '8': Partial<{
+          '81': Partial<{
             '81': _I18nMessage;
             '811': _I18nMessage;
             '812': _I18nMessage;
             '816': _I18nMessage;
-          };
-          '82': {
+          }>;
+          '82': Partial<{
             '82': _I18nMessage;
             '821': _I18nMessage;
             '822': _I18nMessage;
             '826': _I18nMessage;
-          };
-          '83': {
+          }>;
+          '83': Partial<{
             '83': _I18nMessage;
             '831': _I18nMessage;
             '834': _I18nMessage;
             '835': _I18nMessage;
             '836': _I18nMessage;
             '839': _I18nMessage;
-          };
-          '84': {
+          }>;
+          '84': Partial<{
             '84': _I18nMessage;
             '841': _I18nMessage;
             '845': _I18nMessage;
             '846': _I18nMessage;
             '848': _I18nMessage;
             '849': _I18nMessage;
-          };
-          '85': {
+          }>;
+          '85': Partial<{
             '85': _I18nMessage;
             '851': _I18nMessage;
             '852': _I18nMessage;
             '853': _I18nMessage;
             '854': _I18nMessage;
             '858': _I18nMessage;
-          };
-          '86': {
+          }>;
+          '86': Partial<{
             '86': _I18nMessage;
             '861': _I18nMessage;
             '862': _I18nMessage;
@@ -6722,21 +6734,21 @@ declare module '@bemedev/i18n' {
             '864': _I18nMessage;
             '865': _I18nMessage;
             '868': _I18nMessage;
-          };
-          '87': {
+          }>;
+          '87': Partial<{
             '87': _I18nMessage;
             '871': _I18nMessage;
             '874': _I18nMessage;
             '878': _I18nMessage;
-          };
-          '88': {
+          }>;
+          '88': Partial<{
             '88': _I18nMessage;
             '881': _I18nMessage;
             '884': _I18nMessage;
             '886': _I18nMessage;
             '888': _I18nMessage;
-          };
-          '89': {
+          }>;
+          '89': Partial<{
             '89': _I18nMessage;
             '891': _I18nMessage;
             '892': _I18nMessage;
@@ -6747,10 +6759,10 @@ declare module '@bemedev/i18n' {
             '8913': _I18nMessage;
             '8991': _I18nMessage;
             '8994': _I18nMessage;
-          };
-        };
-        '9': {
-          '90': {
+          }>;
+        }>;
+        '9': Partial<{
+          '90': Partial<{
             '90': _I18nMessage;
             '901': _I18nMessage;
             '902': _I18nMessage;
@@ -6792,17 +6804,21 @@ declare module '@bemedev/i18n' {
             '9082': _I18nMessage;
             '9083': _I18nMessage;
             '9088': _I18nMessage;
-          };
-          '91': { '91': _I18nMessage; '911': _I18nMessage; '915': _I18nMessage };
-          '92': { '92': _I18nMessage };
-          '93': { '93': _I18nMessage };
-          '94': { '94': _I18nMessage };
-          '95': { '95': _I18nMessage };
-          '96': { '96': _I18nMessage };
-          '97': { '97': _I18nMessage };
-          '98': { '98': _I18nMessage };
-          '99': { '99': _I18nMessage };
-        };
+          }>;
+          '91': Partial<{
+            '91': _I18nMessage;
+            '911': _I18nMessage;
+            '915': _I18nMessage;
+          }>;
+          '92': Partial<{ '92': _I18nMessage }>;
+          '93': Partial<{ '93': _I18nMessage }>;
+          '94': Partial<{ '94': _I18nMessage }>;
+          '95': Partial<{ '95': _I18nMessage }>;
+          '96': Partial<{ '96': _I18nMessage }>;
+          '97': Partial<{ '97': _I18nMessage }>;
+          '98': Partial<{ '98': _I18nMessage }>;
+          '99': Partial<{ '99': _I18nMessage }>;
+        }>;
       }>;
     };
 
@@ -12186,29 +12202,38 @@ declare module '@bemedev/i18n' {
         'regions.[9].zones.[4].title': string;
       };
       translation: Partial<{
-        meta: {
+        meta: Partial<{
           localee: _I18nMessage;
           appName: _I18nMessage;
           version: _I18nMessage;
-        };
-        regions: Array<{
-          name: _I18nMessage;
-          code: _I18nMessage;
-          stats: {
-            population: _I18nMessage;
-            area: _I18nMessage;
-            active: _I18nMessage;
-          };
-          zones: Array<{
-            title: _I18nMessage;
-            metrics: Array<{
-              label: _I18nMessage;
-              value: _I18nMessage;
-              unit: _I18nMessage;
-              history: Array<_I18nMessage>;
-            }>;
-          }>;
         }>;
+        regions: Array<
+          | Partial<{
+              name: _I18nMessage;
+              code: _I18nMessage;
+              stats: Partial<{
+                population: _I18nMessage;
+                area: _I18nMessage;
+                active: _I18nMessage;
+              }>;
+              zones: Array<
+                | Partial<{
+                    title: _I18nMessage;
+                    metrics: Array<
+                      | Partial<{
+                          label: _I18nMessage;
+                          value: _I18nMessage;
+                          unit: _I18nMessage;
+                          history: Array<_I18nMessage | undefined>;
+                        }>
+                      | undefined
+                    >;
+                  }>
+                | undefined
+              >;
+            }>
+          | undefined
+        >;
       }>;
     };
 
@@ -16631,17 +16656,27 @@ declare module '@bemedev/i18n' {
         'meta.updated': string;
       };
       translation: Partial<{
-        meta: { localee: _I18nMessage; title: _I18nMessage; updated: _I18nMessage };
-        groups: Array<{
+        meta: Partial<{
+          localee: _I18nMessage;
           title: _I18nMessage;
-          code: _I18nMessage;
-          items: Array<{
-            name: _I18nMessage;
-            description: _I18nMessage;
-            price: _I18nMessage;
-            tags: Array<_I18nMessage>;
-          }>;
+          updated: _I18nMessage;
         }>;
+        groups: Array<
+          | Partial<{
+              title: _I18nMessage;
+              code: _I18nMessage;
+              items: Array<
+                | Partial<{
+                    name: _I18nMessage;
+                    description: _I18nMessage;
+                    price: _I18nMessage;
+                    tags: Array<_I18nMessage | undefined>;
+                  }>
+                | undefined
+              >;
+            }>
+          | undefined
+        >;
       }>;
     };
 
@@ -17134,13 +17169,13 @@ declare module '@bemedev/i18n' {
         'sections.team.updated': string;
       };
       translation: Partial<{
-        meta: {
+        meta: Partial<{
           localee: _I18nMessage;
           appName: _I18nMessage;
           version: _I18nMessage;
           build: _I18nMessage;
-        };
-        navigation: {
+        }>;
+        navigation: Partial<{
           home: _I18nMessage;
           profile: _I18nMessage;
           settings: _I18nMessage;
@@ -17149,9 +17184,9 @@ declare module '@bemedev/i18n' {
           search: _I18nMessage;
           reports: _I18nMessage;
           account: _I18nMessage;
-        };
-        sections: {
-          overview: {
+        }>;
+        sections: Partial<{
+          overview: Partial<{
             title: _I18nMessage;
             subtitle: _I18nMessage;
             primary: _I18nMessage;
@@ -17160,8 +17195,8 @@ declare module '@bemedev/i18n' {
             updated: _I18nMessage;
             action: _I18nMessage;
             empty: _I18nMessage;
-          };
-          analytics: {
+          }>;
+          analytics: Partial<{
             title: _I18nMessage;
             subtitle: _I18nMessage;
             primary: _I18nMessage;
@@ -17170,8 +17205,8 @@ declare module '@bemedev/i18n' {
             updated: _I18nMessage;
             action: _I18nMessage;
             empty: _I18nMessage;
-          };
-          billing: {
+          }>;
+          billing: Partial<{
             title: _I18nMessage;
             subtitle: _I18nMessage;
             primary: _I18nMessage;
@@ -17180,8 +17215,8 @@ declare module '@bemedev/i18n' {
             updated: _I18nMessage;
             action: _I18nMessage;
             total: _I18nMessage;
-          };
-          team: {
+          }>;
+          team: Partial<{
             title: _I18nMessage;
             subtitle: _I18nMessage;
             primary: _I18nMessage;
@@ -17190,8 +17225,8 @@ declare module '@bemedev/i18n' {
             updated: _I18nMessage;
             action: _I18nMessage;
             empty: _I18nMessage;
-          };
-          security: {
+          }>;
+          security: Partial<{
             title: _I18nMessage;
             subtitle: _I18nMessage;
             primary: _I18nMessage;
@@ -17200,8 +17235,8 @@ declare module '@bemedev/i18n' {
             updated: _I18nMessage;
             action: _I18nMessage;
             empty: _I18nMessage;
-          };
-          integrations: {
+          }>;
+          integrations: Partial<{
             title: _I18nMessage;
             subtitle: _I18nMessage;
             primary: _I18nMessage;
@@ -17210,8 +17245,8 @@ declare module '@bemedev/i18n' {
             updated: _I18nMessage;
             action: _I18nMessage;
             empty: _I18nMessage;
-          };
-          notifications: {
+          }>;
+          notifications: Partial<{
             title: _I18nMessage;
             subtitle: _I18nMessage;
             primary: _I18nMessage;
@@ -17220,8 +17255,8 @@ declare module '@bemedev/i18n' {
             updated: _I18nMessage;
             action: _I18nMessage;
             empty: _I18nMessage;
-          };
-          support: {
+          }>;
+          support: Partial<{
             title: _I18nMessage;
             subtitle: _I18nMessage;
             primary: _I18nMessage;
@@ -17230,8 +17265,8 @@ declare module '@bemedev/i18n' {
             updated: _I18nMessage;
             action: _I18nMessage;
             empty: _I18nMessage;
-          };
-          audit: {
+          }>;
+          audit: Partial<{
             title: _I18nMessage;
             subtitle: _I18nMessage;
             primary: _I18nMessage;
@@ -17240,8 +17275,8 @@ declare module '@bemedev/i18n' {
             updated: _I18nMessage;
             action: _I18nMessage;
             empty: _I18nMessage;
-          };
-          exports: {
+          }>;
+          exports: Partial<{
             title: _I18nMessage;
             subtitle: _I18nMessage;
             primary: _I18nMessage;
@@ -17250,15 +17285,397 @@ declare module '@bemedev/i18n' {
             updated: _I18nMessage;
             action: _I18nMessage;
             empty: _I18nMessage;
-          };
-        };
-        inbox: Array<_I18nMessage>;
-        errors: {
+          }>;
+        }>;
+        inbox: Array<_I18nMessage | undefined>;
+        errors: Partial<{
           denied: _I18nMessage;
           failed: _I18nMessage;
           timeout: _I18nMessage;
           offline: _I18nMessage;
+        }>;
+      }>;
+    };
+
+    deepFallback: {
+      paths:
+        | 'organization'
+        | 'organization.divisions'
+        | 'organization.divisions.[0]'
+        | 'organization.divisions.[0].departments'
+        | 'organization.divisions.[0].departments.[0]'
+        | 'organization.divisions.[0].departments.[0].budget'
+        | 'organization.divisions.[0].departments.[0].name'
+        | 'organization.divisions.[0].departments.[0].teams'
+        | 'organization.divisions.[0].departments.[0].teams.[0]'
+        | 'organization.divisions.[0].departments.[0].teams.[0].label'
+        | 'organization.divisions.[0].departments.[0].teams.[0].members'
+        | 'organization.divisions.[0].departments.[0].teams.[0].members.[0]'
+        | 'organization.divisions.[0].departments.[0].teams.[0].members.[0].bio'
+        | 'organization.divisions.[0].departments.[0].teams.[0].members.[0].role'
+        | 'organization.divisions.[0].departments.[0].teams.[0].members.[0].skills'
+        | 'organization.divisions.[0].departments.[0].teams.[0].members.[0].skills.[0]'
+        | 'organization.divisions.[0].departments.[0].teams.[0].members.[0].skills.[1]'
+        | 'organization.divisions.[0].departments.[0].teams.[0].members.[0].skills.[2]'
+        | 'organization.divisions.[0].departments.[0].teams.[0].members.[1]'
+        | 'organization.divisions.[0].departments.[0].teams.[0].members.[1].bio'
+        | 'organization.divisions.[0].departments.[0].teams.[0].members.[1].role'
+        | 'organization.divisions.[0].departments.[0].teams.[0].members.[1].skills'
+        | 'organization.divisions.[0].departments.[0].teams.[0].members.[1].skills.[0]'
+        | 'organization.divisions.[0].departments.[0].teams.[0].members.[1].skills.[1]'
+        | 'organization.divisions.[0].departments.[0].teams.[0].status'
+        | 'organization.divisions.[0].departments.[0].teams.[1]'
+        | 'organization.divisions.[0].departments.[0].teams.[1].label'
+        | 'organization.divisions.[0].departments.[0].teams.[1].members'
+        | 'organization.divisions.[0].departments.[0].teams.[1].members.[0]'
+        | 'organization.divisions.[0].departments.[0].teams.[1].members.[0].bio'
+        | 'organization.divisions.[0].departments.[0].teams.[1].members.[0].role'
+        | 'organization.divisions.[0].departments.[0].teams.[1].members.[0].skills'
+        | 'organization.divisions.[0].departments.[0].teams.[1].members.[0].skills.[0]'
+        | 'organization.divisions.[0].departments.[0].teams.[1].members.[0].skills.[1]'
+        | 'organization.divisions.[0].departments.[0].teams.[1].status'
+        | 'organization.divisions.[0].departments.[1]'
+        | 'organization.divisions.[0].departments.[1].budget'
+        | 'organization.divisions.[0].departments.[1].name'
+        | 'organization.divisions.[0].departments.[1].teams'
+        | 'organization.divisions.[0].departments.[1].teams.[0]'
+        | 'organization.divisions.[0].departments.[1].teams.[0].label'
+        | 'organization.divisions.[0].departments.[1].teams.[0].members'
+        | 'organization.divisions.[0].departments.[1].teams.[0].members.[0]'
+        | 'organization.divisions.[0].departments.[1].teams.[0].members.[0].bio'
+        | 'organization.divisions.[0].departments.[1].teams.[0].members.[0].role'
+        | 'organization.divisions.[0].departments.[1].teams.[0].members.[0].skills'
+        | 'organization.divisions.[0].departments.[1].teams.[0].members.[0].skills.[0]'
+        | 'organization.divisions.[0].departments.[1].teams.[0].members.[0].skills.[1]'
+        | 'organization.divisions.[0].departments.[1].teams.[0].status'
+        | 'organization.divisions.[0].lead'
+        | 'organization.divisions.[0].lead.greeting'
+        | 'organization.divisions.[0].lead.name'
+        | 'organization.divisions.[0].title'
+        | 'organization.divisions.[1]'
+        | 'organization.divisions.[1].departments'
+        | 'organization.divisions.[1].departments.[0]'
+        | 'organization.divisions.[1].departments.[0].budget'
+        | 'organization.divisions.[1].departments.[0].name'
+        | 'organization.divisions.[1].departments.[0].teams'
+        | 'organization.divisions.[1].departments.[0].teams.[0]'
+        | 'organization.divisions.[1].departments.[0].teams.[0].label'
+        | 'organization.divisions.[1].departments.[0].teams.[0].members'
+        | 'organization.divisions.[1].departments.[0].teams.[0].members.[0]'
+        | 'organization.divisions.[1].departments.[0].teams.[0].members.[0].bio'
+        | 'organization.divisions.[1].departments.[0].teams.[0].members.[0].role'
+        | 'organization.divisions.[1].departments.[0].teams.[0].members.[0].skills'
+        | 'organization.divisions.[1].departments.[0].teams.[0].members.[0].skills.[0]'
+        | 'organization.divisions.[1].departments.[0].teams.[0].members.[0].skills.[1]'
+        | 'organization.divisions.[1].departments.[0].teams.[0].status'
+        | 'organization.divisions.[1].lead'
+        | 'organization.divisions.[1].lead.greeting'
+        | 'organization.divisions.[1].lead.name'
+        | 'organization.divisions.[1].title'
+        | 'organization.name'
+        | 'organization.summary';
+      params: {
+        'organization.divisions.[0].departments.[0].budget': { amount: number };
+        'organization.divisions.[0].departments.[0].teams.[0].members.[0].bio': {
+          alias: string;
         };
+        'organization.divisions.[0].departments.[0].teams.[0].members.[1].bio': {
+          alias: string;
+        };
+        'organization.divisions.[0].departments.[0].teams.[0].status': {
+          state: 'active' | 'paused';
+        };
+        'organization.divisions.[0].departments.[0].teams.[1].members.[0].bio': {
+          alias: string;
+        };
+        'organization.divisions.[0].departments.[0].teams.[1].status': {
+          state: 'active' | 'paused';
+        };
+        'organization.divisions.[0].departments.[1].budget': { amount: number };
+        'organization.divisions.[0].departments.[1].teams.[0].members.[0].bio': {
+          alias: string;
+        };
+        'organization.divisions.[0].departments.[1].teams.[0].status': {
+          state: 'active' | 'paused';
+        };
+        'organization.divisions.[0].lead.greeting': { who: string };
+        'organization.divisions.[1].departments.[0].budget': { amount: number };
+        'organization.divisions.[1].departments.[0].teams.[0].members.[0].bio': {
+          alias: string;
+        };
+        'organization.divisions.[1].departments.[0].teams.[0].status': {
+          state: 'active' | 'paused';
+        };
+        'organization.divisions.[1].lead.greeting': { who: string };
+        'organization.summary': { count: number };
+      };
+      values: {
+        organization: {
+          name: string;
+          summary: string;
+          divisions: Array<{
+            title: string;
+            lead: { name: string; greeting: string };
+            departments: Array<{
+              name: string;
+              budget: string;
+              teams: Array<{
+                label: string;
+                status: string;
+                members: Array<{ role: string; bio: string; skills: Array<string> }>;
+              }>;
+            }>;
+          }>;
+        };
+        'organization.divisions': Array<{
+          title: string;
+          lead: { name: string; greeting: string };
+          departments: Array<{
+            name: string;
+            budget: string;
+            teams: Array<{
+              label: string;
+              status: string;
+              members: Array<{ role: string; bio: string; skills: Array<string> }>;
+            }>;
+          }>;
+        }>;
+        'organization.divisions.[0]': {
+          title: string;
+          lead: { name: string; greeting: string };
+          departments: Array<{
+            name: string;
+            budget: string;
+            teams: Array<{
+              label: string;
+              status: string;
+              members: Array<{ role: string; bio: string; skills: Array<string> }>;
+            }>;
+          }>;
+        };
+        'organization.divisions.[0].departments': Array<{
+          name: string;
+          budget: string;
+          teams: Array<{
+            label: string;
+            status: string;
+            members: Array<{ role: string; bio: string; skills: Array<string> }>;
+          }>;
+        }>;
+        'organization.divisions.[0].departments.[0]': {
+          name: string;
+          budget: string;
+          teams: Array<{
+            label: string;
+            status: string;
+            members: Array<{ role: string; bio: string; skills: Array<string> }>;
+          }>;
+        };
+        'organization.divisions.[0].departments.[0].budget': string;
+        'organization.divisions.[0].departments.[0].name': string;
+        'organization.divisions.[0].departments.[0].teams': Array<{
+          label: string;
+          status: string;
+          members: Array<{ role: string; bio: string; skills: Array<string> }>;
+        }>;
+        'organization.divisions.[0].departments.[0].teams.[0]': {
+          label: string;
+          status: string;
+          members: Array<{ role: string; bio: string; skills: Array<string> }>;
+        };
+        'organization.divisions.[0].departments.[0].teams.[0].label': string;
+        'organization.divisions.[0].departments.[0].teams.[0].members': Array<{
+          role: string;
+          bio: string;
+          skills: Array<string>;
+        }>;
+        'organization.divisions.[0].departments.[0].teams.[0].members.[0]': {
+          role: string;
+          bio: string;
+          skills: Array<string>;
+        };
+        'organization.divisions.[0].departments.[0].teams.[0].members.[0].bio': string;
+        'organization.divisions.[0].departments.[0].teams.[0].members.[0].role': string;
+        'organization.divisions.[0].departments.[0].teams.[0].members.[0].skills': Array<string>;
+        'organization.divisions.[0].departments.[0].teams.[0].members.[0].skills.[0]': string;
+        'organization.divisions.[0].departments.[0].teams.[0].members.[0].skills.[1]': string;
+        'organization.divisions.[0].departments.[0].teams.[0].members.[0].skills.[2]': string;
+        'organization.divisions.[0].departments.[0].teams.[0].members.[1]': {
+          role: string;
+          bio: string;
+          skills: Array<string>;
+        };
+        'organization.divisions.[0].departments.[0].teams.[0].members.[1].bio': string;
+        'organization.divisions.[0].departments.[0].teams.[0].members.[1].role': string;
+        'organization.divisions.[0].departments.[0].teams.[0].members.[1].skills': Array<string>;
+        'organization.divisions.[0].departments.[0].teams.[0].members.[1].skills.[0]': string;
+        'organization.divisions.[0].departments.[0].teams.[0].members.[1].skills.[1]': string;
+        'organization.divisions.[0].departments.[0].teams.[0].status': string;
+        'organization.divisions.[0].departments.[0].teams.[1]': {
+          label: string;
+          status: string;
+          members: Array<{ role: string; bio: string; skills: Array<string> }>;
+        };
+        'organization.divisions.[0].departments.[0].teams.[1].label': string;
+        'organization.divisions.[0].departments.[0].teams.[1].members': Array<{
+          role: string;
+          bio: string;
+          skills: Array<string>;
+        }>;
+        'organization.divisions.[0].departments.[0].teams.[1].members.[0]': {
+          role: string;
+          bio: string;
+          skills: Array<string>;
+        };
+        'organization.divisions.[0].departments.[0].teams.[1].members.[0].bio': string;
+        'organization.divisions.[0].departments.[0].teams.[1].members.[0].role': string;
+        'organization.divisions.[0].departments.[0].teams.[1].members.[0].skills': Array<string>;
+        'organization.divisions.[0].departments.[0].teams.[1].members.[0].skills.[0]': string;
+        'organization.divisions.[0].departments.[0].teams.[1].members.[0].skills.[1]': string;
+        'organization.divisions.[0].departments.[0].teams.[1].status': string;
+        'organization.divisions.[0].departments.[1]': {
+          name: string;
+          budget: string;
+          teams: Array<{
+            label: string;
+            status: string;
+            members: Array<{ role: string; bio: string; skills: Array<string> }>;
+          }>;
+        };
+        'organization.divisions.[0].departments.[1].budget': string;
+        'organization.divisions.[0].departments.[1].name': string;
+        'organization.divisions.[0].departments.[1].teams': Array<{
+          label: string;
+          status: string;
+          members: Array<{ role: string; bio: string; skills: Array<string> }>;
+        }>;
+        'organization.divisions.[0].departments.[1].teams.[0]': {
+          label: string;
+          status: string;
+          members: Array<{ role: string; bio: string; skills: Array<string> }>;
+        };
+        'organization.divisions.[0].departments.[1].teams.[0].label': string;
+        'organization.divisions.[0].departments.[1].teams.[0].members': Array<{
+          role: string;
+          bio: string;
+          skills: Array<string>;
+        }>;
+        'organization.divisions.[0].departments.[1].teams.[0].members.[0]': {
+          role: string;
+          bio: string;
+          skills: Array<string>;
+        };
+        'organization.divisions.[0].departments.[1].teams.[0].members.[0].bio': string;
+        'organization.divisions.[0].departments.[1].teams.[0].members.[0].role': string;
+        'organization.divisions.[0].departments.[1].teams.[0].members.[0].skills': Array<string>;
+        'organization.divisions.[0].departments.[1].teams.[0].members.[0].skills.[0]': string;
+        'organization.divisions.[0].departments.[1].teams.[0].members.[0].skills.[1]': string;
+        'organization.divisions.[0].departments.[1].teams.[0].status': string;
+        'organization.divisions.[0].lead': { name: string; greeting: string };
+        'organization.divisions.[0].lead.greeting': string;
+        'organization.divisions.[0].lead.name': string;
+        'organization.divisions.[0].title': string;
+        'organization.divisions.[1]': {
+          title: string;
+          lead: { name: string; greeting: string };
+          departments: Array<{
+            name: string;
+            budget: string;
+            teams: Array<{
+              label: string;
+              status: string;
+              members: Array<{ role: string; bio: string; skills: Array<string> }>;
+            }>;
+          }>;
+        };
+        'organization.divisions.[1].departments': Array<{
+          name: string;
+          budget: string;
+          teams: Array<{
+            label: string;
+            status: string;
+            members: Array<{ role: string; bio: string; skills: Array<string> }>;
+          }>;
+        }>;
+        'organization.divisions.[1].departments.[0]': {
+          name: string;
+          budget: string;
+          teams: Array<{
+            label: string;
+            status: string;
+            members: Array<{ role: string; bio: string; skills: Array<string> }>;
+          }>;
+        };
+        'organization.divisions.[1].departments.[0].budget': string;
+        'organization.divisions.[1].departments.[0].name': string;
+        'organization.divisions.[1].departments.[0].teams': Array<{
+          label: string;
+          status: string;
+          members: Array<{ role: string; bio: string; skills: Array<string> }>;
+        }>;
+        'organization.divisions.[1].departments.[0].teams.[0]': {
+          label: string;
+          status: string;
+          members: Array<{ role: string; bio: string; skills: Array<string> }>;
+        };
+        'organization.divisions.[1].departments.[0].teams.[0].label': string;
+        'organization.divisions.[1].departments.[0].teams.[0].members': Array<{
+          role: string;
+          bio: string;
+          skills: Array<string>;
+        }>;
+        'organization.divisions.[1].departments.[0].teams.[0].members.[0]': {
+          role: string;
+          bio: string;
+          skills: Array<string>;
+        };
+        'organization.divisions.[1].departments.[0].teams.[0].members.[0].bio': string;
+        'organization.divisions.[1].departments.[0].teams.[0].members.[0].role': string;
+        'organization.divisions.[1].departments.[0].teams.[0].members.[0].skills': Array<string>;
+        'organization.divisions.[1].departments.[0].teams.[0].members.[0].skills.[0]': string;
+        'organization.divisions.[1].departments.[0].teams.[0].members.[0].skills.[1]': string;
+        'organization.divisions.[1].departments.[0].teams.[0].status': string;
+        'organization.divisions.[1].lead': { name: string; greeting: string };
+        'organization.divisions.[1].lead.greeting': string;
+        'organization.divisions.[1].lead.name': string;
+        'organization.divisions.[1].title': string;
+        'organization.name': string;
+        'organization.summary': string;
+      };
+      translation: Partial<{
+        organization: Partial<{
+          name: _I18nMessage;
+          summary: _I18nMessage;
+          divisions: Array<
+            | Partial<{
+                title: _I18nMessage;
+                lead: Partial<{ name: _I18nMessage; greeting: _I18nMessage }>;
+                departments: Array<
+                  | Partial<{
+                      name: _I18nMessage;
+                      budget: _I18nMessage;
+                      teams: Array<
+                        | Partial<{
+                            label: _I18nMessage;
+                            status: _I18nMessage;
+                            members: Array<
+                              | Partial<{
+                                  role: _I18nMessage;
+                                  bio: _I18nMessage;
+                                  skills: Array<_I18nMessage | undefined>;
+                                }>
+                              | undefined
+                            >;
+                          }>
+                        | undefined
+                      >;
+                    }>
+                  | undefined
+                >;
+              }>
+            | undefined
+          >;
+        }>;
       }>;
     };
   }

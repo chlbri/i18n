@@ -1,4 +1,4 @@
-import { getTranslation } from '@bemedev/i18n';
+import { getTranslation, resolveTranslation } from '@bemedev/i18n';
 
 describe('#01 => unresolved traversal paths', () => {
   test('#01 => out-of-bounds index with a trailing segment returns undefined', () => {
@@ -17,5 +17,27 @@ describe('#01 => unresolved traversal paths', () => {
     expect(
       getTranslation('en', { greeting: 'Hello' }, 'greeting.extra'),
     ).toBeUndefined();
+  });
+
+  test('#04 => mismatched fallback shapes are ignored when merging containers', () => {
+    expect(
+      resolveTranslation(
+        [
+          ['fr', { items: ['Un'] }],
+          ['en', { items: 'Not an array' }],
+        ],
+        'items',
+      ),
+    ).toEqual(['Un']);
+
+    expect(
+      resolveTranslation(
+        [
+          ['fr', { group: { a: 'A' } }],
+          ['en', { group: 'Not an object' }],
+        ],
+        'group',
+      ),
+    ).toEqual({ a: 'A' });
   });
 });

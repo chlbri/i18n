@@ -60,8 +60,91 @@ export const addFn = <Main extends Fn, const Tr extends object = object>(
 export const innerArgs = (translation: any, KEY: string, args?: any) => {
   if (translation instanceof CustomMessage) return args?.[KEY];
   if (typeof translation === 'object' && translation !== null) return args;
-  return {};
+  return args?.[KEY] ?? {};
 };
+
+/**
+ * Resolves a translation node across an ordered list of locale candidates,
+ * falling back recursively for missing properties in objects and missing
+ * elements in arrays.
+ *
+ * Plain strings and class {@linkcode CustomMessage} values are leaves: the
+ * highest-priority locale that defines the leaf wins and formats it. Arrays
+ * and plain objects merge across all matching candidates so untranslated
+ * elements and nested properties fall back to parent or main locales.
+ *
+ * @param candidates - Ordered `[locale, translations]` pairs from highest to lowest priority.
+ * @param key - Dot-path of the node to translate.
+ * @param args - Arguments keyed by the full path of each leaf, or leaf arguments at the top level.
+ * @param isNested - Whether this call is resolving a descendant of a container node.
+ * @returns The translated string, a fully translated object or array, or `undefined`.
+ */
+export function resolveTranslation(
+  candidates: [string, LanguageMessages][],
+  key: string,
+  args?: any,
+  isNested = false,
+): any {
+  const matches: { locale: string; value: any }[] = [];
+
+  for (const [locale, translations] of candidates) {
+    const value = getTranslationByKey(translations, key);
+    if (value != null) matches.push({ locale, value });
+  }
+
+  if (matches.length === 0) return undefined;
+
+  const first = matches[0];
+  const nodeArgs = isNested ? innerArgs(first.value, key, args) : args;
+  const argObj = nodeArgs || {};
+
+  if (typeof first.value === 'string') {
+    return performSubstitution(first.locale, first.value, argObj, {});
+  }
+
+  if (first.value instanceof CustomMessage) {
+    const { translate, args: msgArgs } = first.value;
+
+    return performSubstitution(first.locale, translate, argObj, msgArgs as any);
+  }
+
+  if (Array.isArray(first.value)) {
+    let maxLength = 0;
+    for (const { value } of matches) {
+      if (Array.isArray(value) && value.length > maxLength) {
+        maxLength = value.length;
+      }
+    }
+
+    const result: any[] = [];
+    for (let index = 0; index < maxLength; index++) {
+      const KEY = `${key}.[${index}]`;
+      result.push(resolveTranslation(candidates, KEY, nodeArgs, true));
+    }
+
+    return result;
+  }
+
+  const keys = new Set<string>();
+  for (let i = matches.length - 1; i >= 0; i--) {
+    const { value } = matches[i];
+    if (
+      typeof value === 'object' &&
+      !Array.isArray(value) &&
+      !(value instanceof CustomMessage)
+    ) {
+      for (const k of Object.keys(value)) keys.add(k);
+    }
+  }
+
+  const obj: any = {};
+  for (const k of keys) {
+    const KEY = `${key}.${k}`;
+    obj[k] = resolveTranslation(candidates, KEY, nodeArgs, true);
+  }
+
+  return obj;
+}
 
 /**
  * Translates a node of a recursive translation tree.
@@ -82,40 +165,7 @@ export function getTranslation(
   key: string,
   args?: any,
 ): any {
-  const translation = getTranslationByKey(translations, key);
-  const argObj = args || {};
-
-  if (typeof translation === 'string') {
-    return performSubstitution(locale, translation, argObj, {});
-  }
-
-  if (translation instanceof CustomMessage) {
-    const { translate, args } = translation;
-
-    return performSubstitution(locale, translate, argObj, args as any);
-  }
-
-  if (Array.isArray(translation)) {
-    return translation.map((t, index) => {
-      const KEY = `${key}.[${index}]`;
-
-      return getTranslation(locale, translations, KEY, innerArgs(t, KEY, args));
-    });
-  }
-
-  const isObject = typeof translation === 'object' && translation !== null;
-  if (isObject) {
-    const obj: any = {};
-
-    for (const [k, t] of Object.entries(translation)) {
-      const KEY = `${key}.${k}`;
-      obj[k] = getTranslation(locale, translations, KEY, innerArgs(t, KEY, args));
-    }
-
-    return obj;
-  }
-
-  return undefined;
+  return resolveTranslation([[locale, translations]], key, args);
 }
 
 /**
