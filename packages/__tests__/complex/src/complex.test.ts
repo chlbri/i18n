@@ -88,9 +88,7 @@ describe('catalog machine', () => {
 
   test('#04 => translates an object inside nested arrays', () => {
     const item = catalogMachine
-      .translate('groups.[0].items.[0]', {
-        'groups.[0].items.[0].price': { price: 9 },
-      })
+      .translate('groups.[0].items.[0]', { price: { price: 9 } })
       .to('en');
 
     expect(item).toEqual({
@@ -125,9 +123,7 @@ describe('atlas machine', () => {
 
   test('#03 => translates a metric object including its history array', () => {
     const metric = atlasMachine
-      .translate('regions.[0].zones.[1].metrics.[2]', {
-        'regions.[0].zones.[1].metrics.[2].value': { value: 9 },
-      })
+      .translate('regions.[0].zones.[1].metrics.[2]', { value: { value: 9 } })
       .to('en');
 
     expect(metric).toEqual({

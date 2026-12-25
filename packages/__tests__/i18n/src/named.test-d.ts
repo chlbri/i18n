@@ -35,7 +35,7 @@ test('named create is typed from the registry', () => {
 
   // `user` exists in the pre-computed registry, not necessarily in the config.
   expectTypeOf(
-    machine.translate('user', { 'user.name': { name: 'A' } }).to('fr'),
+    machine.translate('user', { name: { name: 'A' } }).to('fr'),
   ).toEqualTypeOf<{ name: string }>();
 
   expectTypeOf(

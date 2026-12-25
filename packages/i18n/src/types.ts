@@ -733,9 +733,9 @@ export type ArrayKey = `${string}[${number}]${string}`;
 /**
  * Parameter paths nested under a container path.
  *
- * Translating a whole object or array takes one argument object keyed by the
- * full path of each leaf, so container keys need to know about their
- * descendants (e.g. `'user'` -> `'user.greeting'`).
+ * Translating a whole object or array takes one argument object keyed relative
+ * to the requested path, so container keys need to know about their descendants
+ * (e.g. `'user'` -> `'greeting'`, or `'teams'` -> `'[0].status'`).
  *
  * @template | {@linkcode I18nMeta} `M` - Pre-computed translation metadata.
  * @template | {@linkcode string} `S` - Container path whose descendants are collected.
@@ -749,14 +749,16 @@ type _NestedParams<M extends I18nMeta, S extends string> = Extract<
  * Argument object for a container path.
  *
  * Maps every descendant found by type {@linkcode _NestedParams} to its parameter
- * type from type {@linkcode I18nMeta}, so one object can carry the arguments
- * of all leaves translated at once.
+ * type from type {@linkcode I18nMeta}, keyed relative to the container path, so
+ * one object can carry the arguments of all leaves translated at once.
  *
  * @template | {@linkcode I18nMeta} `M` - Pre-computed translation metadata.
  * @template | {@linkcode string} `S` - Container path being translated.
  */
 type _ContainerArgs<M extends I18nMeta, S extends string> = {
-  [K in _NestedParams<M, S>]: M['params'][K];
+  [
+    K in _NestedParams<M, S> as K extends `${S}.${infer R}` ? R : never
+  ]: M['params'][K];
 };
 
 /**

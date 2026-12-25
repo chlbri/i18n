@@ -31,9 +31,7 @@ test('catalog machine typings resolve nested arrays', () => {
   ).toEqualTypeOf<string>();
 
   const item = catalogMachine
-    .translate('groups.[0].items.[0]', {
-      'groups.[0].items.[0].price': { price: 1 },
-    })
+    .translate('groups.[0].items.[0]', { price: { price: 1 } })
     .to('en');
 
   expectTypeOf(item).toEqualTypeOf<{
@@ -58,9 +56,7 @@ test('atlas machine typings resolve four nested arrays', () => {
   ).toEqualTypeOf<string>();
 
   const metric = atlasMachine
-    .translate('regions.[0].zones.[1].metrics.[2]', {
-      'regions.[0].zones.[1].metrics.[2].value': { value: 1 },
-    })
+    .translate('regions.[0].zones.[1].metrics.[2]', { value: { value: 1 } })
     .to('en');
 
   expectTypeOf(metric).toEqualTypeOf<{

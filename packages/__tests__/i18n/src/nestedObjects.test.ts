@@ -9,15 +9,15 @@ import {
 describe('recursive translation objects', () => {
   test('#01 => translates a whole nested object', () => {
     const out = translate('user', {
-      'user.greeting': { name: 'John' },
-      'user.info.age': { age: 3 },
+      greeting: { name: 'John' },
+      'info.age': { age: 3 },
     }).to('en');
 
     expect(out).toEqual({ greeting: 'Hello John!', info: { age: '3 years old' } });
   });
 
   test('#02 => translates a whole array', () => {
-    const out = translate('inbox', { 'inbox.[1]': { count: 2 } }).to('en');
+    const out = translate('inbox', { '[1]': { count: 2 } }).to('en');
 
     expect(out).toEqual(['One message', '2 messages']);
   });
@@ -44,7 +44,7 @@ describe('recursive translation objects', () => {
     expect(
       translateWithLocale('es-ES', {
         key: 'user',
-        args: { 'user.greeting': { name: 'Ana' }, 'user.info.age': { age: 4 } },
+        args: { greeting: { name: 'Ana' }, 'info.age': { age: 4 } },
       }),
     ).toEqual({ greeting: '¡Hola Ana!', info: { age: '4 años' } });
   });
@@ -86,9 +86,9 @@ describe('recursive fallback to main translation', () => {
   test('#01 => falls back missing nested object props to main translation', () => {
     const out = fallbackMachine
       .translate('user', {
-        'user.greeting': { name: 'John' },
-        'user.plain': { name: 'John' },
-        'user.info.age': { age: 3 },
+        greeting: { name: 'John' },
+        plain: { name: 'John' },
+        'info.age': { age: 3 },
       })
       .to('fr');
 
@@ -100,9 +100,7 @@ describe('recursive fallback to main translation', () => {
   });
 
   test('#02 => falls back missing trailing array elements to main translation', () => {
-    const out = fallbackMachine
-      .translate('inbox', { 'inbox.[1]': { count: 4 } })
-      .to('fr');
+    const out = fallbackMachine.translate('inbox', { '[1]': { count: 4 } }).to('fr');
 
     expect(out).toEqual(['Un message', '4 messages', 'Archived']);
   });
@@ -126,9 +124,9 @@ describe('recursive fallback to main translation', () => {
   test('#05 => merges recursively across multi-level locale fallback chain', () => {
     const out = fallbackMachine
       .translate('user', {
-        'user.greeting': { name: 'Marc' },
-        'user.plain': { name: 'Marc' },
-        'user.info.age': { age: 7 },
+        greeting: { name: 'Marc' },
+        plain: { name: 'Marc' },
+        'info.age': { age: 7 },
       })
       .to('fr-CA');
 

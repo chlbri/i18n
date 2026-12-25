@@ -47,20 +47,34 @@ export const addFn = <Main extends Fn, const Tr extends object = object>(
 /**
  * Resolves the arguments to forward to a nested node.
  *
- * When a whole object or array is translated, arguments are keyed by the full
- * dot-path of each leaf (for example `{ 'nested.one': { LINE: 'x' } }`). A
- * class {@linkcode CustomMessage} leaf therefore receives only its own slice,
- * while a container forwards the whole map so deeper leaves can be resolved.
+ * When a whole object or array is translated, arguments are keyed relative to
+ * the translated key (for example `translate('user', { greeting: { name: 'x' } })`
+ * or `translate('user.info', { age: { age: 'x' } })`). A class
+ * {@linkcode CustomMessage} leaf therefore receives only its own slice, while a
+ * container forwards the whole map so deeper leaves can be resolved. Full
+ * dot-paths remain accepted as a fallback.
  *
  * @param translation - The node being translated.
  * @param KEY - Dot-path of that node.
- * @param args - Arguments keyed by the full path of each leaf.
+ * @param args - Arguments keyed relative to the root key (or by full path).
+ * @param relativeKey - The node path relative to the root key, when nested.
  * @returns The arguments to forward, or an empty object for leaves.
  */
-export const innerArgs = (translation: any, KEY: string, args?: any) => {
-  if (translation instanceof CustomMessage) return args?.[KEY];
+export const innerArgs = (
+  translation: any,
+  KEY: string,
+  args?: any,
+  relativeKey?: string,
+) => {
+  const pick = () => {
+    if (args == null) return undefined;
+    if (relativeKey != null && relativeKey in args) return args[relativeKey];
+    return args[KEY];
+  };
+
+  if (translation instanceof CustomMessage) return pick();
   if (typeof translation === 'object' && translation !== null) return args;
-  return args?.[KEY] ?? {};
+  return pick() ?? {};
 };
 
 /**
@@ -75,8 +89,9 @@ export const innerArgs = (translation: any, KEY: string, args?: any) => {
  *
  * @param candidates - Ordered `[locale, translations]` pairs from highest to lowest priority.
  * @param key - Dot-path of the node to translate.
- * @param args - Arguments keyed by the full path of each leaf, or leaf arguments at the top level.
+ * @param args - Arguments keyed relative to the root key (or by full path).
  * @param isNested - Whether this call is resolving a descendant of a container node.
+ * @param rootKey - The key originally requested, used to derive relative arg keys.
  * @returns The translated string, a fully translated object or array, or `undefined`.
  */
 export function resolveTranslation(
@@ -84,6 +99,7 @@ export function resolveTranslation(
   key: string,
   args?: any,
   isNested = false,
+  rootKey = key,
 ): any {
   const matches: { locale: string; value: any }[] = [];
 
@@ -95,7 +111,11 @@ export function resolveTranslation(
   if (matches.length === 0) return undefined;
 
   const first = matches[0];
-  const nodeArgs = isNested ? innerArgs(first.value, key, args) : args;
+  const relativeKey =
+    isNested && key.startsWith(`${rootKey}.`)
+      ? key.slice(rootKey.length + 1)
+      : undefined;
+  const nodeArgs = isNested ? innerArgs(first.value, key, args, relativeKey) : args;
   const argObj = nodeArgs || {};
 
   if (typeof first.value === 'string') {
@@ -119,7 +139,7 @@ export function resolveTranslation(
     const result: any[] = [];
     for (let index = 0; index < maxLength; index++) {
       const KEY = `${key}.[${index}]`;
-      result.push(resolveTranslation(candidates, KEY, nodeArgs, true));
+      result.push(resolveTranslation(candidates, KEY, nodeArgs, true, rootKey));
     }
 
     return result;
@@ -140,7 +160,7 @@ export function resolveTranslation(
   const obj: any = {};
   for (const k of keys) {
     const KEY = `${key}.${k}`;
-    obj[k] = resolveTranslation(candidates, KEY, nodeArgs, true);
+    obj[k] = resolveTranslation(candidates, KEY, nodeArgs, true, rootKey);
   }
 
   return obj;
@@ -156,7 +176,7 @@ export function resolveTranslation(
  * @param locale - Locale passed to the `Intl` formatters.
  * @param translations - Recursive bag of messages of type {@linkcode LanguageMessages}.
  * @param key - Dot-path of the node to translate.
- * @param args - Arguments keyed by the full path of each leaf.
+ * @param args - Arguments keyed relative to the root key (or by full path).
  * @returns The translated string, a fully translated object or array, or `undefined`.
  */
 export function getTranslation(

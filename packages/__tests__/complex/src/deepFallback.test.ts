@@ -5,39 +5,21 @@ import {
 } from './deepFallback.i18n';
 
 const fullOrgArgs = {
-  'organization.summary': { count: 2 },
-  'organization.divisions.[0].lead.greeting': { who: 'Marie' },
-  'organization.divisions.[0].departments.[0].budget': { amount: 1500 },
-  'organization.divisions.[0].departments.[0].teams.[0].status': {
-    state: 'active' as const,
-  },
-  'organization.divisions.[0].departments.[0].teams.[0].members.[0].bio': {
-    alias: 'neo',
-  },
-  'organization.divisions.[0].departments.[0].teams.[0].members.[1].bio': {
-    alias: 'trinity',
-  },
-  'organization.divisions.[0].departments.[0].teams.[1].status': {
-    state: 'paused' as const,
-  },
-  'organization.divisions.[0].departments.[0].teams.[1].members.[0].bio': {
-    alias: 'morpheus',
-  },
-  'organization.divisions.[0].departments.[1].budget': { amount: 800 },
-  'organization.divisions.[0].departments.[1].teams.[0].status': {
-    state: 'active' as const,
-  },
-  'organization.divisions.[0].departments.[1].teams.[0].members.[0].bio': {
-    alias: 'oracle',
-  },
-  'organization.divisions.[1].lead.greeting': { who: 'Luc' },
-  'organization.divisions.[1].departments.[0].budget': { amount: 600 },
-  'organization.divisions.[1].departments.[0].teams.[0].status': {
-    state: 'paused' as const,
-  },
-  'organization.divisions.[1].departments.[0].teams.[0].members.[0].bio': {
-    alias: 'tank',
-  },
+  summary: { count: 2 },
+  'divisions.[0].lead.greeting': { who: 'Marie' },
+  'divisions.[0].departments.[0].budget': { amount: 1500 },
+  'divisions.[0].departments.[0].teams.[0].status': { state: 'active' as const },
+  'divisions.[0].departments.[0].teams.[0].members.[0].bio': { alias: 'neo' },
+  'divisions.[0].departments.[0].teams.[0].members.[1].bio': { alias: 'trinity' },
+  'divisions.[0].departments.[0].teams.[1].status': { state: 'paused' as const },
+  'divisions.[0].departments.[0].teams.[1].members.[0].bio': { alias: 'morpheus' },
+  'divisions.[0].departments.[1].budget': { amount: 800 },
+  'divisions.[0].departments.[1].teams.[0].status': { state: 'active' as const },
+  'divisions.[0].departments.[1].teams.[0].members.[0].bio': { alias: 'oracle' },
+  'divisions.[1].lead.greeting': { who: 'Luc' },
+  'divisions.[1].departments.[0].budget': { amount: 600 },
+  'divisions.[1].departments.[0].teams.[0].status': { state: 'paused' as const },
+  'divisions.[1].departments.[0].teams.[0].members.[0].bio': { alias: 'tank' },
 };
 
 describe('deep recursive fallback with CLI-generated registry', () => {
@@ -45,21 +27,11 @@ describe('deep recursive fallback with CLI-generated registry', () => {
   const teams = translateWithLocale('fr-CA', {
     key: 'organization.divisions.[0].departments.[0].teams',
     args: {
-      'organization.divisions.[0].departments.[0].teams.[0].status': {
-        state: 'active',
-      },
-      'organization.divisions.[0].departments.[0].teams.[0].members.[0].bio': {
-        alias: 'neo',
-      },
-      'organization.divisions.[0].departments.[0].teams.[0].members.[1].bio': {
-        alias: 'trinity',
-      },
-      'organization.divisions.[0].departments.[0].teams.[1].status': {
-        state: 'paused',
-      },
-      'organization.divisions.[0].departments.[0].teams.[1].members.[0].bio': {
-        alias: 'morpheus',
-      },
+      '[0].status': { state: 'active' },
+      '[0].members.[0].bio': { alias: 'neo' },
+      '[0].members.[1].bio': { alias: 'trinity' },
+      '[1].status': { state: 'paused' },
+      '[1].members.[0].bio': { alias: 'morpheus' },
     },
   });
 
@@ -164,14 +136,7 @@ describe('deep recursive fallback with CLI-generated registry', () => {
   test('#03 => falls back omitted trailing elements in deep arrays', () => {
     const members = translate(
       'organization.divisions.[0].departments.[0].teams.[0].members',
-      {
-        'organization.divisions.[0].departments.[0].teams.[0].members.[0].bio': {
-          alias: 'neo',
-        },
-        'organization.divisions.[0].departments.[0].teams.[0].members.[1].bio': {
-          alias: 'trinity',
-        },
-      },
+      { '[0].bio': { alias: 'neo' }, '[1].bio': { alias: 'trinity' } },
     ).to('fr');
 
     expect(members).toEqual([
@@ -238,14 +203,10 @@ describe('deep recursive fallback with CLI-generated registry', () => {
 
   test('#12 => falls back deeply nested empty objects and empty arrays to main translation', () => {
     const division1 = translate('organization.divisions.[1]', {
-      'organization.divisions.[1].lead.greeting': { who: 'Luc' },
-      'organization.divisions.[1].departments.[0].budget': { amount: 600 },
-      'organization.divisions.[1].departments.[0].teams.[0].status': {
-        state: 'paused',
-      },
-      'organization.divisions.[1].departments.[0].teams.[0].members.[0].bio': {
-        alias: 'tank',
-      },
+      'lead.greeting': { who: 'Luc' },
+      'departments.[0].budget': { amount: 600 },
+      'departments.[0].teams.[0].status': { state: 'paused' },
+      'departments.[0].teams.[0].members.[0].bio': { alias: 'tank' },
     }).to('fr');
 
     expect(division1).toEqual({
@@ -277,12 +238,8 @@ describe('deep recursive fallback with CLI-generated registry', () => {
     const securityTeams = translate(
       'organization.divisions.[0].departments.[1].teams',
       {
-        'organization.divisions.[0].departments.[1].teams.[0].status': {
-          state: 'active',
-        },
-        'organization.divisions.[0].departments.[1].teams.[0].members.[0].bio': {
-          alias: 'oracle',
-        },
+        '[0].status': { state: 'active' },
+        '[0].members.[0].bio': { alias: 'oracle' },
       },
     ).to('fr');
 
