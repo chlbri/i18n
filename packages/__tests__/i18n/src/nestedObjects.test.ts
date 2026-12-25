@@ -26,16 +26,21 @@ describe('recursive translation objects', () => {
     expect(translate('user.greeting', { name: 'Jane' }).to('es-ES')).toBe(
       '¡Hola Jane!',
     );
+  });
 
+  test('#04 => translates an indexed leaf directly', () => {
     expect(translate('inbox.[1]', { count: 4 }).to('es-ES')).toBe('4 mensajes');
   });
 
-  test('#04 => translates a nested object without arguments', () => {
+  test('#05 => translates a nested object without arguments (en)', () => {
     expect(translate('labels').to('en')).toEqual({ title: 'Accounts' });
+  });
+
+  test('#06 => translates a nested object without arguments (es-ES)', () => {
     expect(translate('labels').to('es-ES')).toEqual({ title: 'Cuentas' });
   });
 
-  test('#05 => translateWithLocale supports container paths', () => {
+  test('#07 => translateWithLocale supports container paths', () => {
     expect(
       translateWithLocale('es-ES', {
         key: 'user',
@@ -44,8 +49,11 @@ describe('recursive translation objects', () => {
     ).toEqual({ greeting: '¡Hola Ana!', info: { age: '4 años' } });
   });
 
-  test('#06 => nested machine config stays accessible', () => {
+  test('#08 => nested machine config stays accessible', () => {
     expect(nestedMachine.config.user.greeting.translate).toBe('Hello {name}!');
+  });
+
+  test('#09 => nested machine locales stay accessible', () => {
     expect(nestedMachine.locales).toEqual(['en', 'es-ES']);
   });
 });

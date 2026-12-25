@@ -41,6 +41,28 @@ const fullOrgArgs = {
 };
 
 describe('deep recursive fallback with CLI-generated registry', () => {
+  const frCaOut = translate('organization', fullOrgArgs).to('fr-CA');
+  const teams = translateWithLocale('fr-CA', {
+    key: 'organization.divisions.[0].departments.[0].teams',
+    args: {
+      'organization.divisions.[0].departments.[0].teams.[0].status': {
+        state: 'active',
+      },
+      'organization.divisions.[0].departments.[0].teams.[0].members.[0].bio': {
+        alias: 'neo',
+      },
+      'organization.divisions.[0].departments.[0].teams.[0].members.[1].bio': {
+        alias: 'trinity',
+      },
+      'organization.divisions.[0].departments.[0].teams.[1].status': {
+        state: 'paused',
+      },
+      'organization.divisions.[0].departments.[0].teams.[1].members.[0].bio': {
+        alias: 'morpheus',
+      },
+    },
+  });
+
   test('#01 => falls back untranslated props across 6 levels of nested objects and arrays', () => {
     const out = translate('organization', fullOrgArgs).to('fr');
 
@@ -137,7 +159,9 @@ describe('deep recursive fallback with CLI-generated registry', () => {
     ).to('fr');
 
     expect(skills).toEqual(['TypeScript', 'Rust FR', 'SQL']);
+  });
 
+  test('#03 => falls back omitted trailing elements in deep arrays', () => {
     const members = translate(
       'organization.divisions.[0].departments.[0].teams.[0].members',
       {
@@ -160,19 +184,35 @@ describe('deep recursive fallback with CLI-generated registry', () => {
     ]);
   });
 
-  test('#03 => merges recursively across 3-tier locale chain (fr-CA -> fr -> en) 6 levels deep', () => {
-    const out = translate('organization', fullOrgArgs).to('fr-CA');
+  test('#04 => merges the organization name across the locale chain', () => {
+    expect(frCaOut.name).toBe('Acme Monde');
+  });
 
-    expect(out.name).toBe('Acme Monde');
-    expect(out.summary).toBe('2 divisions (QC)');
-    expect(out.divisions[0].title).toBe('Ingénierie');
-    expect(out.divisions[0].lead).toEqual({
+  test('#05 => merges the organization summary across the locale chain', () => {
+    expect(frCaOut.summary).toBe('2 divisions (QC)');
+  });
+
+  test('#06 => merges the first division title across the locale chain', () => {
+    expect(frCaOut.divisions[0].title).toBe('Ingénierie');
+  });
+
+  test('#07 => merges the first division lead across the locale chain', () => {
+    expect(frCaOut.divisions[0].lead).toEqual({
       name: 'Alice',
       greeting: 'Allô Marie !',
     });
-    expect(out.divisions[0].departments[0].name).toBe('Plateforme');
-    expect(out.divisions[0].departments[0].budget).toContain('$ CA');
-    expect(out.divisions[0].departments[0].teams[0]).toEqual({
+  });
+
+  test('#08 => merges the first department name across the locale chain', () => {
+    expect(frCaOut.divisions[0].departments[0].name).toBe('Plateforme');
+  });
+
+  test('#09 => merges the first department budget across the locale chain', () => {
+    expect(frCaOut.divisions[0].departments[0].budget).toContain('$ CA');
+  });
+
+  test('#10 => merges the first team across the locale chain', () => {
+    expect(frCaOut.divisions[0].departments[0].teams[0]).toEqual({
       label: 'Noyau',
       status: 'Statut : Actif',
       members: [
@@ -184,7 +224,10 @@ describe('deep recursive fallback with CLI-generated registry', () => {
         { role: 'Senior Engineer', bio: 'Member trinity', skills: ['Go', 'Docker'] },
       ],
     });
-    expect(out.divisions[0].departments[0].teams[1]).toEqual({
+  });
+
+  test('#11 => merges the second team across the locale chain', () => {
+    expect(frCaOut.divisions[0].departments[0].teams[1]).toEqual({
       label: 'Infra QC',
       status: 'Status: Paused',
       members: [
@@ -193,7 +236,7 @@ describe('deep recursive fallback with CLI-generated registry', () => {
     });
   });
 
-  test('#04 => falls back deeply nested empty objects and empty arrays to main translation', () => {
+  test('#12 => falls back deeply nested empty objects and empty arrays to main translation', () => {
     const division1 = translate('organization.divisions.[1]', {
       'organization.divisions.[1].lead.greeting': { who: 'Luc' },
       'organization.divisions.[1].departments.[0].budget': { amount: 600 },
@@ -228,7 +271,9 @@ describe('deep recursive fallback with CLI-generated registry', () => {
         },
       ],
     });
+  });
 
+  test('#13 => falls back deeply nested empty arrays to main translation', () => {
     const securityTeams = translate(
       'organization.divisions.[0].departments.[1].teams',
       {
@@ -256,18 +301,27 @@ describe('deep recursive fallback with CLI-generated registry', () => {
     ]);
   });
 
-  test('#05 => formats CustomMessage leaves with the locale that provided each fallback', () => {
+  test('#14 => formats CustomMessage leaves for the fr summary', () => {
     expect(translate('organization.summary', { count: 1 }).to('fr')).toBe(
       '1 division',
     );
+  });
+
+  test('#15 => formats CustomMessage leaves for the fr-CA summary', () => {
     expect(translate('organization.summary', { count: 1 }).to('fr-CA')).toBe(
       '1 division (QC)',
     );
+  });
+
+  test('#16 => formats CustomMessage leaves for the fr budget', () => {
     expect(
       translate('organization.divisions.[0].departments.[0].budget', {
         amount: 1500,
       }).to('fr'),
     ).toBe('1,500 USD');
+  });
+
+  test('#17 => formats CustomMessage leaves for the fr-CA status', () => {
     expect(
       translate('organization.divisions.[0].departments.[0].teams.[0].status', {
         state: 'paused',
@@ -275,43 +329,31 @@ describe('deep recursive fallback with CLI-generated registry', () => {
     ).toBe('Statut : En pause');
   });
 
-  test('#06 => translateWithLocale matches direct deep leaf resolution', () => {
-    const teams = translateWithLocale('fr-CA', {
-      key: 'organization.divisions.[0].departments.[0].teams',
-      args: {
-        'organization.divisions.[0].departments.[0].teams.[0].status': {
-          state: 'active',
-        },
-        'organization.divisions.[0].departments.[0].teams.[0].members.[0].bio': {
-          alias: 'neo',
-        },
-        'organization.divisions.[0].departments.[0].teams.[0].members.[1].bio': {
-          alias: 'trinity',
-        },
-        'organization.divisions.[0].departments.[0].teams.[1].status': {
-          state: 'paused',
-        },
-        'organization.divisions.[0].departments.[0].teams.[1].members.[0].bio': {
-          alias: 'morpheus',
-        },
-      },
-    });
-
+  test('#18 => translateWithLocale matches direct deep leaf resolution for skills[0]', () => {
     expect(teams[0].members[0].skills[0]).toBe(
       translate(
         'organization.divisions.[0].departments.[0].teams.[0].members.[0].skills.[0]',
       ).to('fr-CA'),
     );
+  });
+
+  test('#19 => translateWithLocale matches direct deep leaf resolution for skills[1]', () => {
     expect(teams[0].members[0].skills[1]).toBe(
       translate(
         'organization.divisions.[0].departments.[0].teams.[0].members.[0].skills.[1]',
       ).to('fr-CA'),
     );
+  });
+
+  test('#20 => translateWithLocale matches direct deep leaf resolution for skills[2]', () => {
     expect(teams[0].members[0].skills[2]).toBe(
       translate(
         'organization.divisions.[0].departments.[0].teams.[0].members.[0].skills.[2]',
       ).to('fr-CA'),
     );
+  });
+
+  test('#21 => deepFallbackMachine.locales are en, fr and fr-CA', () => {
     expect(deepFallbackMachine.locales).toEqual(['en', 'fr', 'fr-CA']);
   });
 });

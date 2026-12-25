@@ -21,6 +21,7 @@ describe('Coverage', () => {
       'en-US',
       'fr-FR',
     );
+    const expected = ['en', 'en-US', 'fr-FR'];
 
     test('#03.01 => translations', () => {
       expect(translations).toEqual({
@@ -30,13 +31,13 @@ describe('Coverage', () => {
       });
     });
 
-    test('#03.02 => locales', () => {
-      const expected = ['en', 'en-US', 'fr-FR'];
-      expect(locales).toEqual(expect.arrayContaining(expected));
-      expect(expected).toEqual(expect.arrayContaining(locales));
-    });
+    test('#03.02 => locales contains expected locales', () =>
+      expect(locales).toEqual(expect.arrayContaining(expected)));
 
-    test('#03.03 => config', () => {
+    test('#03.03 => expected contains resolved locales', () =>
+      expect(expected).toEqual(expect.arrayContaining(locales)));
+
+    test('#03.04 => config', () => {
       expect(config).toEqual(_config);
     });
   });

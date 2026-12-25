@@ -19,7 +19,7 @@ describe('#01 => unresolved traversal paths', () => {
     ).toBeUndefined();
   });
 
-  test('#04 => mismatched fallback shapes are ignored when merging containers', () => {
+  test('#04 => mismatched array shapes are ignored when merging containers', () => {
     expect(
       resolveTranslation(
         [
@@ -29,7 +29,9 @@ describe('#01 => unresolved traversal paths', () => {
         'items',
       ),
     ).toEqual(['Un']);
+  });
 
+  test('#05 => mismatched object shapes are ignored when merging containers', () => {
     expect(
       resolveTranslation(
         [

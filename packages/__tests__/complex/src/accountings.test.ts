@@ -39,32 +39,48 @@ const countAccounts = (locale: Locale) =>
   );
 
 describe('accountings machine', () => {
+  const LEN = 250;
+  const cases = Array.from({ length: LEN }, (_, index) => {
+    const key = accountKeys[Math.floor(Math.random() * accountKeys.length)]!;
+    const locale = locales[Math.floor(Math.random() * locales.length)]!;
+    return [index, key, locale] as const;
+  });
+
   test('#01 => groups accounts by 1-digit class and 2-digit group', () => {
     expect(classes).toEqual(
       expect.arrayContaining(['1', '2', '3', '4', '5', '6', '7', '8', '9']),
     );
+  });
 
-    // Account 10 -> class 1 -> group 10.
+  test('#02 => account 10 belongs to class 1 and group 10', () => {
     expect((accountings as any).en['1']['10']['10']).toContain('Capital');
+  });
 
-    // Account 1011 -> class 1 -> group 10 as well.
+  test('#03 => account 1011 belongs to class 1 and group 10', () => {
     expect((accountings as any).en['1']['10']['1011']).toContain(
       'Subscribed capital',
     );
+  });
 
+  test('#04 => accountingMachine.name is accountings', () => {
     expect(accountingMachine.name).toBe('accountings');
+  });
+
+  test('#05 => accountingMachine.locales are en, fr and es', () => {
     expect(accountingMachine.locales).toEqual(['en', 'fr', 'es']);
   });
 
-  test('#02 => contains at least 1000 accounts in every locale', () => {
+  test('#06 => contains at least 1000 accounts in every locale', () => {
     for (const locale of locales) {
       expect(countAccounts(locale)).toBeGreaterThanOrEqual(1000);
     }
   });
 
-  test('#03 => translates 100 sampled account descriptions in en, fr and es', () => {
+  test('#07 => sample has 100 entries', () => {
     expect(sample).toHaveLength(sampleSize);
+  });
 
+  test('#08 => translates 100 sampled account descriptions in en, fr and es', () => {
     for (const key of sample) {
       const path = pathFor(key);
 
@@ -74,20 +90,19 @@ describe('accountings machine', () => {
     }
   });
 
-  test('#04 => matches the long.test random-case logic', () => {
-    const LEN = 250;
-    const cases = Array.from({ length: LEN }, (_, index) => {
-      const key = accountKeys[Math.floor(Math.random() * accountKeys.length)]!;
-      const locale = locales[Math.floor(Math.random() * locales.length)]!;
-      return [index, key, locale] as const;
-    });
-
+  test('#09 => matches the long.test random-case logic via translate', () => {
     for (const [, key, locale] of cases) {
       const path = pathFor(key);
-      const expected = expectedFor(locale, key);
+      expect(translate(path as any).to(locale)).toBe(expectedFor(locale, key));
+    }
+  });
 
-      expect(translate(path as any).to(locale)).toBe(expected);
-      expect(translateWithLocale(locale, path as any)).toBe(expected);
+  test('#10 => matches the long.test random-case logic via translateWithLocale', () => {
+    for (const [, key, locale] of cases) {
+      const path = pathFor(key);
+      expect(translateWithLocale(locale, path as any)).toBe(
+        expectedFor(locale, key),
+      );
     }
   });
 });

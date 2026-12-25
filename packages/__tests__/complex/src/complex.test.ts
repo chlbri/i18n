@@ -30,27 +30,39 @@ describe('complex machine', () => {
     expect(countLeaves(complexMachine.config)).toBeGreaterThanOrEqual(100);
   });
 
-  test('#02 => translates leaves, params and enums', () => {
+  test('#02 => translates the app name', () => {
     expect(complexMachine.translate('meta.appName').to('en')).toBe('Complex App');
+  });
+
+  test('#03 => translates a parameterized message', () => {
     expect(complexMachine.translate('meta.build', { build: 7 }).to('en')).toBe(
       'Build 7',
     );
+  });
+
+  test('#04 => translates an enum message', () => {
     expect(
       complexMachine.translate('errors.denied', { role: 'admin' }).to('en'),
     ).toBe('Access denied for administrator');
   });
 
-  test('#03 => translates plural params', () => {
+  test('#05 => translates a plural message (count 3)', () => {
     expect(
       complexMachine.translate('sections.billing.total', { total: 3 }).to('en'),
     ).toBe('3 invoices');
+  });
+
+  test('#06 => translates a plural message (count 1)', () => {
     expect(
       complexMachine.translate('sections.billing.total', { total: 1 }).to('en'),
     ).toBe('1 invoice');
   });
 
-  test('#04 => falls back to the default locale', () => {
+  test('#07 => falls back to the default locale for home', () => {
     expect(complexMachine.translate('navigation.home').to('fr-FR')).toBe('Accueil');
+  });
+
+  test('#08 => falls back to the default locale for overview title', () => {
     expect(complexMachine.translate('sections.overview.title').to('fr-FR')).toBe(
       'Overview',
     );
@@ -62,16 +74,19 @@ describe('catalog machine', () => {
     expect(countLeaves(catalogMachine.config)).toBeGreaterThanOrEqual(1000);
   });
 
-  test('#02 => resolves deeply nested arrays', () => {
+  test('#02 => resolves deeply nested array items', () => {
     expect(catalogMachine.translate('groups.[0].items.[3].name').to('en')).toBe(
       'Item 0-3',
     );
+  });
+
+  test('#03 => resolves deeply nested array codes', () => {
     expect(catalogMachine.translate('groups.[1].code', { code: 42 }).to('en')).toBe(
       'Code 42',
     );
   });
 
-  test('#03 => translates an object inside nested arrays', () => {
+  test('#04 => translates an object inside nested arrays', () => {
     const item = catalogMachine
       .translate('groups.[0].items.[0]', {
         'groups.[0].items.[0].price': { price: 9 },
@@ -86,8 +101,11 @@ describe('catalog machine', () => {
     });
   });
 
-  test('#04 => uses the French partial translation and fallbacks', () => {
+  test('#05 => uses the French translation for meta.title', () => {
     expect(catalogMachine.translate('meta.title').to('fr-FR')).toBe('Catalogue');
+  });
+
+  test('#06 => falls back for groups.[2].title in French', () => {
     expect(catalogMachine.translate('groups.[2].title').to('fr-FR')).toBe('Group 2');
   });
 });

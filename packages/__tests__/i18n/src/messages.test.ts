@@ -41,7 +41,6 @@ describe('inboxMessages', () => {
     );
   });
 
-  // Test with multiple messages
   describe('#02 => with multiple messages', () => {
     const inboxMessages = translate('inboxMessages', { name: 'John', messages: 5 });
 

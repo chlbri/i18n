@@ -8,7 +8,6 @@ describe('#01 => translation', () => {
 
   describe('#01 => Acceptation', acceptation);
 
-  // Test with plain object
   describe('#02 => Basic translationFrom with plain object', () => {
     const translate = translation(
       {
@@ -46,7 +45,6 @@ describe('#01 => translation', () => {
     });
   });
 
-  // Test with function using defineTranslation
   describe('#03 => translationFrom with defineTranslation function', () => {
     const translate = translation(
       dt => ({
@@ -74,11 +72,17 @@ describe('#01 => translation', () => {
       expect(translate('greeting', { name: 'Alice' })).toBe('Hello Alice!');
     });
 
-    test('#02 => should handle date formatting', () => {
+    describe('#02 => should handle date formatting', () => {
       const date = new Date('2025-01-01T12:00:00Z');
       const result = translate('dateMessage', { date });
-      expect(result).toMatch(/Today is/);
-      expect(result).toMatch(/2025/);
+
+      test('#01 => contains the Today is label', () => {
+        expect(result).toMatch(/Today is/);
+      });
+
+      test('#02 => contains the year 2025', () => {
+        expect(result).toMatch(/2025/);
+      });
     });
 
     describe('#03 => should handle plural formatting', () => {
@@ -117,7 +121,7 @@ describe('#01 => translation', () => {
 
       test('#02 => contains dollar sign for USD', () => {
         const result = translate('numberFormat', { amount: 123.45 });
-        expect(result).toMatch(/\$/); // Should include dollar sign for USD
+        expect(result).toMatch(/\$/);
       });
     });
 
@@ -127,11 +131,9 @@ describe('#01 => translation', () => {
     });
   });
 
-  // Test edge cases
   describe('#04 => Edge cases for translationFrom', () => {
     test('#01 => should handle function returning empty object', () => {
       const translate = translation(() => ({}));
-      // Should not throw when calling with invalid keys
       expect(() => (translate as any)('nonexistent')).not.toThrow();
     });
 
