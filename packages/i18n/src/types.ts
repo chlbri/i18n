@@ -206,7 +206,11 @@ type __Translations<R> =
             ? {
                 -readonly [K in keyof R]?: __Translations<R[K]>;
               }
-            : string;
+            : R extends number
+              ? number
+              : R extends boolean
+                ? boolean
+                : string;
 
 /**
  * Partial locale shape derived from a config tree.
@@ -239,7 +243,11 @@ type _RequiredTranslations<R> =
           ? {
               -readonly [K in keyof R]: _RequiredTranslations<R[K]>;
             }
-          : string;
+          : R extends number
+            ? number
+            : R extends boolean
+              ? boolean
+              : string;
 
 /**
  * Fully populated translation tree derived from a config.
@@ -256,22 +264,24 @@ export type RequiredTranslations<R extends LanguageMessages> = Extract<
 >;
 
 /**
- * Leaf value accepted inside interface {@linkcode LanguageMessages}.
+ * Message leaf value accepted inside interface {@linkcode LanguageMessages}.
  *
  * Keeping this union deliberately wide means literal message strings are never
- * materialised by the CLI generated registry at each call site.
+ * materialised by the CLI generated registry at each call site. Numeric and
+ * boolean leaves are added by type {@linkcode I18nMessage}.
  */
 export type _I18nMessage = string | CustomMessage;
 
 /**
  * Recursive translation message.
  *
- * A message can be a plain string, a class {@linkcode CustomMessage}, an array of
- * messages, or a nested object of messages. Nested objects are what the CLI
- * pre-computes so that TypeScript does not have to walk them at every use site;
- * message literals are widened rather than materialised in generated metadata.
+ * A message can be a plain string, a class {@linkcode CustomMessage}, a number,
+ * a boolean, an array of messages, or a nested object of messages. Literal
+ * message strings are widened rather than materialised in generated metadata,
+ * while numbers and booleans keep their primitive types so a secondary locale
+ * must provide the same type as the master translation.
  */
-export type I18nMessage = SoA<_I18nMessage | LanguageMessages>;
+export type I18nMessage = SoA<_I18nMessage | number | boolean | LanguageMessages>;
 
 /**
  * Recursive bag of translations.
@@ -623,7 +633,11 @@ export type TranslatedValue<V> =
         ? { -readonly [K in keyof V]: TranslatedValue<V[K]> }
         : V extends string
           ? string
-          : unknown;
+          : V extends number
+            ? number
+            : V extends boolean
+              ? boolean
+              : unknown;
 
 /**
  * Maps each non-root path to the translated shape of its entry.

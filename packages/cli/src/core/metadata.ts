@@ -199,6 +199,16 @@ const walk = (
     return { valueType: 'string', translationType: '_I18nMessage' };
   }
 
+  if (typeof value === 'number') {
+    register(accumulator, path, 'number');
+    return { valueType: 'number', translationType: 'number' };
+  }
+
+  if (typeof value === 'boolean') {
+    register(accumulator, path, 'boolean');
+    return { valueType: 'boolean', translationType: 'boolean' };
+  }
+
   if (Array.isArray(value)) {
     const items = value.map((item, index) =>
       walk(item, path ? `${path}.[${index}]` : `[${index}]`, accumulator),

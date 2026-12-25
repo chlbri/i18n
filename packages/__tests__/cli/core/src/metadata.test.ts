@@ -117,7 +117,7 @@ describe('#03 => nested structures', () => {
 
     test('#05 => mixed items are unioned', () =>
       expect(buildMetadata({ list: ['a', 2, { ok: true }] }).values.list).toBe(
-        "Array<string | unknown | { 'ok': unknown }>",
+        "Array<string | number | { 'ok': boolean }>",
       ));
 
     test('#06 => root array items have index paths', () => {
@@ -153,10 +153,13 @@ describe('#03 => nested structures', () => {
       ));
 
     test('#03 => root number', () =>
-      expect(buildMetadata(42 as any).translation).toBe('Partial<_I18nMessage>'));
+      expect(buildMetadata(42 as any).translation).toBe('Partial<number>'));
 
     test('#04 => root null', () =>
       expect(buildMetadata(null as any).translation).toBe('Partial<_I18nMessage>'));
+
+    test('#05 => root boolean', () =>
+      expect(buildMetadata(true as any).translation).toBe('Partial<boolean>'));
   });
 
   describe('#07 => custom messages', () => {
@@ -169,6 +172,21 @@ describe('#03 => nested structures', () => {
     test('#03 => treats a marker as a message translation', () =>
       expect(buildMetadata({ hello: message('Hi') }).translation).toBe(
         "Partial<{ 'hello': _I18nMessage }>",
+      ));
+  });
+
+  describe('#08 => numeric and boolean leaves', () => {
+    const meta = buildMetadata({ count: 42, enabled: true });
+
+    test('#01 => registers the number value type', () =>
+      expect(meta.values.count).toBe('number'));
+
+    test('#02 => registers the boolean value type', () =>
+      expect(meta.values.enabled).toBe('boolean'));
+
+    test('#03 => keeps master primitive types in translations', () =>
+      expect(meta.translation).toBe(
+        "Partial<{ 'count': number; 'enabled': boolean }>",
       ));
   });
 });

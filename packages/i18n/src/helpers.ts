@@ -82,10 +82,11 @@ export const innerArgs = (
  * falling back recursively for missing properties in objects and missing
  * elements in arrays.
  *
- * Plain strings and class {@linkcode CustomMessage} values are leaves: the
- * highest-priority locale that defines the leaf wins and formats it. Arrays
- * and plain objects merge across all matching candidates so untranslated
- * elements and nested properties fall back to parent or main locales.
+ * Plain strings, class {@linkcode CustomMessage} values, numbers and booleans
+ * are leaves: the highest-priority locale that defines the leaf wins and
+ * formats it when applicable. Arrays and plain objects merge across all
+ * matching candidates so untranslated elements and nested properties fall back
+ * to parent or main locales.
  *
  * @param candidates - Ordered `[locale, translations]` pairs from highest to lowest priority.
  * @param key - Dot-path of the node to translate.
@@ -126,6 +127,10 @@ export function resolveTranslation(
     const { translate, args: msgArgs } = first.value;
 
     return performSubstitution(first.locale, translate, argObj, msgArgs as any);
+  }
+
+  if (typeof first.value === 'number' || typeof first.value === 'boolean') {
+    return first.value;
   }
 
   if (Array.isArray(first.value)) {
@@ -169,9 +174,10 @@ export function resolveTranslation(
 /**
  * Translates a node of a recursive translation tree.
  *
- * Plain strings, class {@linkcode CustomMessage} values, arrays and nested objects are
- * all supported. Only strings and custom messages are considered leaves: the
- * function returns a fully translated object or array for the other shapes.
+ * Plain strings, class {@linkcode CustomMessage} values, numbers, booleans,
+ * arrays and nested objects are all supported. Only strings, custom messages,
+ * numbers and booleans are considered leaves: the function returns a fully
+ * translated object or array for the other shapes.
  *
  * @param locale - Locale passed to the `Intl` formatters.
  * @param translations - Recursive bag of messages of type {@linkcode LanguageMessages}.
