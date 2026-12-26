@@ -231,6 +231,9 @@ catalogs:
     cmd-ts:
       specifier: ^0.15.0
       version: 0.15.0
+    cn:
+      specifier: ^0.5.2
+      version: 0.5.2
     fast-glob:
       specifier: ^3.3.3
       version: 3.3.3
@@ -376,6 +379,9 @@ importers:
       clsx:
         specifier: 'catalog:'
         version: 2.1.1
+      cn:
+        specifier: 'catalog:'
+        version: 0.5.2
       lucide-react:
         specifier: 'catalog:'
         version: 1.96.0(@types/react@19.3.4)(react@19.3.1)
@@ -2351,6 +2357,11 @@ packages:
 
   cmd-ts@0.15.0:
     resolution: {integrity: sha512-ASyAx+P6DNzNEZ6OYmvjjaLAQeI3L+4lm5rX2Jg8tondXdj06o9JTxi9mfC92KoVbrVFKhZ+j2TfBF8fcura6g==}
+
+  cn@0.5.2:
+    resolution: {integrity: sha512-wm10E6iuJ37rALOw3D+3cfaXXZSLNMh2uxpQn3dNICqfJM59yXqgbA9/9Iiz155j5kYNLdK6WreNdW3NQtx3OQ==}
+    engines: {node: '>=22'}
+    hasBin: true
 
   code-block-writer@13.0.3:
     resolution: {integrity: sha512-Oofo0pq3IKnsFtuHqSF7TqBfr71aeyZDVJ0HpmqB7FBM2qEigL0iPONSCZSO9pE9dZTAxANe5XHG9Uy0YMv8cg==}
@@ -4832,6 +4843,8 @@ snapshots:
       strip-ansi: 7.2.0
     transitivePeerDependencies:
       - supports-color
+
+  cn@0.5.2: {}
 
   code-block-writer@13.0.3: {}
 

@@ -21,6 +21,15 @@
   /* Extra-small breakpoint (480px). */
   --breakpoint-xs: 30rem;
 
+  /* Extended breakpoints (+16rem steps from 2xl = 96rem). */
+  --breakpoint-3xl: 112rem;
+  --breakpoint-4xl: 128rem;
+
+  /* Extended container widths (max-w-8xl..10xl, +8rem steps from 7xl = 80rem). */
+  --container-8xl: 88rem;
+  --container-9xl: 96rem;
+  --container-10xl: 104rem;
+
   /* Monokai — dark base */
   --color-mono-ink: #191a15;
   --color-mono-bg: #272822;

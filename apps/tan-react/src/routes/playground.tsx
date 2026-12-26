@@ -75,7 +75,7 @@ demoMachine.translateWithLocale('${demoLocale}', {
   );
 
   return (
-    <div className='mx-auto w-full max-w-7xl space-y-10 px-4 py-10 sm:px-8 sm:py-14'>
+    <div className='max-w-8xl xl:max-w-9xl 2xl:max-w-10xl mx-auto w-full space-y-10 px-4 py-10 sm:px-8 sm:py-14'>
       {/* Header */}
       <div className='rise-in space-y-3'>
         <Kicker stamp='I'>{translate('kicker').to(locale)}</Kicker>

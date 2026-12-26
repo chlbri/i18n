@@ -48,7 +48,7 @@ export function CodeBlock({
         className,
       )}
     >
-      <div className='border-mono-line bg-mono-panel flex items-center justify-between gap-2 border-b-2 px-4 py-2'>
+      <div className='border-mono-line bg-mono-panel flex shrink-0 items-center justify-between gap-2 border-b-2 px-4 py-2'>
         <div className='flex min-w-0 items-center gap-2'>
           <span className='bg-mono-strawberry-light h-2.5 w-2.5 shrink-0 rotate-45' />
           <span className='bg-mono-yellow/85 h-2.5 w-2.5 shrink-0 rotate-45' />
@@ -88,7 +88,7 @@ export function CodeBlock({
           bodyClassName,
         )}
       >
-        <code>
+        <code className={cn(wrap && 'block min-w-0')}>
           {lines.map((line, i) => (
             <span key={i} className={cn('flex', wrap ? 'min-w-0' : 'min-w-max')}>
               {lineNumbers ? (

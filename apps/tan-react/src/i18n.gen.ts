@@ -1172,10 +1172,10 @@ declare module '@bemedev/i18n' {
         | 'code.copied'
         | 'code.copy'
         | 'footer'
-        | 'footer.builtWith'
         | 'footer.cli'
         | 'footer.copyrightLead'
         | 'footer.copyrightTail'
+        | 'footer.createdBy'
         | 'footer.playground'
         | 'footer.repository'
         | 'header'
@@ -1202,12 +1202,12 @@ declare module '@bemedev/i18n' {
           playground: string;
           cli: string;
           repository: string;
-          builtWith: string;
+          createdBy: string;
         };
-        'footer.builtWith': string;
         'footer.cli': string;
         'footer.copyrightLead': string;
         'footer.copyrightTail': string;
+        'footer.createdBy': string;
         'footer.playground': string;
         'footer.repository': string;
         header: {
@@ -1246,7 +1246,7 @@ declare module '@bemedev/i18n' {
           playground: _I18nMessage;
           cli: _I18nMessage;
           repository: _I18nMessage;
-          builtWith: _I18nMessage;
+          createdBy: _I18nMessage;
         }>;
         language: Partial<{ label: _I18nMessage }>;
         install: Partial<{ packageManager: _I18nMessage }>;

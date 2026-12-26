@@ -11,6 +11,7 @@ import {
 import type { ParamKind } from './types';
 
 export const PART_UNDERLINE_COLOR_COUNT = 64;
+export const HEIGHT_CLASS = 'h-104 xl:h-120 2xl:h-140 3xl:h-162';
 
 const HUE_STEP_COPRIME = 23; // gcd(23, 64) === 1 → ~129.4° hue jump between adjacent parts
 const LIGHTNESS_TIERS = [68, 76, 62, 72] as const;

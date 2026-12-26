@@ -384,7 +384,7 @@ export function TranslatePanel({
       </div>
 
       {/* Single selected key translation body */}
-      <div className='flex-1 space-y-3 overflow-y-auto px-5 py-4'>
+      <div className='flex-1 space-y-3 overflow-x-hidden overflow-y-auto px-5 py-4'>
         <div className='flex flex-wrap items-center justify-between gap-2'>
           <div className='flex items-center gap-2'>
             <span className='text-mono-comment font-mono text-[11px]'>

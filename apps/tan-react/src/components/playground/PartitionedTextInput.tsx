@@ -1,5 +1,6 @@
 import { useService } from '@bemedev/app-reactjs';
 import { decomposeSV } from '@bemedev/app/utils';
+import { cn } from 'cn';
 import {
   AlertCircle,
   Check,
@@ -15,7 +16,6 @@ import {
 import { Fragment, useEffect, useId, useRef } from 'react';
 
 import { translate } from '#/i18n/playground.i18n';
-import { cn } from '#/lib/cn';
 import type { Locale } from '#/ui/locale';
 
 import {
@@ -27,7 +27,7 @@ import {
 import { ParamOptionsMenu } from './ParamOptionsEditor';
 import type { MachineNotice } from './textInput.machine';
 import type { TextInputService } from './textInput.service';
-import { KIND_STYLES, PART_ACCENTS } from './theme';
+import { HEIGHT_CLASS, KIND_STYLES, PART_ACCENTS } from './theme';
 import { TranslatePanel } from './TranslatePanel';
 import type { EvaluatedPart, KeyValidationIssue, ParamKind } from './types';
 
@@ -312,7 +312,10 @@ export function PartitionedTextInput({
           service.send('REDO');
         }
       }}
-      className='border-mono-line bg-mono-bg relative rounded-md border-2 shadow-[6px_6px_0_#191a15]'
+      className={cn(
+        'border-mono-line bg-mono-bg relative flex min-w-0 flex-col rounded-md border-2 shadow-[6px_6px_0_#191a15]',
+        HEIGHT_CLASS,
+      )}
     >
       {/* Screen-reader live region outside toolbar */}
       <p role='status' className='sr-only'>
@@ -325,7 +328,7 @@ export function PartitionedTextInput({
         role='toolbar'
         aria-label={translate('toolbar.ariaLabel').to(locale)}
         {...({ focusgroup: 'toolbar wrap' } as Record<string, string>)}
-        className='border-mono-line bg-mono-panel/90 flex flex-wrap items-center justify-between gap-2 rounded-t-sm border-b px-4 py-2.5'
+        className='border-mono-line bg-mono-panel/90 flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-t-sm border-b px-4 py-2.5'
       >
         <div className='flex flex-wrap items-center gap-2'>
           {/* Custom starting-language dropdown (machine-driven) */}
@@ -338,20 +341,23 @@ export function PartitionedTextInput({
               aria-controls={baseLangListboxId}
               onClick={() => service.send('TOGGLE_BASE_LANG_DROPDOWN')}
               className={cn(
-                'border-mono-line bg-mono-bg text-mono-fg hover:border-mono-strawberry-light/60 focus-visible:outline-mono-strawberry-light inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-sm border px-2.5 py-1 font-mono text-xs font-semibold transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 pointer-coarse:min-h-10',
-                baseLangOpen && 'border-mono-strawberry-light',
+                'border-mono-line bg-mono-bg text-mono-fg hover:border-mono-orange-light/60 focus-visible:outline-mono-orange-light inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-sm border px-2.5 py-1 font-mono text-xs font-semibold transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 pointer-coarse:min-h-10',
+                baseLangOpen && 'border-mono-orange-light',
               )}
             >
               <Globe
                 aria-hidden='true'
-                className='text-mono-comment h-3.5 w-3.5 shrink-0'
+                className={cn(
+                  'h-3.5 w-3.5 shrink-0',
+                  baseLangOpen ? 'text-mono-orange-light' : 'text-mono-comment',
+                )}
               />
               <span>{baseLang}</span>
               <ChevronDown
                 aria-hidden='true'
                 className={cn(
                   'text-mono-comment h-3.5 w-3.5 shrink-0 transition-transform duration-150',
-                  baseLangOpen && 'text-mono-strawberry-light rotate-180',
+                  baseLangOpen && 'text-mono-orange-light rotate-180',
                 )}
               />
             </button>
@@ -361,7 +367,7 @@ export function PartitionedTextInput({
                 id={baseLangListboxId}
                 role='listbox'
                 aria-label={translate('toolbar.baseLangAria').to(locale)}
-                className='border-mono-strawberry-light/60 bg-mono-panel absolute top-full left-0 z-30 mt-1.5 max-h-60 w-36 overflow-y-auto overscroll-contain rounded-sm border-2 p-1 shadow-[5px_5px_0_#191a15]'
+                className='border-mono-orange-light/60 bg-mono-panel absolute top-full left-0 z-30 mt-1.5 max-h-60 w-36 overflow-y-auto overscroll-contain rounded-sm border-2 p-1 shadow-[5px_5px_0_#191a15]'
               >
                 {baseLangChoices.map(code => {
                   const selected = code === baseLang;
@@ -378,9 +384,9 @@ export function PartitionedTextInput({
                         })
                       }
                       className={cn(
-                        'focus-visible:outline-mono-strawberry-light flex w-full cursor-pointer items-center justify-between gap-2 rounded-xs px-2 py-1.5 text-left font-mono text-xs transition-colors outline-none focus-visible:outline-2',
+                        'focus-visible:outline-mono-orange-light flex w-full cursor-pointer items-center justify-between gap-2 rounded-xs px-2 py-1.5 text-left font-mono text-xs transition-colors outline-none focus-visible:outline-2',
                         selected
-                          ? 'bg-mono-strawberry/20 text-mono-fg font-bold'
+                          ? 'bg-mono-orange/20 text-mono-fg font-bold'
                           : 'text-mono-dim hover:bg-mono-raise hover:text-mono-fg',
                       )}
                     >
@@ -388,7 +394,7 @@ export function PartitionedTextInput({
                       {selected ? (
                         <Check
                           aria-hidden='true'
-                          className='text-mono-strawberry-light h-3.5 w-3.5 shrink-0'
+                          className='text-mono-orange-light h-3.5 w-3.5 shrink-0'
                         />
                       ) : null}
                     </button>
@@ -510,7 +516,7 @@ export function PartitionedTextInput({
       </div>
 
       {/* Unified fixed-height body matching Select mode across all tools */}
-      <div className='h-84'>
+      <div className='min-h-0 flex-1'>
         {/* State: edit */}
         {isEdit ? (
           <div className='h-full'>
@@ -527,7 +533,7 @@ export function PartitionedTextInput({
                   payload: { text: e.target.value },
                 })
               }
-              className='text-mono-fg placeholder:text-mono-comment/55 focus-visible:outline-mono-strawberry-light/60 block h-full w-full resize-none overflow-y-auto bg-transparent px-5 py-5 font-sans text-base leading-relaxed outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 sm:px-6 sm:text-lg sm:leading-loose'
+              className='text-mono-fg placeholder:text-mono-comment/55 focus-visible:outline-mono-strawberry-light/60 block h-full w-full resize-none overflow-x-hidden overflow-y-auto bg-transparent px-5 py-4 font-sans text-xs leading-relaxed outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 sm:px-6 md:text-sm'
             />
           </div>
         ) : null}
@@ -547,7 +553,7 @@ export function PartitionedTextInput({
                   </span>
                 </div>
 
-                <div className='cursor-slice flex-1 overflow-y-auto px-5 py-4 font-sans text-base leading-[2.3] select-none sm:px-6 sm:text-lg sm:leading-[2.4]'>
+                <div className='cursor-slice flex-1 overflow-x-hidden overflow-y-auto px-5 py-4 font-sans text-sm leading-8 wrap-break-word select-none sm:px-6'>
                   {parts.map((part, partIndex) => {
                     const accent = PART_ACCENTS[partIndex % PART_ACCENTS.length];
                     const tokens = tokenizeForSlicing(part.text);
@@ -739,7 +745,7 @@ export function PartitionedTextInput({
 
                   <div
                     className={cn(
-                      'flex-1 overflow-y-auto px-5 py-4 font-sans text-base leading-[2.3] select-none sm:px-6 sm:text-lg sm:leading-[2.4]',
+                      'flex-1 overflow-x-hidden overflow-y-auto px-5 py-4 font-sans text-sm leading-8 wrap-break-word select-none sm:px-6',
                       isPlacing ? 'cursor-crosshair' : 'cursor-default',
                     )}
                   >

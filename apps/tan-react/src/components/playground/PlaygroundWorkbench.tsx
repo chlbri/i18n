@@ -1,12 +1,12 @@
 import { useService } from '@bemedev/app-reactjs';
 import { deepEqual } from '@bemedev/app/utils';
+import { cn } from 'cn';
 import { Code2, Sparkles } from 'lucide-react';
 import { memo, useEffect, useRef } from 'react';
 
 import type { DemoLocale } from '#/i18n/demo.i18n';
 import { translate } from '#/i18n/playground.i18n';
 import { translate as tShared } from '#/i18n/shared.i18n';
-import { cn } from '#/lib/cn';
 import { Badge } from '#/ui/badge';
 import { CodeBlock } from '#/ui/CodeBlock';
 import type { Locale } from '#/ui/locale';
@@ -20,7 +20,7 @@ import {
 import { PartitionedTextInput } from './PartitionedTextInput';
 import type { OutputTab } from './textInput.machine';
 import type { TextInputService } from './textInput.service';
-import { getPartUnderlineColor } from './theme';
+import { getPartUnderlineColor, HEIGHT_CLASS } from './theme';
 import type { EvaluatedPart } from './types';
 
 const DEMO_LOCALE_SET = new Set<string>(['en', 'en-US', 'fr-FR', 'fr-CA', 'es-ES']);
@@ -110,37 +110,47 @@ export const PlaygroundWorkbench = memo(function PlaygroundWorkbench({
   );
 
   return (
-    <div className='space-y-6'>
+    <>
       <DemoLocaleEffect
         activeLang={current.activeLang}
         onSyncDemoLocale={onSyncDemoLocale}
       />
 
-      <MemoPartitionedTextInput
-        service={service}
-        keyIssues={keyIssues}
-        evaluated={evaluated}
-        locale={locale}
-      />
+      <div
+        className={cn(
+          'grid grid-cols-1 gap-y-6',
+          hasText && 'lg:grid-cols-[65fr_35fr] lg:gap-x-3',
+        )}
+      >
+        <MemoPartitionedTextInput
+          service={service}
+          keyIssues={keyIssues}
+          evaluated={evaluated}
+          locale={locale}
+        />
 
-      {hasText ? (
-        <div className='border-mono-line bg-mono-panel/75 space-y-4 rounded-md border-2 p-5 shadow-[5px_5px_0_#191a15]'>
-          <MemoOutputHeader
-            service={service}
-            locale={locale}
-            languages={languages}
-            activeLang={current.activeLang}
-            outputTab={current.outputTab}
-          />
-          <MemoOutputBody
-            locale={locale}
-            outputTab={current.outputTab}
-            evaluated={evaluated}
-            generatedCode={generatedCode}
-          />
-        </div>
-      ) : null}
-    </div>
+        {hasText ? (
+          <div
+            className={cn(
+              'border-mono-line bg-mono-panel/75 flex min-w-0 flex-col gap-4 rounded-md border-2 p-5 shadow-[5px_5px_0_#191a15]',
+              HEIGHT_CLASS,
+            )}
+          >
+            <MemoOutputHeader
+              activeLang={current.activeLang}
+              outputTab={current.outputTab}
+              {...{ service, locale, languages }}
+            />
+            <div className='min-h-0 flex-1 overflow-hidden'>
+              <MemoOutputBody
+                outputTab={current.outputTab}
+                {...{ locale, evaluated, generatedCode }}
+              />
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </>
   );
 });
 
@@ -185,7 +195,7 @@ const MemoOutputHeader = memo(function OutputHeader({
   const outputLabels = translate('output').to(locale);
 
   return (
-    <div className='flex flex-wrap items-center justify-between gap-3'>
+    <div className='flex shrink-0 flex-wrap items-center justify-between gap-3'>
       <div className='flex flex-wrap items-center gap-2'>
         <h2 className='text-mono-fg font-mono text-xs font-bold tracking-wider uppercase'>
           {outputLabels.title}
@@ -273,16 +283,18 @@ const MemoOutputBody = memo(function OutputBody({
   }
 
   return (
-    <p className='text-mono-fg font-sans text-base leading-relaxed font-medium wrap-break-word whitespace-pre-wrap'>
-      {evaluated.map((item, index) => (
-        <MemoEvaluatedPartItem
-          key={item.partId}
-          index={index}
-          output={item.output}
-          trailingSpace={item.trailingSpace}
-        />
-      ))}
-    </p>
+    <div className='h-full overflow-x-hidden overflow-y-auto overscroll-contain'>
+      <p className='text-mono-fg font-sans text-xs leading-relaxed font-medium wrap-break-word whitespace-pre-wrap lg:text-sm'>
+        {evaluated.map((item, index) => (
+          <MemoEvaluatedPartItem
+            key={item.partId}
+            index={index}
+            output={item.output}
+            trailingSpace={item.trailingSpace}
+          />
+        ))}
+      </p>
+    </div>
   );
 });
 
@@ -330,8 +342,8 @@ const MemoCodeOutput = memo(function CodeOutput({
       copyLabel={copyLabel}
       copiedLabel={copiedLabel}
       wrap
-      className='w-full'
-      bodyClassName='max-h-96'
+      className='flex h-full w-full flex-col'
+      bodyClassName='min-h-0 flex-1 overflow-x-hidden overflow-y-auto'
     />
   );
 });

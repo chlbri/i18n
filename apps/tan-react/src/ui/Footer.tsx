@@ -41,9 +41,19 @@ export function Footer() {
           <GithubLink />
         </div>
 
-        <p className='text-mono-strawberry-light m-0 font-mono text-xs font-bold tracking-wider uppercase'>
-          {translate('footer.builtWith').to(locale)}
-        </p>
+        <a
+          href='https://beme-dev.vercel.app'
+          target='_blank'
+          rel='noreferrer'
+          className='inline-flex min-h-6 items-center gap-1.5 font-mono text-xs tracking-wider transition-colors'
+        >
+          <span className='text-gray-100 lowercase'>
+            {translate('footer.createdBy').to(locale)}
+          </span>
+          <span className='text-mono-orange-light font-bold underline-offset-4 transition-all duration-200 ease-out hover:scale-110 hover:underline'>
+            beme.dev↗️
+          </span>
+        </a>
       </div>
     </footer>
   );
