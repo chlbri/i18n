@@ -13,6 +13,7 @@ export interface CodeBlockProps {
   lineNumbers?: boolean;
   copyLabel?: string;
   copiedLabel?: string;
+  wrap?: boolean;
 }
 
 export function CodeBlock({
@@ -24,6 +25,7 @@ export function CodeBlock({
   lineNumbers = true,
   copyLabel = 'Copy',
   copiedLabel = 'Copied',
+  wrap = false,
 }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
   const lines = code.replace(/\n$/, '').split('\n');
@@ -81,19 +83,27 @@ export function CodeBlock({
         role='region'
         aria-label={snippetName}
         className={cn(
-          'text-2xs overflow-x-auto overflow-y-auto overscroll-contain p-4 font-mono leading-relaxed md:text-xs',
+          'text-2xs overflow-y-auto overscroll-contain p-4 font-mono leading-relaxed md:text-xs',
+          wrap ? 'overflow-x-hidden' : 'overflow-x-auto',
           bodyClassName,
         )}
       >
         <code>
           {lines.map((line, i) => (
-            <span key={i} className='flex min-w-max'>
+            <span key={i} className={cn('flex', wrap ? 'min-w-0' : 'min-w-max')}>
               {lineNumbers ? (
                 <span className='text-mono-comment w-7 shrink-0 text-right select-none'>
                   {i + 1}
                 </span>
               ) : null}
-              <span className={cn('whitespace-pre', lineNumbers && 'pl-4')}>
+              <span
+                className={cn(
+                  wrap
+                    ? 'min-w-0 flex-1 whitespace-pre-wrap break-words'
+                    : 'whitespace-pre',
+                  lineNumbers && 'pl-4',
+                )}
+              >
                 {tokenizeLine(line, lang).map((token, j) => (
                   <span key={j} className={token.className}>
                     {token.text}

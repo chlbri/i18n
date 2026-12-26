@@ -329,6 +329,9 @@ const MemoCodeOutput = memo(function CodeOutput({
       title='custom.i18n.ts'
       copyLabel={copyLabel}
       copiedLabel={copiedLabel}
+      wrap
+      className='w-full'
+      bodyClassName='max-h-96'
     />
   );
 });
