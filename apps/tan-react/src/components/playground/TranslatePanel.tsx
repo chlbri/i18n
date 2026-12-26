@@ -436,7 +436,7 @@ export function TranslatePanel({
         </div>
 
         {/* Base text — strictly read-only */}
-        <p className='border-mono-line/60 bg-mono-panel/40 text-mono-dim rounded-sm border px-3 py-2 font-sans text-sm leading-relaxed break-words whitespace-pre-wrap'>
+        <p className='border-mono-line/60 bg-mono-panel/40 text-mono-dim rounded-sm border px-3 py-2 font-sans text-sm leading-relaxed wrap-break-word whitespace-pre-wrap'>
           {activePart.text}
         </p>
 

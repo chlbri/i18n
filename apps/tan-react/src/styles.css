@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@source './lib/highlight.ts';
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*

@@ -273,7 +273,7 @@ const MemoOutputBody = memo(function OutputBody({
   }
 
   return (
-    <p className='text-mono-fg font-sans text-base leading-relaxed font-medium break-words whitespace-pre-wrap'>
+    <p className='text-mono-fg font-sans text-base leading-relaxed font-medium wrap-break-word whitespace-pre-wrap'>
       {evaluated.map((item, index) => (
         <MemoEvaluatedPartItem
           key={item.partId}

@@ -325,7 +325,7 @@ export function PartitionedTextInput({
         role='toolbar'
         aria-label={translate('toolbar.ariaLabel').to(locale)}
         {...({ focusgroup: 'toolbar wrap' } as Record<string, string>)}
-        className='border-mono-line bg-mono-panel/90 flex flex-wrap items-center justify-between gap-2 rounded-t-[4px] border-b px-4 py-2.5'
+        className='border-mono-line bg-mono-panel/90 flex flex-wrap items-center justify-between gap-2 rounded-t-sm border-b px-4 py-2.5'
       >
         <div className='flex flex-wrap items-center gap-2'>
           {/* Custom starting-language dropdown (machine-driven) */}
@@ -338,7 +338,7 @@ export function PartitionedTextInput({
               aria-controls={baseLangListboxId}
               onClick={() => service.send('TOGGLE_BASE_LANG_DROPDOWN')}
               className={cn(
-                'border-mono-line bg-mono-bg text-mono-fg hover:border-mono-strawberry-light/60 focus-visible:outline-mono-strawberry-light inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-sm border px-2.5 py-1 font-mono text-xs font-semibold transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 [@media(pointer:coarse)]:min-h-10',
+                'border-mono-line bg-mono-bg text-mono-fg hover:border-mono-strawberry-light/60 focus-visible:outline-mono-strawberry-light inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-sm border px-2.5 py-1 font-mono text-xs font-semibold transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 pointer-coarse:min-h-10',
                 baseLangOpen && 'border-mono-strawberry-light',
               )}
             >
@@ -410,7 +410,7 @@ export function PartitionedTextInput({
             aria-pressed={isSlice}
             onClick={() => service.send('TOGGLE_SLICE')}
             className={cn(
-              'focus-visible:outline-mono-strawberry-light inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-sm border px-3 py-1 font-mono text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 [@media(pointer:coarse)]:min-h-10',
+              'focus-visible:outline-mono-strawberry-light inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-sm border px-3 py-1 font-mono text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 pointer-coarse:min-h-10',
               isSlice
                 ? 'border-mono-strawberry-light bg-mono-strawberry/20 text-mono-fg shadow-[2px_2px_0_#191a15]'
                 : 'border-mono-line bg-mono-bg text-mono-dim hover:border-mono-strawberry-light/60 hover:text-mono-fg',
@@ -426,7 +426,7 @@ export function PartitionedTextInput({
             aria-pressed={isSelect}
             onClick={() => service.send('TOGGLE_SELECT')}
             className={cn(
-              'focus-visible:outline-mono-strawberry-light inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-sm border px-3 py-1 font-mono text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 [@media(pointer:coarse)]:min-h-10',
+              'focus-visible:outline-mono-strawberry-light inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-sm border px-3 py-1 font-mono text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 pointer-coarse:min-h-10',
               isSelect
                 ? 'border-mono-green bg-mono-green/18 text-mono-fg shadow-[2px_2px_0_#191a15]'
                 : 'border-mono-line bg-mono-bg text-mono-dim hover:border-mono-green/60 hover:text-mono-fg',
@@ -442,7 +442,7 @@ export function PartitionedTextInput({
             aria-pressed={isTranslate}
             onClick={() => service.send('TOGGLE_TRANSLATE')}
             className={cn(
-              'focus-visible:outline-mono-strawberry-light inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-sm border px-3 py-1 font-mono text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 [@media(pointer:coarse)]:min-h-10',
+              'focus-visible:outline-mono-strawberry-light inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-sm border px-3 py-1 font-mono text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 pointer-coarse:min-h-10',
               isTranslate
                 ? 'border-mono-cyan bg-mono-cyan/18 text-mono-fg shadow-[2px_2px_0_#191a15]'
                 : 'border-mono-line bg-mono-bg text-mono-dim hover:border-mono-cyan/60 hover:text-mono-fg',
@@ -465,7 +465,7 @@ export function PartitionedTextInput({
                 if (canUndo) service.send('UNDO');
               }}
               className={cn(
-                'border-mono-line bg-mono-bg focus-visible:outline-mono-strawberry-light inline-flex size-8 items-center justify-center rounded-sm border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 [@media(pointer:coarse)]:size-10',
+                'border-mono-line bg-mono-bg focus-visible:outline-mono-strawberry-light inline-flex size-8 items-center justify-center rounded-sm border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 pointer-coarse:size-10',
                 canUndo
                   ? 'text-mono-dim hover:border-mono-strawberry-light/60 hover:text-mono-fg cursor-pointer'
                   : 'text-mono-comment/40 cursor-not-allowed',
@@ -483,7 +483,7 @@ export function PartitionedTextInput({
                 if (canRedo) service.send('REDO');
               }}
               className={cn(
-                'border-mono-line bg-mono-bg focus-visible:outline-mono-strawberry-light inline-flex size-8 items-center justify-center rounded-sm border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 [@media(pointer:coarse)]:size-10',
+                'border-mono-line bg-mono-bg focus-visible:outline-mono-strawberry-light inline-flex size-8 items-center justify-center rounded-sm border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 pointer-coarse:size-10',
                 canRedo
                   ? 'text-mono-dim hover:border-mono-strawberry-light/60 hover:text-mono-fg cursor-pointer'
                   : 'text-mono-comment/40 cursor-not-allowed',
@@ -944,7 +944,7 @@ export function PartitionedTextInput({
 
             {/* Compact Bottom Parts + Options Bar (ONLY in Select state) */}
             {hasText ? (
-              <div className='border-mono-line bg-mono-panel/85 relative shrink-0 space-y-2 rounded-b-[4px] border-t px-4 py-2.5'>
+              <div className='border-mono-line bg-mono-panel/85 relative shrink-0 space-y-2 rounded-b-sm border-t px-4 py-2.5'>
                 {selectedPart && activeMenuParamValid ? (
                   <ParamOptionsMenu
                     part={selectedPart}
