@@ -1,7 +1,7 @@
+import { cn } from 'cn';
 import { useId, useState, type JSX, type KeyboardEvent } from 'react';
 
 import { translate } from '#/i18n/shared.i18n';
-import { cn } from '#/lib/cn';
 
 import { CodeBlock } from './CodeBlock';
 import { useLocale } from './locale';

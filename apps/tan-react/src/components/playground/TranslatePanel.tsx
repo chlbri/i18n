@@ -1,10 +1,10 @@
 import { useService } from '@bemedev/app-reactjs';
 import { decomposeSV } from '@bemedev/app/utils';
+import { cn } from 'cn';
 import { AlertCircle, Check, ChevronDown, Plus } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 
 import { translate } from '#/i18n/playground.i18n';
-import { cn } from '#/lib/cn';
 import type { Locale } from '#/ui/locale';
 
 import { isValidLocaleTag, parsePlaceholders } from './engine';

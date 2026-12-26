@@ -1,5 +1,6 @@
 import { createIsomorphicFn } from '@tanstack/react-start';
 import { getCookie, getRequestHeader } from '@tanstack/react-start/server';
+import { cn } from 'cn';
 import { Check, ChevronDown, Globe } from 'lucide-react';
 import {
   createContext,
@@ -14,7 +15,6 @@ import {
 } from 'react';
 
 import { translate } from '#/i18n/shared.i18n';
-import { cn } from '#/lib/cn';
 
 export const LOCALES = ['en', 'fr-FR', 'es-ES'] as const;
 export type Locale = (typeof LOCALES)[number];

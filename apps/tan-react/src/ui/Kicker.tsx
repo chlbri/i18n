@@ -1,6 +1,5 @@
+import { cn } from 'cn';
 import type { ReactNode } from 'react';
-
-import { cn } from '#/lib/cn';
 
 export const Kicker = ({
   children,

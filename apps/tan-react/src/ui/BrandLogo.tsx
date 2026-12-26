@@ -1,7 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { cn } from 'cn';
 import type { ComponentPropsWithoutRef } from 'react';
-
-import { cn } from '#/lib/cn';
 
 const LOGO_SRC = '/images/Logo.appiconset/mac32pt2x.png';
 

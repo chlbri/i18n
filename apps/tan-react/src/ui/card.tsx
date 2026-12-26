@@ -1,6 +1,5 @@
+import { cn } from 'cn';
 import React from 'react';
-
-import { cn } from '#/lib/cn';
 
 export const Card = React.forwardRef<
   HTMLDivElement,

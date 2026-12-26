@@ -1,4 +1,5 @@
 import { Link, createFileRoute } from '@tanstack/react-router';
+import { cn } from 'cn';
 import {
   ArrowRight,
   CheckCircle2,
@@ -17,7 +18,6 @@ import { ArchitectureDiagram } from '#/components/home/ArchitectureDiagram';
 import { HeroVisual } from '#/components/home/HeroVisual';
 import { translate } from '#/i18n/home.i18n';
 import { translate as tShared } from '#/i18n/shared.i18n';
-import { cn } from '#/lib/cn';
 import { Badge } from '#/ui/badge';
 import { Card } from '#/ui/card';
 import { CodeBlock } from '#/ui/CodeBlock';

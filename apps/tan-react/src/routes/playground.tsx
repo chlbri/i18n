@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { cn } from 'cn';
 import { memo, useMemo, useState } from 'react';
 
 import { PlaygroundWorkbench } from '#/components/playground/PlaygroundWorkbench';
@@ -9,7 +10,6 @@ import {
 import { demoMachine, type DemoLocale } from '#/i18n/demo.i18n';
 import { translate } from '#/i18n/playground.i18n';
 import { translate as tShared } from '#/i18n/shared.i18n';
-import { cn } from '#/lib/cn';
 import { Card } from '#/ui/card';
 import { CodeBlock } from '#/ui/CodeBlock';
 import { KatanaDivider } from '#/ui/KatanaDivider';

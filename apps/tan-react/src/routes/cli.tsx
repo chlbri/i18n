@@ -1,10 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { cn } from 'cn';
 import { ArrowRight, Terminal } from 'lucide-react';
 import { useState } from 'react';
 
 import { translate } from '#/i18n/cli.i18n';
 import { translate as tShared } from '#/i18n/shared.i18n';
-import { cn } from '#/lib/cn';
 import { Badge } from '#/ui/badge';
 import { Card } from '#/ui/card';
 import { CodeBlock } from '#/ui/CodeBlock';
