@@ -20,28 +20,120 @@ export type MachineNotice = {
   lang?: string;
 };
 
+export type OutputTab = 'live' | 'code';
+
+export type HistorySnapshot = {
+  parts: TextPart[];
+  partCounter: number;
+  languages: string[];
+  translations: LocaleTranslationsMap;
+};
+
 export type TextInputContext = {
   parts: TextPart[];
   partCounter: number;
   selectedPartId: string | undefined;
+  translatePartId: string | undefined;
   pendingKind: TypedParamKind | undefined;
   openMenuParam: string | undefined;
   languages: string[];
   activeLang: string;
   translations: LocaleTranslationsMap;
+  outputTab: OutputTab;
+  history: HistorySnapshot[];
+  historyIndex: number;
   lastNotice: MachineNotice | undefined;
 };
 
-export function createInitialTextInputContext(): TextInputContext {
+const MAX_HISTORY = 100;
+
+function makeSnapshot(
+  parts: TextPart[],
+  partCounter: number,
+  languages: string[],
+  translations: LocaleTranslationsMap,
+): HistorySnapshot {
+  return { parts, partCounter, languages, translations };
+}
+
+function pushHistory(
+  context: TextInputContext,
+  next: {
+    parts?: TextPart[];
+    partCounter?: number;
+    languages?: string[];
+    translations?: LocaleTranslationsMap;
+  },
+): { history: HistorySnapshot[]; historyIndex: number } {
+  const snapshot = makeSnapshot(
+    next.parts ?? context.parts,
+    next.partCounter ?? context.partCounter,
+    next.languages ?? context.languages,
+    next.translations ?? context.translations,
+  );
+  // Truncate any forward entries when branching after a rewind
+  const truncated = context.history.slice(0, context.historyIndex + 1);
+  truncated.push(snapshot);
+  const trimmed =
+    truncated.length > MAX_HISTORY
+      ? truncated.slice(truncated.length - MAX_HISTORY)
+      : truncated;
+  return { history: trimmed, historyIndex: trimmed.length - 1 };
+}
+
+function restoreSnapshot(
+  context: TextInputContext,
+  targetIndex: number,
+): TextInputContext {
+  const snap = context.history[targetIndex];
+  if (!snap) return context;
+  const nextSelected =
+    context.selectedPartId &&
+    snap.parts.some(p => p.id === context.selectedPartId)
+      ? context.selectedPartId
+      : snap.parts[0]?.id;
+  const nextTranslate =
+    context.translatePartId &&
+    snap.parts.some(p => p.id === context.translatePartId)
+      ? context.translatePartId
+      : snap.parts[0]?.id;
+  const nextActiveLang = snap.languages.includes(context.activeLang)
+    ? context.activeLang
+    : (snap.languages[0] ?? 'en');
   return {
-    parts: createEmptyParts(),
-    partCounter: 2,
-    selectedPartId: undefined,
+    ...context,
+    parts: snap.parts,
+    partCounter: snap.partCounter,
+    languages: snap.languages,
+    translations: snap.translations,
+    selectedPartId: nextSelected,
+    translatePartId: nextTranslate,
+    activeLang: nextActiveLang,
     pendingKind: undefined,
     openMenuParam: undefined,
-    languages: ['en'],
+    historyIndex: targetIndex,
+  };
+}
+
+export function createInitialTextInputContext(): TextInputContext {
+  const initialParts = createEmptyParts();
+  const initialLanguages = ['en'];
+  const initialTranslations: LocaleTranslationsMap = {};
+  return {
+    parts: initialParts,
+    partCounter: 2,
+    selectedPartId: undefined,
+    translatePartId: undefined,
+    pendingKind: undefined,
+    openMenuParam: undefined,
+    languages: initialLanguages,
     activeLang: 'en',
-    translations: {},
+    translations: initialTranslations,
+    outputTab: 'live',
+    history: [
+      makeSnapshot(initialParts, 2, initialLanguages, initialTranslations),
+    ],
+    historyIndex: 0,
     lastNotice: undefined,
   };
 }
@@ -57,12 +149,15 @@ export default createMachine(
           EDIT_TEXT: { actions: 'editText' },
           SET_BASE_LANG: { actions: 'setBaseLang' },
           SELECT_LANG: { actions: 'selectLang' },
+          SET_OUTPUT_TAB: { actions: 'setOutputTab' },
+          UNDO: { guards: 'canUndo', actions: 'undo' },
+          REDO: { guards: 'canRedo', actions: 'redo' },
           TOGGLE_SLICE: '/slice',
           TOGGLE_SELECT: {
             target: '/select/browsing',
             actions: 'ensureSelectedPart',
           },
-          TOGGLE_TRANSLATE: '/translate',
+          TOGGLE_TRANSLATE: '/translate/idle',
         },
       },
       slice: {
@@ -72,12 +167,15 @@ export default createMachine(
           UNSLICE: { actions: 'unslicePart' },
           SET_BASE_LANG: { actions: 'setBaseLang' },
           SELECT_LANG: { actions: 'selectLang' },
+          SET_OUTPUT_TAB: { actions: 'setOutputTab' },
+          UNDO: { guards: 'canUndo', actions: 'undo' },
+          REDO: { guards: 'canRedo', actions: 'redo' },
           TOGGLE_SLICE: '/edit',
           TOGGLE_SELECT: {
             target: '/select/browsing',
             actions: 'ensureSelectedPart',
           },
-          TOGGLE_TRANSLATE: '/translate',
+          TOGGLE_TRANSLATE: '/translate/idle',
         },
       },
       select: {
@@ -87,9 +185,20 @@ export default createMachine(
         on: {
           SET_BASE_LANG: { actions: 'setBaseLang' },
           SELECT_LANG: { actions: 'selectLang' },
+          SET_OUTPUT_TAB: { actions: 'setOutputTab' },
+          UNDO: {
+            guards: 'canUndo',
+            target: '/select/browsing',
+            actions: 'undo',
+          },
+          REDO: {
+            guards: 'canRedo',
+            target: '/select/browsing',
+            actions: 'redo',
+          },
           TOGGLE_SELECT: '/edit',
           TOGGLE_SLICE: '/slice',
-          TOGGLE_TRANSLATE: '/translate',
+          TOGGLE_TRANSLATE: '/translate/idle',
           RENAME_PART_KEY: { actions: 'renamePartKey' },
           UPDATE_PART: { actions: 'updatePart' },
           TOGGLE_MENU_PARAM: { actions: 'toggleMenuParam' },
@@ -124,17 +233,62 @@ export default createMachine(
         },
       },
       translate: {
+        initial: 'idle',
         tags: ['readonly', 'translating'],
+        entry: 'ensureTranslatePart',
         on: {
           SELECT_LANG: { actions: 'selectLang' },
-          ADD_LANG: { guards: 'canAddLang', actions: 'addLang' },
           SET_TRANSLATION: { actions: 'setTranslation' },
           SET_BASE_LANG: { actions: 'setBaseLang' },
+          SET_OUTPUT_TAB: { actions: 'setOutputTab' },
+          UNDO: {
+            guards: 'canUndo',
+            target: '/translate/idle',
+            actions: 'undo',
+          },
+          REDO: {
+            guards: 'canRedo',
+            target: '/translate/idle',
+            actions: 'redo',
+          },
           TOGGLE_TRANSLATE: '/edit',
           TOGGLE_SLICE: '/slice',
           TOGGLE_SELECT: {
             target: '/select/browsing',
             actions: 'ensureSelectedPart',
+          },
+        },
+        states: {
+          idle: {
+            on: {
+              TOGGLE_KEY_DROPDOWN: '/translate/pickingKey',
+              TOGGLE_ADD_LANG: '/translate/addingLang',
+            },
+          },
+          pickingKey: {
+            tags: ['keyDropdownOpen'],
+            on: {
+              TOGGLE_KEY_DROPDOWN: '/translate/idle',
+              CLOSE_TRANSLATE_OVERLAYS: '/translate/idle',
+              TOGGLE_ADD_LANG: '/translate/addingLang',
+              SELECT_TRANSLATE_PART: {
+                target: '/translate/idle',
+                actions: 'selectTranslatePart',
+              },
+            },
+          },
+          addingLang: {
+            tags: ['addingLang'],
+            on: {
+              TOGGLE_ADD_LANG: '/translate/idle',
+              CLOSE_TRANSLATE_OVERLAYS: '/translate/idle',
+              TOGGLE_KEY_DROPDOWN: '/translate/pickingKey',
+              ADD_LANG: {
+                guards: 'canAddLang',
+                target: '/translate/idle',
+                actions: 'addLang',
+              },
+            },
           },
         },
       },
@@ -145,16 +299,23 @@ export default createMachine(
       parts: custom<TextPart[]>(),
       partCounter: 'number',
       selectedPartId: optional('string'),
+      translatePartId: optional('string'),
       pendingKind: optional(custom<TypedParamKind>()),
       openMenuParam: optional('string'),
       languages: custom<string[]>(),
       activeLang: 'string',
       translations: custom<LocaleTranslationsMap>(),
+      outputTab: custom<OutputTab>(),
+      history: custom<HistorySnapshot[]>(),
+      historyIndex: 'number',
       lastNotice: optional(custom<MachineNotice>()),
     })),
     eventsMap: type(({ custom }) => ({
       EDIT_TEXT: { text: 'string' },
       SET_BASE_LANG: { lang: 'string' },
+      SET_OUTPUT_TAB: { tab: custom<OutputTab>() },
+      UNDO: 'never',
+      REDO: 'never',
       TOGGLE_SLICE: 'never',
       TOGGLE_SELECT: 'never',
       TOGGLE_TRANSLATE: 'never',
@@ -176,11 +337,17 @@ export default createMachine(
       SELECT_LANG: { lang: 'string' },
       ADD_LANG: { lang: 'string' },
       SET_TRANSLATION: { lang: 'string', partId: 'string', value: 'string' },
+      TOGGLE_KEY_DROPDOWN: 'never',
+      TOGGLE_ADD_LANG: 'never',
+      CLOSE_TRANSLATE_OVERLAYS: 'never',
+      SELECT_TRANSLATE_PART: { partId: 'string' },
     })),
     sync: true,
   },
 ).provideOptions(({ assign }) => ({
   guards: {
+    canUndo: ({ context }) => context.historyIndex > 0,
+    canRedo: ({ context }) => context.historyIndex < context.history.length - 1,
     isSamePendingKind: {
       ARM_OPTION: ({ context, payload }) => context.pendingKind === payload.kind,
     },
@@ -195,6 +362,17 @@ export default createMachine(
     },
   },
   actions: {
+    undo: assign(({ context }) =>
+      restoreSnapshot(context, Math.max(0, context.historyIndex - 1)),
+    ),
+
+    redo: assign(({ context }) =>
+      restoreSnapshot(
+        context,
+        Math.min(context.history.length - 1, context.historyIndex + 1),
+      ),
+    ),
+
     editText: assign({
       EDIT_TEXT: ({ context, payload }) => {
         const nextParts = applyFullTextEdit(context.parts, payload.text);
@@ -203,8 +381,26 @@ export default createMachine(
           nextParts.some(p => p.id === context.selectedPartId)
             ? context.selectedPartId
             : nextParts[0]?.id;
-        return { ...context, parts: nextParts, selectedPartId: nextSelected };
+        const nextTranslate =
+          context.translatePartId &&
+          nextParts.some(p => p.id === context.translatePartId)
+            ? context.translatePartId
+            : nextParts[0]?.id;
+        return {
+          ...context,
+          parts: nextParts,
+          selectedPartId: nextSelected,
+          translatePartId: nextTranslate,
+          ...pushHistory(context, { parts: nextParts }),
+        };
       },
+    }),
+
+    setOutputTab: assign({
+      SET_OUTPUT_TAB: ({ context, payload }) => ({
+        ...context,
+        outputTab: payload.tab,
+      }),
     }),
 
     setBaseLang: assign({
@@ -215,7 +411,12 @@ export default createMachine(
           context.activeLang === prevBase
             ? (nextLanguages[0] ?? 'en')
             : context.activeLang;
-        return { ...context, languages: nextLanguages, activeLang: nextActive };
+        return {
+          ...context,
+          languages: nextLanguages,
+          activeLang: nextActive,
+          ...pushHistory(context, { languages: nextLanguages }),
+        };
       },
     }),
 
@@ -234,6 +435,10 @@ export default createMachine(
           ...context,
           parts: res.parts,
           partCounter: res.nextCounter,
+          ...pushHistory(context, {
+            parts: res.parts,
+            partCounter: res.nextCounter,
+          }),
           lastNotice: created
             ? {
                 seq: (context.lastNotice?.seq ?? 0) + 1,
@@ -255,10 +460,17 @@ export default createMachine(
           merged.parts.some(p => p.id === context.selectedPartId)
             ? context.selectedPartId
             : merged.parts[0]?.id;
+        const nextTranslate =
+          context.translatePartId &&
+          merged.parts.some(p => p.id === context.translatePartId)
+            ? context.translatePartId
+            : merged.parts[0]?.id;
         return {
           ...context,
           parts: merged.parts,
           selectedPartId: nextSelected,
+          translatePartId: nextTranslate,
+          ...pushHistory(context, { parts: merged.parts }),
           lastNotice: target
             ? {
                 seq: (context.lastNotice?.seq ?? 0) + 1,
@@ -280,6 +492,23 @@ export default createMachine(
       return { ...context, selectedPartId: context.parts[0]?.id };
     }),
 
+    ensureTranslatePart: assign(({ context }) => {
+      if (
+        context.translatePartId &&
+        context.parts.some(p => p.id === context.translatePartId)
+      ) {
+        return context;
+      }
+      return { ...context, translatePartId: context.parts[0]?.id };
+    }),
+
+    selectTranslatePart: assign({
+      SELECT_TRANSLATE_PART: ({ context, payload }) => ({
+        ...context,
+        translatePartId: payload.partId,
+      }),
+    }),
+
     selectPart: assign({
       SELECT_PART: ({ context, payload }) => ({
         ...context,
@@ -290,19 +519,29 @@ export default createMachine(
     }),
 
     renamePartKey: assign({
-      RENAME_PART_KEY: ({ context, payload }) => ({
-        ...context,
-        parts: context.parts.map(p =>
+      RENAME_PART_KEY: ({ context, payload }) => {
+        const nextParts = context.parts.map(p =>
           p.id === payload.partId ? { ...p, key: payload.key } : p,
-        ),
-      }),
+        );
+        return {
+          ...context,
+          parts: nextParts,
+          ...pushHistory(context, { parts: nextParts }),
+        };
+      },
     }),
 
     updatePart: assign({
-      UPDATE_PART: ({ context, payload }) => ({
-        ...context,
-        parts: context.parts.map(p => (p.id === payload.part.id ? payload.part : p)),
-      }),
+      UPDATE_PART: ({ context, payload }) => {
+        const nextParts = context.parts.map(p =>
+          p.id === payload.part.id ? payload.part : p,
+        );
+        return {
+          ...context,
+          parts: nextParts,
+          ...pushHistory(context, { parts: nextParts }),
+        };
+      },
     }),
 
     toggleMenuParam: assign({
@@ -343,11 +582,15 @@ export default createMachine(
           payload.end,
           payload.kind,
         );
+        const nextParts = context.parts.map(p =>
+          p.id === updated.id ? updated : p,
+        );
         return {
           ...context,
-          parts: context.parts.map(p => (p.id === updated.id ? updated : p)),
+          parts: nextParts,
           pendingKind: undefined,
           openMenuParam: paramName,
+          ...pushHistory(context, { parts: nextParts }),
           lastNotice: {
             seq: (context.lastNotice?.seq ?? 0) + 1,
             kind: 'placed',
@@ -369,10 +612,12 @@ export default createMachine(
     addLang: assign({
       ADD_LANG: ({ context, payload }) => {
         const cleaned = payload.lang.trim();
+        const nextLanguages = [...context.languages, cleaned];
         return {
           ...context,
-          languages: [...context.languages, cleaned],
+          languages: nextLanguages,
           activeLang: cleaned,
+          ...pushHistory(context, { languages: nextLanguages }),
           lastNotice: {
             seq: (context.lastNotice?.seq ?? 0) + 1,
             kind: 'langAdded',
@@ -383,16 +628,20 @@ export default createMachine(
     }),
 
     setTranslation: assign({
-      SET_TRANSLATION: ({ context, payload }) => ({
-        ...context,
-        translations: {
+      SET_TRANSLATION: ({ context, payload }) => {
+        const nextTranslations: LocaleTranslationsMap = {
           ...context.translations,
           [payload.lang]: {
             ...(context.translations[payload.lang] ?? {}),
             [payload.partId]: payload.value,
           },
-        },
-      }),
+        };
+        return {
+          ...context,
+          translations: nextTranslations,
+          ...pushHistory(context, { translations: nextTranslations }),
+        };
+      },
     }),
   },
 }));

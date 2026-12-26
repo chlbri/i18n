@@ -20,6 +20,8 @@ export const playgroundMachine = create(
       slice: 'Slice',
       select: 'Select',
       translate: 'Translate',
+      undo: 'Rewind (Ctrl/Cmd+Z)',
+      redo: 'Forward (Ctrl/Cmd+Shift+Z)',
       modeEdit: 'Edit',
       modeSlice: dt('{count:plural}', {
         plural: { count: { one: '1 part', other: '{?} parts' } },
@@ -75,6 +77,7 @@ export const playgroundMachine = create(
       partInputAria: dt('Translation for {key} in {lang}'),
       fallbackTag: 'fallback',
       insertTokenHint: 'Insert token:',
+      selectKeyAria: 'Select key to translate',
     },
     validation: {
       empty: 'Key is required.',
@@ -184,6 +187,8 @@ export const playgroundMachine = create(
       slice: 'Découper',
       select: 'Sélection',
       translate: 'Traduire',
+      undo: 'Annuler (Ctrl/Cmd+Z)',
+      redo: 'Rétablir (Ctrl/Cmd+Maj+Z)',
       modeEdit: 'Édition',
       modeSlice: dt('{count:plural}', {
         plural: { count: { one: '1 partie', other: '{?} parties' } },
@@ -240,6 +245,7 @@ export const playgroundMachine = create(
       partInputAria: dt('Traduction pour {key} en {lang}'),
       fallbackTag: 'fallback',
       insertTokenHint: 'Insérer :',
+      selectKeyAria: 'Choisir la clé à traduire',
     },
     validation: {
       empty: 'La clé est obligatoire.',
@@ -357,6 +363,8 @@ export const playgroundMachine = create(
       slice: 'Dividir',
       select: 'Seleccionar',
       translate: 'Traducir',
+      undo: 'Deshacer (Ctrl/Cmd+Z)',
+      redo: 'Rehacer (Ctrl/Cmd+Mayús+Z)',
       modeEdit: 'Edición',
       modeSlice: dt('{count:plural}', {
         plural: { count: { one: '1 parte', other: '{?} partes' } },
@@ -415,6 +423,7 @@ export const playgroundMachine = create(
       partInputAria: dt('Traducción de {key} en {lang}'),
       fallbackTag: 'fallback',
       insertTokenHint: 'Insertar:',
+      selectKeyAria: 'Seleccionar clave a traducir',
     },
     validation: {
       empty: 'La clave es obligatoria.',

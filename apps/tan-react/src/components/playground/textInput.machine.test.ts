@@ -110,36 +110,71 @@ describe('#01 => textInputMachine lifecycle', () => {
     });
   });
 
-  describe('#06 => translate state with add-only languages', () => {
+  describe('#06 => translate state with key dropdown and add-only languages', () => {
     test('#01 => toggle into translate state', () => {
       service.send('TOGGLE_TRANSLATE');
     });
 
-    test('#02 => state value is translate', () => {
-      expect(service.value).toBe('translate');
+    test('#02 => state value is translate.idle', () => {
+      expect(service.value).toEqual({ translate: 'idle' });
     });
 
     test('#03 => clears floating menu on select exit', () => {
       expect(service.context.openMenuParam).toBeUndefined();
     });
 
-    test('#04 => rejects invalid language tag', () => {
+    test('#04 => opens key dropdown via machine event', () => {
+      service.send('TOGGLE_KEY_DROPDOWN');
+    });
+
+    test('#05 => enters translate.pickingKey', () => {
+      expect(service.value).toEqual({ translate: 'pickingKey' });
+    });
+
+    test('#06 => selects part_2 from key dropdown', () => {
+      service.send({
+        type: 'SELECT_TRANSLATE_PART',
+        payload: { partId: service.context.parts[1].id },
+      });
+    });
+
+    test('#07 => closes dropdown back to translate.idle', () => {
+      expect(service.value).toEqual({ translate: 'idle' });
+    });
+
+    test('#08 => translatePartId points to part_2', () => {
+      expect(service.context.translatePartId).toBe(service.context.parts[1].id);
+    });
+
+    test('#09 => opens add-language popover via machine', () => {
+      service.send('TOGGLE_ADD_LANG');
+    });
+
+    test('#10 => enters translate.addingLang', () => {
+      expect(service.value).toEqual({ translate: 'addingLang' });
+    });
+
+    test('#11 => rejects invalid language tag', () => {
       service.send({ type: 'ADD_LANG', payload: { lang: 'bad tag' } });
     });
 
-    test('#05 => languages list unchanged', () => {
-      expect(service.context.languages).toEqual(['fr-FR']);
+    test('#12 => stays in translate.addingLang on invalid tag', () => {
+      expect(service.value).toEqual({ translate: 'addingLang' });
     });
 
-    test('#06 => adds valid es-ES language', () => {
+    test('#13 => adds valid es-ES language', () => {
       service.send({ type: 'ADD_LANG', payload: { lang: 'es-ES' } });
     });
 
-    test('#07 => languages list contains es-ES', () => {
+    test('#14 => returns to translate.idle after adding language', () => {
+      expect(service.value).toEqual({ translate: 'idle' });
+    });
+
+    test('#15 => languages list contains es-ES', () => {
       expect(service.context.languages).toEqual(['fr-FR', 'es-ES']);
     });
 
-    test('#08 => sets Spanish translation for part_1', () => {
+    test('#16 => sets Spanish translation for part_1', () => {
       service.send({
         type: 'SET_TRANSLATION',
         payload: {
@@ -150,13 +185,13 @@ describe('#01 => textInputMachine lifecycle', () => {
       });
     });
 
-    test('#09 => stores translation in context', () => {
+    test('#17 => stores translation in context', () => {
       const p1 = service.context.parts[0].id;
       expect(service.context.translations['es-ES']?.[p1]).toBe('Total');
     });
   });
 
-  describe('#07 => switching active language outside translate state', () => {
+  describe('#07 => switching active language and output tab outside translate', () => {
     test('#01 => return to edit state', () => {
       service.send('TOGGLE_TRANSLATE');
     });
@@ -171,16 +206,87 @@ describe('#01 => textInputMachine lifecycle', () => {
       expect(service.context.activeLang).toBe('fr-FR');
     });
 
-    test('#05 => select es-ES from result panel', () => {
-      service.send({ type: 'SELECT_LANG', payload: { lang: 'es-ES' } });
+    test('#05 => switch output tab to code', () => {
+      service.send({ type: 'SET_OUTPUT_TAB', payload: { tab: 'code' } });
     });
 
-    test('#06 => activeLang switches to es-ES', () => {
-      expect(service.context.activeLang).toBe('es-ES');
+    test('#06 => outputTab is code', () => {
+      expect(service.context.outputTab).toBe('code');
     });
   });
 
-  test('#08 => stop service', () => {
+  describe('#08 => history rewind, forward, and branching truncation', () => {
+    const historyService = createTextInputService();
+
+    test('#00 => start history service', () => {
+      historyService.start();
+    });
+
+    test('#01 => edit first text', () => {
+      historyService.send({ type: 'EDIT_TEXT', payload: { text: 'First' } });
+    });
+
+    test('#02 => edit second text', () => {
+      historyService.send({ type: 'EDIT_TEXT', payload: { text: 'Second' } });
+    });
+
+    test('#03 => edit third text', () => {
+      historyService.send({ type: 'EDIT_TEXT', payload: { text: 'Third' } });
+    });
+
+    test('#04 => rewind once', () => {
+      historyService.send('UNDO');
+    });
+
+    test('#05 => text is Second after rewind', () => {
+      expect(historyService.context.parts[0].text).toBe('Second');
+    });
+
+    test('#06 => forward once', () => {
+      historyService.send('REDO');
+    });
+
+    test('#07 => text is Third after forward', () => {
+      expect(historyService.context.parts[0].text).toBe('Third');
+    });
+
+    test('#08 => rewind twice to First', () => {
+      historyService.send('UNDO');
+      historyService.send('UNDO');
+    });
+
+    test('#09 => text is First', () => {
+      expect(historyService.context.parts[0].text).toBe('First');
+    });
+
+    test('#10 => edit new branch after rewind', () => {
+      historyService.send({ type: 'EDIT_TEXT', payload: { text: 'Branched' } });
+    });
+
+    test('#11 => new change becomes the last history entry', () => {
+      expect(historyService.context.historyIndex).toBe(
+        historyService.context.history.length - 1,
+      );
+    });
+
+    test('#12 => history length truncated to 3 entries', () => {
+      expect(historyService.context.history).toHaveLength(3);
+    });
+
+    test('#13 => forward after new branch is a no-op', () => {
+      historyService.send('REDO');
+    });
+
+    test('#14 => text remains Branched', () => {
+      expect(historyService.context.parts[0].text).toBe('Branched');
+    });
+
+    test('#15 => stop history service', () => {
+      historyService.stop();
+    });
+  });
+
+  test('#09 => stop service', () => {
     service.stop();
   });
 });

@@ -10,6 +10,61 @@ import {
 
 import type { ParamKind } from './types';
 
+export const PART_UNDERLINE_COLOR_COUNT = 64;
+
+const HUE_STEP_COPRIME = 23; // gcd(23, 64) === 1 → ~129.4° hue jump between adjacent parts
+const LIGHTNESS_TIERS = [68, 76, 62, 72] as const;
+const SATURATION_TIERS = [88, 78, 92, 82] as const;
+
+function hslToHex(hue: number, sat: number, light: number): string {
+  const s = sat / 100;
+  const l = light / 100;
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const x = c * (1 - Math.abs(((hue / 60) % 2) - 1));
+  const m = l - c / 2;
+
+  let r = 0;
+  let g = 0;
+  let b = 0;
+
+  if (hue < 60) [r, g, b] = [c, x, 0];
+  else if (hue < 120) [r, g, b] = [x, c, 0];
+  else if (hue < 180) [r, g, b] = [0, c, x];
+  else if (hue < 240) [r, g, b] = [0, x, c];
+  else if (hue < 300) [r, g, b] = [x, 0, c];
+  else [r, g, b] = [c, 0, x];
+
+  const toHex = (v: number) =>
+    Math.round((v + m) * 255)
+      .toString(16)
+      .padStart(2, '0');
+
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+
+/**
+ * 64 distinct, high-contrast underline colors for dark Monokai surfaces.
+ * Uses a coprime hue stride (23/64 ≈ 129.4°) plus alternating saturation/lightness
+ * tiers so every consecutive part (including wrap-around 63 → 0) is strictly distinct.
+ */
+export const PART_UNDERLINE_COLORS: readonly string[] = Array.from(
+  { length: PART_UNDERLINE_COLOR_COUNT },
+  (_, idx) => {
+    const slot = (idx * HUE_STEP_COPRIME) % PART_UNDERLINE_COLOR_COUNT;
+    const hue = (slot * 360) / PART_UNDERLINE_COLOR_COUNT;
+    const sat = SATURATION_TIERS[idx % SATURATION_TIERS.length];
+    const light = LIGHTNESS_TIERS[idx % LIGHTNESS_TIERS.length];
+    return hslToHex(hue, sat, light);
+  },
+);
+
+export function getPartUnderlineColor(index: number): string {
+  const normalized =
+    ((index % PART_UNDERLINE_COLOR_COUNT) + PART_UNDERLINE_COLOR_COUNT) %
+    PART_UNDERLINE_COLOR_COUNT;
+  return PART_UNDERLINE_COLORS[normalized];
+}
+
 export interface PartAccent {
   tag: string;
   selectedSurface: string;

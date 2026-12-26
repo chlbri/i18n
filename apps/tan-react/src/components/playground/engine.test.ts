@@ -15,6 +15,11 @@ import {
   tokenizeForSlicing,
   validatePartKeys,
 } from './engine';
+import {
+  PART_UNDERLINE_COLORS,
+  PART_UNDERLINE_COLOR_COUNT,
+  getPartUnderlineColor,
+} from './theme';
 import type { TextPart } from './types';
 
 describe('#01 => createEmptyParts & applyFullTextEdit', () => {
@@ -207,5 +212,37 @@ describe('#05 => multi-language evaluatePartsWithI18n', () => {
 
   test('#06 => generates provideTranslation chain in snippet', () => {
     expect(snippet).toContain(".provideTranslation('fr-FR'");
+  });
+});
+
+describe('#06 => 64-color underline palette', () => {
+  const hexToRgb = (hex: string): [number, number, number] => [
+    parseInt(hex.slice(1, 3), 16),
+    parseInt(hex.slice(3, 5), 16),
+    parseInt(hex.slice(5, 7), 16),
+  ];
+
+  const minAdjacentDistance = PART_UNDERLINE_COLORS.reduce((min, color, i) => {
+    const next = PART_UNDERLINE_COLORS[(i + 1) % PART_UNDERLINE_COLOR_COUNT];
+    const [r1, g1, b1] = hexToRgb(color);
+    const [r2, g2, b2] = hexToRgb(next);
+    const dist = Math.hypot(r1 - r2, g1 - g2, b1 - b2);
+    return Math.min(min, dist);
+  }, Number.POSITIVE_INFINITY);
+
+  test('#01 => contains exactly 64 colors', () => {
+    expect(PART_UNDERLINE_COLORS).toHaveLength(64);
+  });
+
+  test('#02 => all 64 colors are strictly unique', () => {
+    expect(new Set(PART_UNDERLINE_COLORS).size).toBe(64);
+  });
+
+  test('#03 => repeats cleanly after 64 parts', () => {
+    expect(getPartUnderlineColor(64)).toBe(getPartUnderlineColor(0));
+  });
+
+  test('#04 => every adjacent pair has strong RGB contrast', () => {
+    expect(minAdjacentDistance).toBeGreaterThan(100);
   });
 });

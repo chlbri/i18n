@@ -113,8 +113,6 @@ export function PartitionedTextInput({
   const pendingKind = hooks.state({ selector: s => s.context.pendingKind });
   const openMenuParam = hooks.state({ selector: s => s.context.openMenuParam });
   const languages = hooks.state({ selector: s => s.context.languages });
-  const activeLang = hooks.state({ selector: s => s.context.activeLang });
-  const translations = hooks.state({ selector: s => s.context.translations });
   const lastNotice = hooks.state({ selector: s => s.context.lastNotice });
 
   // Escape cancels armed option placement through the state machine
@@ -940,24 +938,11 @@ export function PartitionedTextInput({
 
       {/* State: translate */}
       {isTranslate ? (
-        <div className='h-64 overflow-y-auto'>
+        <div className='h-64'>
           <TranslatePanel
-            parts={parts}
+            service={service}
             hasText={hasText}
-            languages={languages}
-            activeLang={activeLang}
-            translations={translations}
             evaluated={evaluated}
-            onSelectLang={lang =>
-              service.send({ type: 'SELECT_LANG', payload: { lang } })
-            }
-            onAddLang={lang => service.send({ type: 'ADD_LANG', payload: { lang } })}
-            onChangeTranslation={(lang, partId, value) =>
-              service.send({
-                type: 'SET_TRANSLATION',
-                payload: { lang, partId, value },
-              })
-            }
             locale={locale}
           />
         </div>

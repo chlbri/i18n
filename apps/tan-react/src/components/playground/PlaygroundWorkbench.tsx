@@ -1,6 +1,6 @@
 import { useService } from '@bemedev/app-reactjs';
-import { AlertTriangle, Code2, Sparkles } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { Code2, Sparkles } from 'lucide-react';
+import { useEffect, useMemo } from 'react';
 
 import type { DemoLocale } from '#/i18n/demo.i18n';
 import { translate } from '#/i18n/playground.i18n';
@@ -18,7 +18,7 @@ import {
 } from './engine';
 import { PartitionedTextInput } from './PartitionedTextInput';
 import type { TextInputService } from './textInput.service';
-import { PART_ACCENTS } from './theme';
+import { getPartUnderlineColor } from './theme';
 
 const DEMO_LOCALE_SET = new Set<string>(['en', 'en-US', 'fr-FR', 'fr-CA', 'es-ES']);
 
@@ -38,8 +38,7 @@ export function PlaygroundWorkbench({
   const languages = hooks.state({ selector: s => s.context.languages });
   const activeLang = hooks.state({ selector: s => s.context.activeLang });
   const translations = hooks.state({ selector: s => s.context.translations });
-
-  const [outputTab, setOutputTab] = useState<'live' | 'code'>('live');
+  const outputTab = hooks.state({ selector: s => s.context.outputTab });
 
   useEffect(() => {
     if (DEMO_LOCALE_SET.has(activeLang)) {
@@ -58,6 +57,7 @@ export function PlaygroundWorkbench({
   );
 
   const hasText = joinPartsText(parts).trim().length > 0;
+
   const copyLabel = tShared('code.copy').to(locale);
   const copiedLabel = tShared('code.copied').to(locale);
   const outputLabels = translate('output').to(locale);
@@ -72,7 +72,7 @@ export function PlaygroundWorkbench({
         locale={locale}
       />
 
-      {/* Minimal Live @bemedev/i18n Result — appears cleanly once the user writes text */}
+      {/* Minimal Live Result by Language — just whole output & generated code */}
       {hasText ? (
         <div className='border-mono-line bg-mono-panel/75 space-y-4 rounded-md border-2 p-5 shadow-[5px_5px_0_#191a15]'>
           <div className='flex flex-wrap items-center justify-between gap-3'>
@@ -110,7 +110,9 @@ export function PlaygroundWorkbench({
               <button
                 type='button'
                 aria-pressed={outputTab === 'live'}
-                onClick={() => setOutputTab('live')}
+                onClick={() =>
+                  service.send({ type: 'SET_OUTPUT_TAB', payload: { tab: 'live' } })
+                }
                 className={cn(
                   'focus-visible:outline-mono-strawberry-light inline-flex min-h-7 cursor-pointer items-center gap-1 rounded-xs px-2.5 py-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-1',
                   outputTab === 'live'
@@ -124,7 +126,9 @@ export function PlaygroundWorkbench({
               <button
                 type='button'
                 aria-pressed={outputTab === 'code'}
-                onClick={() => setOutputTab('code')}
+                onClick={() =>
+                  service.send({ type: 'SET_OUTPUT_TAB', payload: { tab: 'code' } })
+                }
                 className={cn(
                   'focus-visible:outline-mono-strawberry-light inline-flex min-h-7 cursor-pointer items-center gap-1 rounded-xs px-2.5 py-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-1',
                   outputTab === 'code'
@@ -139,68 +143,19 @@ export function PlaygroundWorkbench({
           </div>
 
           {outputTab === 'live' ? (
-            <div className='space-y-4'>
-              {/* Stitched formatted sentence */}
-              <p className='text-mono-fg font-sans text-base leading-relaxed font-medium break-words whitespace-pre-wrap'>
-                {evaluated.map((item, idx) => {
-                  const accent = PART_ACCENTS[idx % PART_ACCENTS.length];
-                  return (
-                    <span key={item.partId}>
-                      <span
-                        className={cn(
-                          'underline decoration-2 underline-offset-4',
-                          accent.underline,
-                        )}
-                      >
-                        {item.output}
-                      </span>
-                      {item.trailingSpace}
-                    </span>
-                  );
-                })}
-              </p>
-
-              {/* Compact key → output rows when multiple parts or options exist */}
-              {evaluated.length > 1 ||
-              evaluated.some(e => e.placeholders.length > 0 || e.keyIssue) ? (
-                <div className='border-mono-line/60 grid grid-cols-1 gap-2 border-t pt-3.5 sm:grid-cols-2'>
-                  {evaluated.map((item, idx) => {
-                    const accent = PART_ACCENTS[idx % PART_ACCENTS.length];
-                    return (
-                      <div
-                        key={item.partId}
-                        className='border-mono-line/70 bg-mono-bg/70 flex flex-col gap-1 rounded-sm border px-3 py-2'
-                      >
-                        <div className='flex items-center justify-between gap-2'>
-                          <code
-                            className={cn(
-                              'rounded-xs border px-1.5 py-0.5 font-mono text-[11px] font-bold',
-                              accent.tag,
-                            )}
-                          >
-                            {item.key || `part_${idx + 1}`}
-                          </code>
-                          {item.keyIssue ? (
-                            <span className='text-mono-strawberry-light inline-flex items-center gap-1 font-mono text-[10px]'>
-                              <AlertTriangle
-                                aria-hidden='true'
-                                className='h-3 w-3'
-                              />
-                              {outputLabels.invalidKeyBadge}
-                            </span>
-                          ) : null}
-                        </div>
-                        <p className='text-mono-dim font-sans text-sm break-words whitespace-pre-wrap'>
-                          {item.error
-                            ? `${outputLabels.runtimeError}: ${item.error}`
-                            : item.output}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : null}
-            </div>
+            <p className='text-mono-fg font-sans text-base leading-relaxed font-medium break-words whitespace-pre-wrap'>
+              {evaluated.map((item, idx) => (
+                <span key={item.partId}>
+                  <span
+                    className='underline decoration-2 underline-offset-4'
+                    style={{ textDecorationColor: getPartUnderlineColor(idx) }}
+                  >
+                    {item.output}
+                  </span>
+                  {item.trailingSpace}
+                </span>
+              ))}
+            </p>
           ) : (
             <CodeBlock
               code={generatedCode}

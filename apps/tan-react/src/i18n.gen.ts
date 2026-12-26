@@ -656,6 +656,7 @@ declare module '@bemedev/i18n' {
         | 'translate.partInputAria'
         | 'translate.partInputPlaceholder'
         | 'translate.readOnlyBaseHint'
+        | 'translate.selectKeyAria'
         | 'validation'
         | 'validation.array'
         | 'validation.conflict'
@@ -969,6 +970,7 @@ declare module '@bemedev/i18n' {
           partInputAria: string;
           fallbackTag: string;
           insertTokenHint: string;
+          selectKeyAria: string;
         };
         'translate.addLang': string;
         'translate.addLangAria': string;
@@ -983,6 +985,7 @@ declare module '@bemedev/i18n' {
         'translate.partInputAria': string;
         'translate.partInputPlaceholder': string;
         'translate.readOnlyBaseHint': string;
+        'translate.selectKeyAria': string;
         validation: {
           empty: string;
           array: string;
@@ -1061,6 +1064,7 @@ declare module '@bemedev/i18n' {
           partInputAria: _I18nMessage;
           fallbackTag: _I18nMessage;
           insertTokenHint: _I18nMessage;
+          selectKeyAria: _I18nMessage;
         }>;
         validation: Partial<{
           empty: _I18nMessage;
