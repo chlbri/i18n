@@ -1,16 +1,55 @@
 @import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Monokai × Demon Slayer (Kimetsu no Yaiba) Manga Theme
+ * Main accent: Red-Strawberry (#e63956 / #ff6b85 / #ff99ac)
+ * Surfaces: Classic Monokai dark (#272822 / #2e2f28 / #3e3d32 / #49483e)
+ * Motifs: Asanoha (hemp leaf), Ichimatsu (checkered), Seigaiha (waves),
+ *         manga halftone screentones, speedlines, ink borders, and hanko seals.
+ */
 @theme {
-  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Shippori Mincho', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-canvas: #020b1f;
-  --color-surface: #111827;
-  --color-surface-raised: #1e293b;
-  --color-surface-hover: #334155;
-  --color-input: #0b1220;
-  --color-line: #1e293b;
-  --color-line-strong: #334155;
-  --color-accent: #7dd3fc;
+  /* Extra-extra-small text (10px), for dense labels and metadata. */
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: calc(1 / 0.625);
+
+  /* Extra-small breakpoint (480px). */
+  --breakpoint-xs: 30rem;
+
+  /* Monokai — dark base */
+  --color-mono-ink: #191a15;
+  --color-mono-bg: #272822;
+  --color-mono-panel: #2e2f28;
+  --color-mono-raise: #3e3d32;
+  --color-mono-line: #49483e;
+  --color-mono-fg: #f8f8f2;
+  --color-mono-dim: #cfccc3;
+  /* Contrast-checked against mono-bg (5.38:1) and mono-panel (4.90:1). */
+  --color-mono-comment: #a09c88;
+
+  /* Red-strawberry primary accent (Hinokami / Nezuko crimson-strawberry) */
+  --color-mono-strawberry: #e63956;
+  --color-mono-strawberry-light: #ff6b85;
+  --color-mono-strawberry-soft: #ff99ac;
+
+  /* Monokai — syntax accents */
+  --color-mono-red: #ff6b85;
+  --color-mono-orange: #fd971f;
+  --color-mono-orange-light: #ffb86c;
+  --color-mono-yellow: #e6db74;
+  --color-mono-green: #a6e22e;
+  --color-mono-cyan: #66d9ef;
+  --color-mono-purple: #ae81ff;
+
+  --animate-rise-in: rise-in 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-glow-pulse: glow-pulse 2.6s ease-in-out infinite;
+  --animate-flow-dash: flow-dash 900ms linear infinite;
+  --animate-float-gentle: float-gentle 3.2s ease-in-out infinite;
+  --animate-slash-draw: slash-draw 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @layer base {
@@ -18,11 +57,298 @@
     color-scheme: dark;
   }
 
-  body {
-    @apply bg-canvas font-sans text-slate-200 antialiased;
+  html {
+    @apply motion-safe:scroll-smooth;
   }
 
-  code {
-    @apply text-accent font-mono text-[0.9em];
+  body {
+    font-size-adjust: from-font;
+  }
+
+  @media (forced-colors: active) {
+    :focus-visible {
+      @apply outline-2 outline-offset-2 outline-[CanvasText];
+    }
+  }
+}
+
+/* Skip link: visually hidden until focused, then pinned top-left. */
+@utility skip-link {
+  @apply sr-only;
+
+  &:focus {
+    @apply bg-mono-panel text-mono-fg outline-mono-strawberry-light not-sr-only fixed top-2 left-2 z-100 rounded-sm px-4 py-2 font-mono text-sm outline-2 outline-offset-2;
+  }
+}
+
+/* Entrance animation, disabled when the user asks for reduced motion. */
+@utility rise-in {
+  @apply motion-safe:animate-rise-in;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Demon Slayer Wagara Patterns & Manga Screentones                          */
+/* -------------------------------------------------------------------------- */
+
+/* Nezuko-inspired Asanoha (hemp-leaf geometric lattice) in subtle strawberry */
+@utility bg-asanoha {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='55.4256' viewBox='0 0 64 55.4256'%3E%3Cg fill='none' stroke='%23ff6b85' stroke-opacity='0.085' stroke-width='1'%3E%3Cpath d='M32 0L64 18.4752V55.4256L32 36.9504L0 55.4256V18.4752Z'/%3E%3Cpath d='M32 0V36.9504M0 18.4752L32 36.9504L64 18.4752M0 55.4256L32 18.4752L64 55.4256'/%3E%3Cpath d='M32 18.4752L0 0M32 18.4752L64 0'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 55.4256px;
+}
+
+/* Tanjiro-inspired Ichimatsu (checkered haori) in dark Monokai + strawberry/green */
+@utility bg-ichimatsu {
+  background-image:
+    linear-gradient(45deg, rgb(230 57 86 / 0.11) 25%, transparent 25%),
+    linear-gradient(-45deg, rgb(230 57 86 / 0.11) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgb(166 226 46 / 0.08) 75%),
+    linear-gradient(-45deg, transparent 75%, rgb(166 226 46 / 0.08) 75%);
+  background-size: 28px 28px;
+  background-position:
+    0 0,
+    0 14px,
+    14px -14px,
+    -14px 0;
+}
+
+/* Thin Ichimatsu haori trim bar for Header / Footer */
+@utility ichimatsu-trim {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #e63956 0 12px,
+    #191a15 12px 24px,
+    #a6e22e 24px 36px,
+    #191a15 36px 48px
+  );
+}
+
+/* Water Breathing Seigaiha wave pattern */
+@utility bg-seigaiha {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cg fill='none' stroke='%2366d9ef' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M0 24a24 24 0 0 1 48 0M6 24a18 18 0 0 1 36 0M12 24a12 12 0 0 1 24 0M18 24a6 6 0 0 1 12 0'/%3E%3Cpath d='M-24 12a24 24 0 0 1 48 0M24 12a24 24 0 0 1 48 0'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 48px 24px;
+}
+
+/* Manga halftone screentone dot overlay */
+@utility bg-halftone {
+  background-image: radial-gradient(rgb(255 107 133 / 0.14) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+/* Manga ink panel framing: crisp border + hard ink shadow + inner double hairline */
+@utility manga-panel {
+  @apply border-mono-line bg-mono-panel/90 relative border-2 shadow-[5px_5px_0_#191a15] transition-all duration-200;
+
+  &:hover {
+    @apply border-mono-strawberry-light/70 shadow-[6px_6px_0_#e6395638];
+  }
+}
+
+/* Traditional square red-strawberry Hanko seal stamp */
+@utility hanko-seal {
+  @apply border-mono-strawberry-light bg-mono-strawberry/20 text-mono-strawberry-light font-display inline-flex size-7 shrink-0 items-center justify-center rounded-[3px] border-2 text-xs leading-none font-bold shadow-[2px_2px_0_#191a15] select-none;
+}
+
+/* Scroll-driven entrance reveals (progressive enhancement). */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      animation: reveal-rise auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+
+@utility reveal-fade {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      animation: reveal-fade auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+
+@utility reveal-scale {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      animation: reveal-scale auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+
+@utility parallax-scene {
+  view-timeline: --parallax-scene block;
+}
+
+@utility parallax-soft {
+  --parallax-from: -12px;
+  --parallax-to: 12px;
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      animation: parallax-drift auto linear both;
+      animation-timeline: --parallax-scene;
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+@utility parallax-medium {
+  --parallax-from: -28px;
+  --parallax-to: 28px;
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      animation: parallax-drift auto linear both;
+      animation-timeline: --parallax-scene;
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+@utility parallax-deep {
+  --parallax-from: -54px;
+  --parallax-to: 54px;
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      animation: parallax-drift auto linear both;
+      animation-timeline: --parallax-scene;
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+/* Syntax tokens (Monokai) */
+@utility tok-comment {
+  @apply text-mono-comment italic;
+}
+
+@utility tok-string {
+  @apply text-mono-yellow;
+}
+
+@utility tok-keyword {
+  @apply text-mono-strawberry-light;
+}
+
+@utility tok-package {
+  @apply text-mono-strawberry-soft;
+}
+
+@utility tok-number {
+  @apply text-mono-purple;
+}
+
+@utility tok-type {
+  @apply text-mono-cyan;
+}
+
+@utility tok-function {
+  @apply text-mono-green;
+}
+
+@utility tok-property {
+  @apply text-mono-orange-light;
+}
+
+@utility tok-command {
+  @apply text-mono-strawberry-light;
+}
+
+@utility tok-flag {
+  @apply text-mono-orange;
+}
+
+@utility tok-operator {
+  @apply text-mono-cyan;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes reveal-scale {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes parallax-drift {
+  from {
+    transform: translateY(var(--parallax-from, 0px));
+  }
+  to {
+    transform: translateY(var(--parallax-to, 0px));
+  }
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes slash-draw {
+  from {
+    stroke-dashoffset: 280;
+  }
+  to {
+    stroke-dashoffset: 0;
   }
 }

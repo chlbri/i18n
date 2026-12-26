@@ -44,7 +44,7 @@
     "build": "vp run -r pack",
     "generate:lib": "vp run -r pack",
     "rm": "pnpm clean --lockfile --yes",
-    "up": "pnpm update -r !solid-js !@vitest/coverage-v8 !@vitest/ui --latest",
+    "up": "pnpm update -r !@vitest/coverage-v8 !@vitest/ui --latest",
     "rm:lib": "pnpm run -r rm:lib",
     "tan-react:dev": "vp -C apps/tan-react run dev",
     "tan-react:build": "vp -C apps/tan-react run build",
@@ -74,5 +74,5 @@
   "engines": {
     "node": ">=24"
   },
-  "packageManager": "pnpm@12.30.1"
+  "packageManager": "pnpm@12.31.0"
 }
