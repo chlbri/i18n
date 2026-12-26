@@ -8,12 +8,15 @@
     "dev:host": "vp dev --host",
     "i18n:generate": "i18n-cli generate --cwd src",
     "i18n:watch": "i18n-cli watch --cwd src",
-    "build": "vp run i18n:generate && vp build && tsc --noEmit",
+    "app:generate": "app-cli generate --cwd src",
+    "app:watch": "app-cli watch --cwd src",
+    "build": "vp run i18n:generate && vp run app:generate && vp build && tsc --noEmit",
     "preview": "vp preview",
     "start": "node .output/server/index.mjs"
   },
   "dependencies": {
     "@bemedev/app": "catalog:",
+    "@bemedev/app-reactjs": "^4.5.1",
     "@bemedev/i18n": "workspace:^",
     "@tanstack/react-pacer": "catalog:",
     "@tanstack/react-router": "catalog:",
@@ -26,6 +29,7 @@
     "tailwind-merge": "catalog:"
   },
   "devDependencies": {
+    "@bemedev/app-cli": "^4.5.1",
     "@bemedev/i18n-cli": "workspace:^",
     "@tailwindcss/vite": "catalog:",
     "@types/node": "catalog:",

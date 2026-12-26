@@ -1,8 +1,8 @@
 import { Link } from '@tanstack/react-router';
-import { Languages } from 'lucide-react';
 
 import { translate } from '#/i18n/shared.i18n';
 
+import { BrandLogo } from './BrandLogo';
 import { GithubLink } from './Github';
 import { LocaleSwitcher, useLocale } from './locale';
 
@@ -18,14 +18,9 @@ export function Header() {
         >
           <Link
             to='/'
-            className='border-mono-strawberry-light/65 bg-mono-strawberry/15 hover:bg-mono-strawberry/25 flex items-center gap-2.5 rounded-sm border-2 px-3.5 py-1.5 font-mono text-sm font-bold no-underline shadow-[3px_3px_0_#191a15] transition-all hover:translate-x-px hover:translate-y-px hover:shadow-[4px_4px_0_#e6395655]'
+            className='group border-mono-strawberry-light/65 bg-mono-strawberry/15 hover:bg-mono-strawberry/25 flex items-center gap-2.5 rounded-sm border-2 px-3.5 py-1.5 font-mono text-sm font-bold no-underline shadow-[3px_3px_0_#191a15] transition-all hover:translate-x-px hover:translate-y-px hover:shadow-[4px_4px_0_#e6395655]'
           >
-            <span
-              aria-hidden='true'
-              className='border-mono-strawberry-light bg-mono-strawberry text-mono-fg inline-flex size-5 items-center justify-center rounded-xs border'
-            >
-              <Languages className='h-3.5 w-3.5' />
-            </span>
+            <BrandLogo size='md' interactive />
             <span>
               <span className='text-mono-green'>bemedev</span>
               <span className='text-mono-strawberry-light'>/i18n*</span>

@@ -531,127 +531,625 @@ declare module '@bemedev/i18n' {
     playground: {
       paths:
         | 'codeTitle'
-        | 'controlsTitle'
         | 'directMode'
+        | 'editor'
+        | 'editor.announcements'
+        | 'editor.announcements.langAdded'
+        | 'editor.announcements.merged'
+        | 'editor.announcements.placed'
+        | 'editor.announcements.sliced'
+        | 'editor.cancelPlace'
+        | 'editor.closeOptionsAria'
+        | 'editor.emptySelectHint'
+        | 'editor.emptySliceHint'
+        | 'editor.insertHereAria'
+        | 'editor.keyLabel'
+        | 'editor.keyPlaceholder'
+        | 'editor.placeHint'
+        | 'editor.placeholder'
+        | 'editor.replaceWordAria'
+        | 'editor.selectHint'
+        | 'editor.selectPartAria'
+        | 'editor.sliceHint'
+        | 'editor.sliceSpaceAria'
+        | 'editor.textLabel'
+        | 'editor.unsliceAria'
         | 'fallbackSubtitle'
         | 'fallbackTitle'
-        | 'fields'
-        | 'fields.amount'
-        | 'fields.count'
-        | 'fields.date'
-        | 'fields.name'
-        | 'fields.names'
-        | 'fields.status'
         | 'kicker'
-        | 'labels'
-        | 'labels.arrayPath'
-        | 'labels.date'
-        | 'labels.enum'
-        | 'labels.interpolation'
-        | 'labels.list'
-        | 'labels.number'
-        | 'labels.plural'
+        | 'kinds'
+        | 'kinds.date'
+        | 'kinds.enum'
+        | 'kinds.list'
+        | 'kinds.number'
+        | 'kinds.plain'
+        | 'kinds.plural'
         | 'lazyMode'
-        | 'outputsTitle'
-        | 'partialHint'
-        | 'statuses'
-        | 'statuses.delivered'
-        | 'statuses.packed'
-        | 'statuses.pending'
-        | 'statuses.shipped'
+        | 'options'
+        | 'options.date'
+        | 'options.date.auto'
+        | 'options.date.dateStyle'
+        | 'options.date.day'
+        | 'options.date.hour'
+        | 'options.date.hour12'
+        | 'options.date.minute'
+        | 'options.date.mode'
+        | 'options.date.month'
+        | 'options.date.no'
+        | 'options.date.none'
+        | 'options.date.partsMode'
+        | 'options.date.presetMode'
+        | 'options.date.timeStyle'
+        | 'options.date.weekday'
+        | 'options.date.year'
+        | 'options.date.yes'
+        | 'options.enum'
+        | 'options.enum.addVariant'
+        | 'options.enum.entriesLabel'
+        | 'options.enum.keyAria'
+        | 'options.enum.keyPlaceholder'
+        | 'options.enum.removeVariantAria'
+        | 'options.enum.valueAria'
+        | 'options.enum.valuePlaceholder'
+        | 'options.list'
+        | 'options.list.localeMatcher'
+        | 'options.list.style'
+        | 'options.list.type'
+        | 'options.number'
+        | 'options.number.autoPlaceholder'
+        | 'options.number.currency'
+        | 'options.number.currencyDisplay'
+        | 'options.number.maxFraction'
+        | 'options.number.minFraction'
+        | 'options.number.notation'
+        | 'options.number.style'
+        | 'options.number.unit'
+        | 'options.number.useGrouping'
+        | 'options.paramName'
+        | 'options.paramType'
+        | 'options.pickTypeHint'
+        | 'options.plural'
+        | 'options.plural.cardinal'
+        | 'options.plural.formatterGrouping'
+        | 'options.plural.formatterNotation'
+        | 'options.plural.optionalPlaceholder'
+        | 'options.plural.ordinal'
+        | 'options.plural.otherRequired'
+        | 'options.plural.ruleType'
+        | 'options.plural.useFormatter'
+        | 'options.previewTitle'
+        | 'options.removeParam'
+        | 'options.removeParamAria'
+        | 'options.sampleValue'
+        | 'options.selectPartPrompt'
+        | 'options.title'
+        | 'output'
+        | 'output.invalidKeyBadge'
+        | 'output.runtimeError'
+        | 'output.tabCode'
+        | 'output.tabLive'
+        | 'output.title'
         | 'subtitle'
-        | 'targetLocale'
-        | 'title';
-      params: {};
+        | 'title'
+        | 'toolbar'
+        | 'toolbar.ariaLabel'
+        | 'toolbar.baseLangAria'
+        | 'toolbar.baseLangLabel'
+        | 'toolbar.modeEdit'
+        | 'toolbar.modeSelect'
+        | 'toolbar.modeSlice'
+        | 'toolbar.modeTranslate'
+        | 'toolbar.select'
+        | 'toolbar.slice'
+        | 'toolbar.translate'
+        | 'translate'
+        | 'translate.addLang'
+        | 'translate.addLangAria'
+        | 'translate.addLangPlaceholder'
+        | 'translate.addLangSubmit'
+        | 'translate.baseBadge'
+        | 'translate.duplicateLang'
+        | 'translate.emptyHint'
+        | 'translate.fallbackTag'
+        | 'translate.insertTokenHint'
+        | 'translate.invalidLang'
+        | 'translate.partInputAria'
+        | 'translate.partInputPlaceholder'
+        | 'translate.readOnlyBaseHint'
+        | 'validation'
+        | 'validation.array'
+        | 'validation.conflict'
+        | 'validation.duplicate'
+        | 'validation.empty'
+        | 'validation.format'
+        | 'validation.invalidParamName'
+        | 'validation.numeric'
+        | 'validation.pluralOtherMissing';
+      params: {
+        'editor.announcements.langAdded': { lang: string };
+        'editor.announcements.merged': { key: string };
+        'editor.announcements.placed': { param: string; kind: string; key: string };
+        'editor.announcements.sliced': { key: string };
+        'editor.insertHereAria': { kind: string };
+        'editor.placeHint': { key: string; kind: string };
+        'editor.replaceWordAria': { word: string; kind: string };
+        'editor.selectPartAria': { key: string };
+        'editor.sliceSpaceAria': { key: string };
+        'editor.unsliceAria': { key: string };
+        'options.enum.removeVariantAria': { key: string };
+        'options.removeParamAria': { param: string };
+        'toolbar.modeSelect': { count: number };
+        'toolbar.modeSlice': { count: number };
+        'toolbar.modeTranslate': { count: number };
+        'translate.partInputAria': { key: string; lang: string };
+        'translate.partInputPlaceholder': { key: string; lang: string };
+        'validation.conflict': { key: string };
+        'validation.duplicate': { key: string };
+        'validation.pluralOtherMissing': { token: string };
+      };
       values: {
         codeTitle: string;
-        controlsTitle: string;
         directMode: string;
+        editor: {
+          textLabel: string;
+          placeholder: string;
+          emptySliceHint: string;
+          emptySelectHint: string;
+          sliceHint: string;
+          selectHint: string;
+          placeHint: string;
+          cancelPlace: string;
+          closeOptionsAria: string;
+          unsliceAria: string;
+          sliceSpaceAria: string;
+          selectPartAria: string;
+          insertHereAria: string;
+          replaceWordAria: string;
+          keyLabel: string;
+          keyPlaceholder: string;
+          announcements: {
+            sliced: string;
+            merged: string;
+            placed: string;
+            langAdded: string;
+          };
+        };
+        'editor.announcements': {
+          sliced: string;
+          merged: string;
+          placed: string;
+          langAdded: string;
+        };
+        'editor.announcements.langAdded': string;
+        'editor.announcements.merged': string;
+        'editor.announcements.placed': string;
+        'editor.announcements.sliced': string;
+        'editor.cancelPlace': string;
+        'editor.closeOptionsAria': string;
+        'editor.emptySelectHint': string;
+        'editor.emptySliceHint': string;
+        'editor.insertHereAria': string;
+        'editor.keyLabel': string;
+        'editor.keyPlaceholder': string;
+        'editor.placeHint': string;
+        'editor.placeholder': string;
+        'editor.replaceWordAria': string;
+        'editor.selectHint': string;
+        'editor.selectPartAria': string;
+        'editor.sliceHint': string;
+        'editor.sliceSpaceAria': string;
+        'editor.textLabel': string;
+        'editor.unsliceAria': string;
         fallbackSubtitle: string;
         fallbackTitle: string;
-        fields: {
-          name: string;
-          count: string;
-          amount: string;
-          date: string;
-          status: string;
-          names: string;
-        };
-        'fields.amount': string;
-        'fields.count': string;
-        'fields.date': string;
-        'fields.name': string;
-        'fields.names': string;
-        'fields.status': string;
         kicker: string;
-        labels: {
-          interpolation: string;
-          plural: string;
+        kinds: {
+          plain: string;
           number: string;
+          plural: string;
           date: string;
-          enum: string;
           list: string;
-          arrayPath: string;
+          enum: string;
         };
-        'labels.arrayPath': string;
-        'labels.date': string;
-        'labels.enum': string;
-        'labels.interpolation': string;
-        'labels.list': string;
-        'labels.number': string;
-        'labels.plural': string;
+        'kinds.date': string;
+        'kinds.enum': string;
+        'kinds.list': string;
+        'kinds.number': string;
+        'kinds.plain': string;
+        'kinds.plural': string;
         lazyMode: string;
-        outputsTitle: string;
-        partialHint: string;
-        statuses: {
-          pending: string;
-          packed: string;
-          shipped: string;
-          delivered: string;
+        options: {
+          title: string;
+          selectPartPrompt: string;
+          pickTypeHint: string;
+          paramName: string;
+          paramType: string;
+          sampleValue: string;
+          removeParam: string;
+          removeParamAria: string;
+          previewTitle: string;
+          number: {
+            style: string;
+            currency: string;
+            currencyDisplay: string;
+            unit: string;
+            notation: string;
+            minFraction: string;
+            maxFraction: string;
+            autoPlaceholder: string;
+            useGrouping: string;
+          };
+          plural: {
+            ruleType: string;
+            cardinal: string;
+            ordinal: string;
+            otherRequired: string;
+            optionalPlaceholder: string;
+            useFormatter: string;
+            formatterNotation: string;
+            formatterGrouping: string;
+          };
+          date: {
+            mode: string;
+            presetMode: string;
+            partsMode: string;
+            dateStyle: string;
+            timeStyle: string;
+            weekday: string;
+            year: string;
+            month: string;
+            day: string;
+            hour: string;
+            minute: string;
+            hour12: string;
+            none: string;
+            auto: string;
+            yes: string;
+            no: string;
+          };
+          list: { type: string; style: string; localeMatcher: string };
+          enum: {
+            entriesLabel: string;
+            keyAria: string;
+            valueAria: string;
+            keyPlaceholder: string;
+            valuePlaceholder: string;
+            addVariant: string;
+            removeVariantAria: string;
+          };
         };
-        'statuses.delivered': string;
-        'statuses.packed': string;
-        'statuses.pending': string;
-        'statuses.shipped': string;
+        'options.date': {
+          mode: string;
+          presetMode: string;
+          partsMode: string;
+          dateStyle: string;
+          timeStyle: string;
+          weekday: string;
+          year: string;
+          month: string;
+          day: string;
+          hour: string;
+          minute: string;
+          hour12: string;
+          none: string;
+          auto: string;
+          yes: string;
+          no: string;
+        };
+        'options.date.auto': string;
+        'options.date.dateStyle': string;
+        'options.date.day': string;
+        'options.date.hour': string;
+        'options.date.hour12': string;
+        'options.date.minute': string;
+        'options.date.mode': string;
+        'options.date.month': string;
+        'options.date.no': string;
+        'options.date.none': string;
+        'options.date.partsMode': string;
+        'options.date.presetMode': string;
+        'options.date.timeStyle': string;
+        'options.date.weekday': string;
+        'options.date.year': string;
+        'options.date.yes': string;
+        'options.enum': {
+          entriesLabel: string;
+          keyAria: string;
+          valueAria: string;
+          keyPlaceholder: string;
+          valuePlaceholder: string;
+          addVariant: string;
+          removeVariantAria: string;
+        };
+        'options.enum.addVariant': string;
+        'options.enum.entriesLabel': string;
+        'options.enum.keyAria': string;
+        'options.enum.keyPlaceholder': string;
+        'options.enum.removeVariantAria': string;
+        'options.enum.valueAria': string;
+        'options.enum.valuePlaceholder': string;
+        'options.list': { type: string; style: string; localeMatcher: string };
+        'options.list.localeMatcher': string;
+        'options.list.style': string;
+        'options.list.type': string;
+        'options.number': {
+          style: string;
+          currency: string;
+          currencyDisplay: string;
+          unit: string;
+          notation: string;
+          minFraction: string;
+          maxFraction: string;
+          autoPlaceholder: string;
+          useGrouping: string;
+        };
+        'options.number.autoPlaceholder': string;
+        'options.number.currency': string;
+        'options.number.currencyDisplay': string;
+        'options.number.maxFraction': string;
+        'options.number.minFraction': string;
+        'options.number.notation': string;
+        'options.number.style': string;
+        'options.number.unit': string;
+        'options.number.useGrouping': string;
+        'options.paramName': string;
+        'options.paramType': string;
+        'options.pickTypeHint': string;
+        'options.plural': {
+          ruleType: string;
+          cardinal: string;
+          ordinal: string;
+          otherRequired: string;
+          optionalPlaceholder: string;
+          useFormatter: string;
+          formatterNotation: string;
+          formatterGrouping: string;
+        };
+        'options.plural.cardinal': string;
+        'options.plural.formatterGrouping': string;
+        'options.plural.formatterNotation': string;
+        'options.plural.optionalPlaceholder': string;
+        'options.plural.ordinal': string;
+        'options.plural.otherRequired': string;
+        'options.plural.ruleType': string;
+        'options.plural.useFormatter': string;
+        'options.previewTitle': string;
+        'options.removeParam': string;
+        'options.removeParamAria': string;
+        'options.sampleValue': string;
+        'options.selectPartPrompt': string;
+        'options.title': string;
+        output: {
+          title: string;
+          tabLive: string;
+          tabCode: string;
+          invalidKeyBadge: string;
+          runtimeError: string;
+        };
+        'output.invalidKeyBadge': string;
+        'output.runtimeError': string;
+        'output.tabCode': string;
+        'output.tabLive': string;
+        'output.title': string;
         subtitle: string;
-        targetLocale: string;
         title: string;
+        toolbar: {
+          ariaLabel: string;
+          baseLangLabel: string;
+          baseLangAria: string;
+          slice: string;
+          select: string;
+          translate: string;
+          modeEdit: string;
+          modeSlice: string;
+          modeSelect: string;
+          modeTranslate: string;
+        };
+        'toolbar.ariaLabel': string;
+        'toolbar.baseLangAria': string;
+        'toolbar.baseLangLabel': string;
+        'toolbar.modeEdit': string;
+        'toolbar.modeSelect': string;
+        'toolbar.modeSlice': string;
+        'toolbar.modeTranslate': string;
+        'toolbar.select': string;
+        'toolbar.slice': string;
+        'toolbar.translate': string;
+        translate: {
+          emptyHint: string;
+          baseBadge: string;
+          readOnlyBaseHint: string;
+          addLang: string;
+          addLangPlaceholder: string;
+          addLangAria: string;
+          addLangSubmit: string;
+          invalidLang: string;
+          duplicateLang: string;
+          partInputPlaceholder: string;
+          partInputAria: string;
+          fallbackTag: string;
+          insertTokenHint: string;
+        };
+        'translate.addLang': string;
+        'translate.addLangAria': string;
+        'translate.addLangPlaceholder': string;
+        'translate.addLangSubmit': string;
+        'translate.baseBadge': string;
+        'translate.duplicateLang': string;
+        'translate.emptyHint': string;
+        'translate.fallbackTag': string;
+        'translate.insertTokenHint': string;
+        'translate.invalidLang': string;
+        'translate.partInputAria': string;
+        'translate.partInputPlaceholder': string;
+        'translate.readOnlyBaseHint': string;
+        validation: {
+          empty: string;
+          array: string;
+          numeric: string;
+          format: string;
+          duplicate: string;
+          conflict: string;
+          pluralOtherMissing: string;
+          invalidParamName: string;
+        };
+        'validation.array': string;
+        'validation.conflict': string;
+        'validation.duplicate': string;
+        'validation.empty': string;
+        'validation.format': string;
+        'validation.invalidParamName': string;
+        'validation.numeric': string;
+        'validation.pluralOtherMissing': string;
       };
       translation: Partial<{
         kicker: _I18nMessage;
         title: _I18nMessage;
         subtitle: _I18nMessage;
-        controlsTitle: _I18nMessage;
-        targetLocale: _I18nMessage;
-        partialHint: _I18nMessage;
-        fields: Partial<{
-          name: _I18nMessage;
-          count: _I18nMessage;
-          amount: _I18nMessage;
-          date: _I18nMessage;
-          status: _I18nMessage;
-          names: _I18nMessage;
-        }>;
-        statuses: Partial<{
-          pending: _I18nMessage;
-          packed: _I18nMessage;
-          shipped: _I18nMessage;
-          delivered: _I18nMessage;
-        }>;
-        outputsTitle: _I18nMessage;
         fallbackTitle: _I18nMessage;
         fallbackSubtitle: _I18nMessage;
         codeTitle: _I18nMessage;
         lazyMode: _I18nMessage;
         directMode: _I18nMessage;
-        labels: Partial<{
-          interpolation: _I18nMessage;
-          plural: _I18nMessage;
+        toolbar: Partial<{
+          ariaLabel: _I18nMessage;
+          baseLangLabel: _I18nMessage;
+          baseLangAria: _I18nMessage;
+          slice: _I18nMessage;
+          select: _I18nMessage;
+          translate: _I18nMessage;
+          modeEdit: _I18nMessage;
+          modeSlice: _I18nMessage;
+          modeSelect: _I18nMessage;
+          modeTranslate: _I18nMessage;
+        }>;
+        editor: Partial<{
+          textLabel: _I18nMessage;
+          placeholder: _I18nMessage;
+          emptySliceHint: _I18nMessage;
+          emptySelectHint: _I18nMessage;
+          sliceHint: _I18nMessage;
+          selectHint: _I18nMessage;
+          placeHint: _I18nMessage;
+          cancelPlace: _I18nMessage;
+          closeOptionsAria: _I18nMessage;
+          unsliceAria: _I18nMessage;
+          sliceSpaceAria: _I18nMessage;
+          selectPartAria: _I18nMessage;
+          insertHereAria: _I18nMessage;
+          replaceWordAria: _I18nMessage;
+          keyLabel: _I18nMessage;
+          keyPlaceholder: _I18nMessage;
+          announcements: Partial<{
+            sliced: _I18nMessage;
+            merged: _I18nMessage;
+            placed: _I18nMessage;
+            langAdded: _I18nMessage;
+          }>;
+        }>;
+        translate: Partial<{
+          emptyHint: _I18nMessage;
+          baseBadge: _I18nMessage;
+          readOnlyBaseHint: _I18nMessage;
+          addLang: _I18nMessage;
+          addLangPlaceholder: _I18nMessage;
+          addLangAria: _I18nMessage;
+          addLangSubmit: _I18nMessage;
+          invalidLang: _I18nMessage;
+          duplicateLang: _I18nMessage;
+          partInputPlaceholder: _I18nMessage;
+          partInputAria: _I18nMessage;
+          fallbackTag: _I18nMessage;
+          insertTokenHint: _I18nMessage;
+        }>;
+        validation: Partial<{
+          empty: _I18nMessage;
+          array: _I18nMessage;
+          numeric: _I18nMessage;
+          format: _I18nMessage;
+          duplicate: _I18nMessage;
+          conflict: _I18nMessage;
+          pluralOtherMissing: _I18nMessage;
+          invalidParamName: _I18nMessage;
+        }>;
+        kinds: Partial<{
+          plain: _I18nMessage;
           number: _I18nMessage;
+          plural: _I18nMessage;
           date: _I18nMessage;
-          enum: _I18nMessage;
           list: _I18nMessage;
-          arrayPath: _I18nMessage;
+          enum: _I18nMessage;
+        }>;
+        options: Partial<{
+          title: _I18nMessage;
+          selectPartPrompt: _I18nMessage;
+          pickTypeHint: _I18nMessage;
+          paramName: _I18nMessage;
+          paramType: _I18nMessage;
+          sampleValue: _I18nMessage;
+          removeParam: _I18nMessage;
+          removeParamAria: _I18nMessage;
+          previewTitle: _I18nMessage;
+          number: Partial<{
+            style: _I18nMessage;
+            currency: _I18nMessage;
+            currencyDisplay: _I18nMessage;
+            unit: _I18nMessage;
+            notation: _I18nMessage;
+            minFraction: _I18nMessage;
+            maxFraction: _I18nMessage;
+            autoPlaceholder: _I18nMessage;
+            useGrouping: _I18nMessage;
+          }>;
+          plural: Partial<{
+            ruleType: _I18nMessage;
+            cardinal: _I18nMessage;
+            ordinal: _I18nMessage;
+            otherRequired: _I18nMessage;
+            optionalPlaceholder: _I18nMessage;
+            useFormatter: _I18nMessage;
+            formatterNotation: _I18nMessage;
+            formatterGrouping: _I18nMessage;
+          }>;
+          date: Partial<{
+            mode: _I18nMessage;
+            presetMode: _I18nMessage;
+            partsMode: _I18nMessage;
+            dateStyle: _I18nMessage;
+            timeStyle: _I18nMessage;
+            weekday: _I18nMessage;
+            year: _I18nMessage;
+            month: _I18nMessage;
+            day: _I18nMessage;
+            hour: _I18nMessage;
+            minute: _I18nMessage;
+            hour12: _I18nMessage;
+            none: _I18nMessage;
+            auto: _I18nMessage;
+            yes: _I18nMessage;
+            no: _I18nMessage;
+          }>;
+          list: Partial<{
+            type: _I18nMessage;
+            style: _I18nMessage;
+            localeMatcher: _I18nMessage;
+          }>;
+          enum: Partial<{
+            entriesLabel: _I18nMessage;
+            keyAria: _I18nMessage;
+            valueAria: _I18nMessage;
+            keyPlaceholder: _I18nMessage;
+            valuePlaceholder: _I18nMessage;
+            addVariant: _I18nMessage;
+            removeVariantAria: _I18nMessage;
+          }>;
+        }>;
+        output: Partial<{
+          title: _I18nMessage;
+          tabLive: _I18nMessage;
+          tabCode: _I18nMessage;
+          invalidKeyBadge: _I18nMessage;
+          runtimeError: _I18nMessage;
         }>;
       }>;
     };
