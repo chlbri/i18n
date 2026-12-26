@@ -2,7 +2,7 @@ import { cn } from 'cn';
 import { Check, Copy } from 'lucide-react';
 import { useState } from 'react';
 
-import { tokenizeLine, type CodeLanguage } from '#/lib/highlight';
+import { tokenizeLine, type CodeLanguage } from '~/libs/highlight';
 
 export interface CodeBlockProps {
   code: string;
