@@ -1,4 +1,5 @@
 import { useService } from '@bemedev/app-reactjs';
+import { decomposeSV } from '@bemedev/app/utils';
 import { AlertCircle, Check, ChevronDown, Plus } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 
@@ -17,6 +18,30 @@ export interface TranslatePanelProps {
   evaluated: readonly EvaluatedPart[];
   locale: Locale;
 }
+
+type TextInputState = TextInputService['state'];
+
+const stateReferenceEquals = (previous: TextInputState, next: TextInputState) =>
+  previous === next;
+
+const selectTranslateMode = (state: TextInputState) => {
+  const paths = decomposeSV(state.value);
+  return {
+    isPickingKey: paths.includes('translate.pickingKey'),
+    isAddingLang: paths.includes('translate.addingLang'),
+  };
+};
+
+const selectTranslateState = (state: TextInputState) => {
+  const { context } = state;
+  return {
+    parts: context.parts,
+    translatePartId: context.translatePartId,
+    languages: context.languages,
+    activeLang: context.activeLang,
+    translations: context.translations,
+  };
+};
 
 const SUGGESTED_LOCALES = [
   'fr-FR',
@@ -39,14 +64,15 @@ export function TranslatePanel({
   const overlayRootRef = useRef<HTMLDivElement>(null);
 
   const hooks = useService(service);
-  const isPickingKey = hooks.isInside('translate.pickingKey');
-  const isAddingLang = hooks.isInside('translate.addingLang');
-
-  const parts = hooks.state({ selector: s => s.context.parts });
-  const translatePartId = hooks.state({ selector: s => s.context.translatePartId });
-  const languages = hooks.state({ selector: s => s.context.languages });
-  const activeLang = hooks.state({ selector: s => s.context.activeLang });
-  const translations = hooks.state({ selector: s => s.context.translations });
+  const { isPickingKey, isAddingLang } = hooks.state({
+    selector: selectTranslateMode,
+    stateEquals: stateReferenceEquals,
+  });
+  const { parts, translatePartId, languages, activeLang, translations } =
+    hooks.state({
+      selector: selectTranslateState,
+      stateEquals: stateReferenceEquals,
+    });
 
   const [langDraft, setLangDraft] = useState('');
   const [langError, setLangError] = useState<'invalid' | 'duplicate' | null>(null);

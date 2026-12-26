@@ -1,4 +1,5 @@
 import { useService } from '@bemedev/app-reactjs';
+import { decomposeSV } from '@bemedev/app/utils';
 import {
   AlertCircle,
   Check,
@@ -48,6 +49,37 @@ export interface PartitionedTextInputProps {
   evaluated: readonly EvaluatedPart[];
   locale: Locale;
 }
+
+type TextInputState = TextInputService['state'];
+
+const stateReferenceEquals = (previous: TextInputState, next: TextInputState) =>
+  previous === next;
+
+const selectEditorMode = (state: TextInputState) => {
+  const paths = decomposeSV(state.value);
+  return {
+    isEdit: paths.includes('edit'),
+    isSlice: paths.includes('slice'),
+    isSelect: paths.includes('select'),
+    isPlacing: paths.includes('select.placing'),
+    isTranslate: paths.includes('translate'),
+  };
+};
+
+const selectEditorState = (state: TextInputState) => {
+  const { context } = state;
+  return {
+    parts: context.parts,
+    selectedPartId: context.selectedPartId,
+    pendingKind: context.pendingKind,
+    openMenuParam: context.openMenuParam,
+    languages: context.languages,
+    baseLangOpen: context.baseLangDropdownOpen,
+    historyIndex: context.historyIndex,
+    historyLength: context.history.length,
+    lastNotice: context.lastNotice,
+  };
+};
 
 function formatKeyIssue(issue: KeyValidationIssue, locale: Locale): string {
   switch (issue.code) {
@@ -107,23 +139,24 @@ export function PartitionedTextInput({
   const baseLangMenuRef = useRef<HTMLDivElement>(null);
 
   const hooks = useService(service);
-  const isEdit = hooks.isInside('edit');
-  const isSlice = hooks.isInside('slice');
-  const isSelect = hooks.isInside('select');
-  const isPlacing = hooks.isInside('select.placing');
-  const isTranslate = hooks.isInside('translate');
-
-  const parts = hooks.state({ selector: s => s.context.parts });
-  const selectedPartId = hooks.state({ selector: s => s.context.selectedPartId });
-  const pendingKind = hooks.state({ selector: s => s.context.pendingKind });
-  const openMenuParam = hooks.state({ selector: s => s.context.openMenuParam });
-  const languages = hooks.state({ selector: s => s.context.languages });
-  const baseLangOpen = hooks.state({
-    selector: s => s.context.baseLangDropdownOpen,
+  const { isEdit, isSlice, isSelect, isPlacing, isTranslate } = hooks.state({
+    selector: selectEditorMode,
+    stateEquals: stateReferenceEquals,
   });
-  const historyIndex = hooks.state({ selector: s => s.context.historyIndex });
-  const historyLength = hooks.state({ selector: s => s.context.history.length });
-  const lastNotice = hooks.state({ selector: s => s.context.lastNotice });
+  const {
+    parts,
+    selectedPartId,
+    pendingKind,
+    openMenuParam,
+    languages,
+    baseLangOpen,
+    historyIndex,
+    historyLength,
+    lastNotice,
+  } = hooks.state({
+    selector: selectEditorState,
+    stateEquals: stateReferenceEquals,
+  });
 
   const canUndo = historyIndex > 0;
   const canRedo = historyIndex < historyLength - 1;

@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useState } from 'react';
+import { memo, useMemo, useState } from 'react';
 
 import { PlaygroundWorkbench } from '#/components/playground/PlaygroundWorkbench';
 import {
@@ -27,6 +27,8 @@ const DEMO_AMOUNT = 149.95;
 const DEMO_STATUS = 'shipped' as const;
 const DEMO_NAMES = ['Tanjiro', 'Nezuko', 'Zenitsu'];
 
+const MemoCodeBlock = memo(CodeBlock);
+
 function PlaygroundPage() {
   const service = Route.useRouteContext({ select: s => s.textInputService });
   useStartMachine(service);
@@ -35,23 +37,28 @@ function PlaygroundPage() {
   const [demoLocale, setDemoLocale] = useState<DemoLocale>('en');
   const [callStyle, setCallStyle] = useState<'lazy' | 'direct'>('lazy');
 
-  const accountContainer = demoMachine
-    .translate('account', { greeting: { name: DEMO_NAME } })
-    .to(demoLocale);
+  const accountContainer = useMemo(
+    () =>
+      demoMachine
+        .translate('account', { greeting: { name: DEMO_NAME } })
+        .to(demoLocale),
+    [demoLocale],
+  );
 
-  const copyLabel = tShared('code.copy').to(locale);
-  const copiedLabel = tShared('code.copied').to(locale);
+  const copyLabel = useMemo(() => tShared('code.copy').to(locale), [locale]);
+  const copiedLabel = useMemo(() => tShared('code.copied').to(locale), [locale]);
 
-  const codePreview =
-    callStyle === 'lazy'
-      ? `// Lazy API: bind key & args, pick locale when rendering
+  const codePreview = useMemo(
+    () =>
+      callStyle === 'lazy'
+        ? `// Lazy API: bind key & args, pick locale when rendering
 demoMachine.translate('greeting', { name: ${JSON.stringify(DEMO_NAME)} }).to('${demoLocale}');
 demoMachine.translate('inbox', { count: ${DEMO_COUNT} }).to('${demoLocale}');
 demoMachine.translate('invoice', { amount: ${DEMO_AMOUNT} }).to('${demoLocale}');
 demoMachine.translate('orderStatus', { status: '${DEMO_STATUS}' }).to('${demoLocale}');
 demoMachine.translate('collaborators', { names: ${JSON.stringify(DEMO_NAMES)} }).to('${demoLocale}');
 demoMachine.translate('account', { greeting: { name: ${JSON.stringify(DEMO_NAME)} } }).to('${demoLocale}');`
-      : `// Direct API: provide locale and payload in one call
+        : `// Direct API: provide locale and payload in one call
 demoMachine.translateWithLocale('${demoLocale}', {
   key: 'greeting',
   args: { name: ${JSON.stringify(DEMO_NAME)} },
@@ -63,7 +70,9 @@ demoMachine.translateWithLocale('${demoLocale}', {
 demoMachine.translateWithLocale('${demoLocale}', {
   key: 'account',
   args: { greeting: { name: ${JSON.stringify(DEMO_NAME)} } },
-});`;
+});`,
+    [callStyle, demoLocale],
+  );
 
   return (
     <div className='mx-auto w-full max-w-7xl space-y-10 px-4 py-10 sm:px-8 sm:py-14'>
@@ -99,7 +108,7 @@ demoMachine.translateWithLocale('${demoLocale}', {
             </p>
           </div>
 
-          <CodeBlock
+          <MemoCodeBlock
             code={JSON.stringify(accountContainer, null, 2)}
             lang='json'
             title={`account (${demoLocale}).json`}
@@ -142,7 +151,7 @@ demoMachine.translateWithLocale('${demoLocale}', {
             </div>
           </div>
 
-          <CodeBlock
+          <MemoCodeBlock
             code={codePreview}
             lang='ts'
             title='usage.ts'
