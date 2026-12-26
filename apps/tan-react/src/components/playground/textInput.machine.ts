@@ -32,17 +32,18 @@ export type HistorySnapshot = {
 export type TextInputContext = {
   parts: TextPart[];
   partCounter: number;
-  selectedPartId: string | undefined;
-  translatePartId: string | undefined;
-  pendingKind: TypedParamKind | undefined;
-  openMenuParam: string | undefined;
+  selectedPartId?: string;
+  translatePartId?: string;
+  pendingKind?: TypedParamKind;
+  openMenuParam?: string;
   languages: string[];
   activeLang: string;
   translations: LocaleTranslationsMap;
   outputTab: OutputTab;
+  baseLangDropdownOpen: boolean;
   history: HistorySnapshot[];
   historyIndex: number;
-  lastNotice: MachineNotice | undefined;
+  lastNotice?: MachineNotice;
 };
 
 const MAX_HISTORY = 100;
@@ -88,13 +89,11 @@ function restoreSnapshot(
   const snap = context.history[targetIndex];
   if (!snap) return context;
   const nextSelected =
-    context.selectedPartId &&
-    snap.parts.some(p => p.id === context.selectedPartId)
+    context.selectedPartId && snap.parts.some(p => p.id === context.selectedPartId)
       ? context.selectedPartId
       : snap.parts[0]?.id;
   const nextTranslate =
-    context.translatePartId &&
-    snap.parts.some(p => p.id === context.translatePartId)
+    context.translatePartId && snap.parts.some(p => p.id === context.translatePartId)
       ? context.translatePartId
       : snap.parts[0]?.id;
   const nextActiveLang = snap.languages.includes(context.activeLang)
@@ -130,9 +129,8 @@ export function createInitialTextInputContext(): TextInputContext {
     activeLang: 'en',
     translations: initialTranslations,
     outputTab: 'live',
-    history: [
-      makeSnapshot(initialParts, 2, initialLanguages, initialTranslations),
-    ],
+    baseLangDropdownOpen: false,
+    history: [makeSnapshot(initialParts, 2, initialLanguages, initialTranslations)],
     historyIndex: 0,
     lastNotice: undefined,
   };
@@ -148,16 +146,21 @@ export default createMachine(
         on: {
           EDIT_TEXT: { actions: 'editText' },
           SET_BASE_LANG: { actions: 'setBaseLang' },
+          TOGGLE_BASE_LANG_DROPDOWN: { actions: 'toggleBaseLangDropdown' },
+          CLOSE_BASE_LANG_DROPDOWN: { actions: 'closeBaseLangDropdown' },
           SELECT_LANG: { actions: 'selectLang' },
           SET_OUTPUT_TAB: { actions: 'setOutputTab' },
           UNDO: { guards: 'canUndo', actions: 'undo' },
           REDO: { guards: 'canRedo', actions: 'redo' },
-          TOGGLE_SLICE: '/slice',
+          TOGGLE_SLICE: { target: '/slice', actions: 'closeBaseLangDropdown' },
           TOGGLE_SELECT: {
             target: '/select/browsing',
-            actions: 'ensureSelectedPart',
+            actions: ['closeBaseLangDropdown', 'ensureSelectedPart'],
           },
-          TOGGLE_TRANSLATE: '/translate/idle',
+          TOGGLE_TRANSLATE: {
+            target: '/translate/idle',
+            actions: 'closeBaseLangDropdown',
+          },
         },
       },
       slice: {
@@ -166,16 +169,21 @@ export default createMachine(
           SLICE_SPACE: { actions: 'sliceAtSpace' },
           UNSLICE: { actions: 'unslicePart' },
           SET_BASE_LANG: { actions: 'setBaseLang' },
+          TOGGLE_BASE_LANG_DROPDOWN: { actions: 'toggleBaseLangDropdown' },
+          CLOSE_BASE_LANG_DROPDOWN: { actions: 'closeBaseLangDropdown' },
           SELECT_LANG: { actions: 'selectLang' },
           SET_OUTPUT_TAB: { actions: 'setOutputTab' },
           UNDO: { guards: 'canUndo', actions: 'undo' },
           REDO: { guards: 'canRedo', actions: 'redo' },
-          TOGGLE_SLICE: '/edit',
+          TOGGLE_SLICE: { target: '/edit', actions: 'closeBaseLangDropdown' },
           TOGGLE_SELECT: {
             target: '/select/browsing',
-            actions: 'ensureSelectedPart',
+            actions: ['closeBaseLangDropdown', 'ensureSelectedPart'],
           },
-          TOGGLE_TRANSLATE: '/translate/idle',
+          TOGGLE_TRANSLATE: {
+            target: '/translate/idle',
+            actions: 'closeBaseLangDropdown',
+          },
         },
       },
       select: {
@@ -184,21 +192,18 @@ export default createMachine(
         exit: 'clearSelectTransient',
         on: {
           SET_BASE_LANG: { actions: 'setBaseLang' },
+          TOGGLE_BASE_LANG_DROPDOWN: { actions: 'toggleBaseLangDropdown' },
+          CLOSE_BASE_LANG_DROPDOWN: { actions: 'closeBaseLangDropdown' },
           SELECT_LANG: { actions: 'selectLang' },
           SET_OUTPUT_TAB: { actions: 'setOutputTab' },
-          UNDO: {
-            guards: 'canUndo',
-            target: '/select/browsing',
-            actions: 'undo',
+          UNDO: { guards: 'canUndo', target: '/select/browsing', actions: 'undo' },
+          REDO: { guards: 'canRedo', target: '/select/browsing', actions: 'redo' },
+          TOGGLE_SELECT: { target: '/edit', actions: 'closeBaseLangDropdown' },
+          TOGGLE_SLICE: { target: '/slice', actions: 'closeBaseLangDropdown' },
+          TOGGLE_TRANSLATE: {
+            target: '/translate/idle',
+            actions: 'closeBaseLangDropdown',
           },
-          REDO: {
-            guards: 'canRedo',
-            target: '/select/browsing',
-            actions: 'redo',
-          },
-          TOGGLE_SELECT: '/edit',
-          TOGGLE_SLICE: '/slice',
-          TOGGLE_TRANSLATE: '/translate/idle',
           RENAME_PART_KEY: { actions: 'renamePartKey' },
           UPDATE_PART: { actions: 'updatePart' },
           TOGGLE_MENU_PARAM: { actions: 'toggleMenuParam' },
@@ -240,22 +245,16 @@ export default createMachine(
           SELECT_LANG: { actions: 'selectLang' },
           SET_TRANSLATION: { actions: 'setTranslation' },
           SET_BASE_LANG: { actions: 'setBaseLang' },
+          TOGGLE_BASE_LANG_DROPDOWN: { actions: 'toggleBaseLangDropdown' },
+          CLOSE_BASE_LANG_DROPDOWN: { actions: 'closeBaseLangDropdown' },
           SET_OUTPUT_TAB: { actions: 'setOutputTab' },
-          UNDO: {
-            guards: 'canUndo',
-            target: '/translate/idle',
-            actions: 'undo',
-          },
-          REDO: {
-            guards: 'canRedo',
-            target: '/translate/idle',
-            actions: 'redo',
-          },
-          TOGGLE_TRANSLATE: '/edit',
-          TOGGLE_SLICE: '/slice',
+          UNDO: { guards: 'canUndo', target: '/translate/idle', actions: 'undo' },
+          REDO: { guards: 'canRedo', target: '/translate/idle', actions: 'redo' },
+          TOGGLE_TRANSLATE: { target: '/edit', actions: 'closeBaseLangDropdown' },
+          TOGGLE_SLICE: { target: '/slice', actions: 'closeBaseLangDropdown' },
           TOGGLE_SELECT: {
             target: '/select/browsing',
-            actions: 'ensureSelectedPart',
+            actions: ['closeBaseLangDropdown', 'ensureSelectedPart'],
           },
         },
         states: {
@@ -306,6 +305,7 @@ export default createMachine(
       activeLang: 'string',
       translations: custom<LocaleTranslationsMap>(),
       outputTab: custom<OutputTab>(),
+      baseLangDropdownOpen: 'boolean',
       history: custom<HistorySnapshot[]>(),
       historyIndex: 'number',
       lastNotice: optional(custom<MachineNotice>()),
@@ -313,6 +313,8 @@ export default createMachine(
     eventsMap: type(({ custom }) => ({
       EDIT_TEXT: { text: 'string' },
       SET_BASE_LANG: { lang: 'string' },
+      TOGGLE_BASE_LANG_DROPDOWN: 'never',
+      CLOSE_BASE_LANG_DROPDOWN: 'never',
       SET_OUTPUT_TAB: { tab: custom<OutputTab>() },
       UNDO: 'never',
       REDO: 'never',
@@ -415,10 +417,18 @@ export default createMachine(
           ...context,
           languages: nextLanguages,
           activeLang: nextActive,
+          baseLangDropdownOpen: false,
           ...pushHistory(context, { languages: nextLanguages }),
         };
       },
     }),
+
+    toggleBaseLangDropdown: assign(
+      'baseLangDropdownOpen',
+      ({ context }) => !context.baseLangDropdownOpen,
+    ),
+
+    closeBaseLangDropdown: assign('baseLangDropdownOpen', () => false),
 
     sliceAtSpace: assign({
       SLICE_SPACE: ({ context, payload }) => {

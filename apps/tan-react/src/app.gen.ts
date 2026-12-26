@@ -8,49 +8,217 @@ declare module '@bemedev/app-contract' {
   interface Register {
     'playground-text-input': {
       paths: {
-        map: { targets: ('/edit' | '/slice' | '/select' | '/select/browsing' | '/select/placing' | '/translate' | '/translate/idle' | '/translate/pickingKey' | '/translate/addingLang');
-        initial: 'edit';
-        states: {
-          'edit': { targets: ('/' | '/slice' | '/select' | '/select/browsing' | '/select/placing' | '/translate' | '/translate/idle' | '/translate/pickingKey' | '/translate/addingLang');
-          };
-          'select': { targets: ('/' | '/edit' | '/slice' | '/select/browsing' | '/select/placing' | '/translate' | '/translate/idle' | '/translate/pickingKey' | '/translate/addingLang');
-            initial: 'browsing';
-            states: {
-              'browsing': { targets: ('/' | '/edit' | '/slice' | '/select' | '/select/placing' | '/translate' | '/translate/idle' | '/translate/pickingKey' | '/translate/addingLang');
-              };
-              'placing': { targets: ('/' | '/edit' | '/slice' | '/select' | '/select/browsing' | '/translate' | '/translate/idle' | '/translate/pickingKey' | '/translate/addingLang');
+        map: {
+          targets:
+            | '/edit'
+            | '/slice'
+            | '/select'
+            | '/select/browsing'
+            | '/select/placing'
+            | '/translate'
+            | '/translate/idle'
+            | '/translate/pickingKey'
+            | '/translate/addingLang';
+          initial: 'edit';
+          states: {
+            edit: {
+              targets:
+                | '/'
+                | '/slice'
+                | '/select'
+                | '/select/browsing'
+                | '/select/placing'
+                | '/translate'
+                | '/translate/idle'
+                | '/translate/pickingKey'
+                | '/translate/addingLang';
+            };
+            select: {
+              targets:
+                | '/'
+                | '/edit'
+                | '/slice'
+                | '/select/browsing'
+                | '/select/placing'
+                | '/translate'
+                | '/translate/idle'
+                | '/translate/pickingKey'
+                | '/translate/addingLang';
+              initial: 'browsing';
+              states: {
+                browsing: {
+                  targets:
+                    | '/'
+                    | '/edit'
+                    | '/slice'
+                    | '/select'
+                    | '/select/placing'
+                    | '/translate'
+                    | '/translate/idle'
+                    | '/translate/pickingKey'
+                    | '/translate/addingLang';
+                };
+                placing: {
+                  targets:
+                    | '/'
+                    | '/edit'
+                    | '/slice'
+                    | '/select'
+                    | '/select/browsing'
+                    | '/translate'
+                    | '/translate/idle'
+                    | '/translate/pickingKey'
+                    | '/translate/addingLang';
+                };
               };
             };
-          };
-          'slice': { targets: ('/' | '/edit' | '/select' | '/select/browsing' | '/select/placing' | '/translate' | '/translate/idle' | '/translate/pickingKey' | '/translate/addingLang');
-          };
-          'translate': { targets: ('/' | '/edit' | '/slice' | '/select' | '/select/browsing' | '/select/placing' | '/translate/idle' | '/translate/pickingKey' | '/translate/addingLang');
-            initial: 'idle';
-            states: {
-              'addingLang': { targets: ('/' | '/edit' | '/slice' | '/select' | '/select/browsing' | '/select/placing' | '/translate' | '/translate/idle' | '/translate/pickingKey');
-              };
-              'idle': { targets: ('/' | '/edit' | '/slice' | '/select' | '/select/browsing' | '/select/placing' | '/translate' | '/translate/pickingKey' | '/translate/addingLang');
-              };
-              'pickingKey': { targets: ('/' | '/edit' | '/slice' | '/select' | '/select/browsing' | '/select/placing' | '/translate' | '/translate/idle' | '/translate/addingLang');
+            slice: {
+              targets:
+                | '/'
+                | '/edit'
+                | '/select'
+                | '/select/browsing'
+                | '/select/placing'
+                | '/translate'
+                | '/translate/idle'
+                | '/translate/pickingKey'
+                | '/translate/addingLang';
+            };
+            translate: {
+              targets:
+                | '/'
+                | '/edit'
+                | '/slice'
+                | '/select'
+                | '/select/browsing'
+                | '/select/placing'
+                | '/translate/idle'
+                | '/translate/pickingKey'
+                | '/translate/addingLang';
+              initial: 'idle';
+              states: {
+                addingLang: {
+                  targets:
+                    | '/'
+                    | '/edit'
+                    | '/slice'
+                    | '/select'
+                    | '/select/browsing'
+                    | '/select/placing'
+                    | '/translate'
+                    | '/translate/idle'
+                    | '/translate/pickingKey';
+                };
+                idle: {
+                  targets:
+                    | '/'
+                    | '/edit'
+                    | '/slice'
+                    | '/select'
+                    | '/select/browsing'
+                    | '/select/placing'
+                    | '/translate'
+                    | '/translate/pickingKey'
+                    | '/translate/addingLang';
+                };
+                pickingKey: {
+                  targets:
+                    | '/'
+                    | '/edit'
+                    | '/slice'
+                    | '/select'
+                    | '/select/browsing'
+                    | '/select/placing'
+                    | '/translate'
+                    | '/translate/idle'
+                    | '/translate/addingLang';
+                };
               };
             };
           };
         };
+        all:
+          | '/'
+          | '/edit'
+          | '/slice'
+          | '/select'
+          | '/select/browsing'
+          | '/select/placing'
+          | '/translate'
+          | '/translate/idle'
+          | '/translate/pickingKey'
+          | '/translate/addingLang';
       };
-        all: '/' | '/edit' | '/slice' | '/select' | '/select/browsing' | '/select/placing' | '/translate' | '/translate/idle' | '/translate/pickingKey' | '/translate/addingLang';
-      };
-      events: 'EDIT_TEXT' | 'SET_BASE_LANG' | 'SELECT_LANG' | 'SET_OUTPUT_TAB' | 'UNDO' | 'REDO' | 'TOGGLE_SLICE' | 'TOGGLE_SELECT' | 'TOGGLE_TRANSLATE' | 'SLICE_SPACE' | 'UNSLICE' | 'RENAME_PART_KEY' | 'UPDATE_PART' | 'TOGGLE_MENU_PARAM' | 'CLOSE_MENU' | 'SELECT_PART' | 'ARM_OPTION' | 'PLACE_OPTION' | 'CANCEL_PLACE' | 'SET_TRANSLATION' | 'TOGGLE_KEY_DROPDOWN' | 'TOGGLE_ADD_LANG' | 'CLOSE_TRANSLATE_OVERLAYS' | 'SELECT_TRANSLATE_PART' | 'ADD_LANG';
+      events:
+        | 'EDIT_TEXT'
+        | 'SET_BASE_LANG'
+        | 'TOGGLE_BASE_LANG_DROPDOWN'
+        | 'CLOSE_BASE_LANG_DROPDOWN'
+        | 'SELECT_LANG'
+        | 'SET_OUTPUT_TAB'
+        | 'UNDO'
+        | 'REDO'
+        | 'TOGGLE_SLICE'
+        | 'TOGGLE_SELECT'
+        | 'TOGGLE_TRANSLATE'
+        | 'SLICE_SPACE'
+        | 'UNSLICE'
+        | 'RENAME_PART_KEY'
+        | 'UPDATE_PART'
+        | 'TOGGLE_MENU_PARAM'
+        | 'CLOSE_MENU'
+        | 'SELECT_PART'
+        | 'ARM_OPTION'
+        | 'PLACE_OPTION'
+        | 'CANCEL_PLACE'
+        | 'SET_TRANSLATION'
+        | 'TOGGLE_KEY_DROPDOWN'
+        | 'TOGGLE_ADD_LANG'
+        | 'CLOSE_TRANSLATE_OVERLAYS'
+        | 'SELECT_TRANSLATE_PART'
+        | 'ADD_LANG';
       options: {
         children: never;
         emitters: never;
-        tags:     'editable' | 'readonly' | 'slicing' | 'selecting' | 'placing' | 'translating' | 'keyDropdownOpen' | 'addingLang';
-        actions:  'editText' | 'setBaseLang' | 'selectLang' | 'setOutputTab' | 'undo' | 'redo' | 'ensureSelectedPart' | 'sliceAtSpace' | 'unslicePart' | 'clearSelectTransient' | 'renamePartKey' | 'updatePart' | 'toggleMenuParam' | 'closeMenu' | 'selectPart' | 'armOption' | 'placeOption' | 'clearPendingKind' | 'ensureTranslatePart' | 'setTranslation' | 'selectTranslatePart' | 'addLang';
-        delays:   never;
-        guards:   'canUndo' | 'canRedo' | 'isSamePendingKind' | 'canAddLang';
+        tags:
+          | 'editable'
+          | 'readonly'
+          | 'slicing'
+          | 'selecting'
+          | 'placing'
+          | 'translating'
+          | 'keyDropdownOpen'
+          | 'addingLang';
+        actions:
+          | 'editText'
+          | 'setBaseLang'
+          | 'toggleBaseLangDropdown'
+          | 'closeBaseLangDropdown'
+          | 'selectLang'
+          | 'setOutputTab'
+          | 'undo'
+          | 'redo'
+          | 'ensureSelectedPart'
+          | 'sliceAtSpace'
+          | 'unslicePart'
+          | 'clearSelectTransient'
+          | 'renamePartKey'
+          | 'updatePart'
+          | 'toggleMenuParam'
+          | 'closeMenu'
+          | 'selectPart'
+          | 'armOption'
+          | 'placeOption'
+          | 'clearPendingKind'
+          | 'ensureTranslatePart'
+          | 'setTranslation'
+          | 'selectTranslatePart'
+          | 'addLang';
+        delays: never;
+        guards: 'canUndo' | 'canRedo' | 'isSamePendingKind' | 'canAddLang';
       };
       pContext: any;
     };
-
   }
 }
 

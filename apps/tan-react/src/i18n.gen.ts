@@ -639,9 +639,11 @@ declare module '@bemedev/i18n' {
         | 'toolbar.modeSelect'
         | 'toolbar.modeSlice'
         | 'toolbar.modeTranslate'
+        | 'toolbar.redo'
         | 'toolbar.select'
         | 'toolbar.slice'
         | 'toolbar.translate'
+        | 'toolbar.undo'
         | 'translate'
         | 'translate.addLang'
         | 'translate.addLangAria'
@@ -941,6 +943,8 @@ declare module '@bemedev/i18n' {
           slice: string;
           select: string;
           translate: string;
+          undo: string;
+          redo: string;
           modeEdit: string;
           modeSlice: string;
           modeSelect: string;
@@ -953,9 +957,11 @@ declare module '@bemedev/i18n' {
         'toolbar.modeSelect': string;
         'toolbar.modeSlice': string;
         'toolbar.modeTranslate': string;
+        'toolbar.redo': string;
         'toolbar.select': string;
         'toolbar.slice': string;
         'toolbar.translate': string;
+        'toolbar.undo': string;
         translate: {
           emptyHint: string;
           baseBadge: string;
@@ -1021,6 +1027,8 @@ declare module '@bemedev/i18n' {
           slice: _I18nMessage;
           select: _I18nMessage;
           translate: _I18nMessage;
+          undo: _I18nMessage;
+          redo: _I18nMessage;
           modeEdit: _I18nMessage;
           modeSlice: _I18nMessage;
           modeSelect: _I18nMessage;

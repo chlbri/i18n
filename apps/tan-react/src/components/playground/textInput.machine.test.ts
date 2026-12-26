@@ -24,15 +24,27 @@ describe('#01 => textInputMachine lifecycle', () => {
       expect(service.context.parts[0].text).toBe('Total 149.95$');
     });
 
-    test('#03 => send SET_BASE_LANG', () => {
+    test('#03 => open custom base language dropdown', () => {
+      service.send('TOGGLE_BASE_LANG_DROPDOWN');
+    });
+
+    test('#04 => baseLangDropdownOpen is true', () => {
+      expect(service.context.baseLangDropdownOpen).toBe(true);
+    });
+
+    test('#05 => send SET_BASE_LANG', () => {
       service.send({ type: 'SET_BASE_LANG', payload: { lang: 'fr-FR' } });
     });
 
-    test('#04 => base language updated to fr-FR', () => {
+    test('#06 => closes dropdown after selecting base language', () => {
+      expect(service.context.baseLangDropdownOpen).toBe(false);
+    });
+
+    test('#07 => base language updated to fr-FR', () => {
       expect(service.context.languages[0]).toBe('fr-FR');
     });
 
-    test('#05 => activeLang follows base language', () => {
+    test('#08 => activeLang follows base language', () => {
       expect(service.context.activeLang).toBe('fr-FR');
     });
   });
