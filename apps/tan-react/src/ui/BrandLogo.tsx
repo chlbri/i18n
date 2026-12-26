@@ -3,7 +3,7 @@ import type { ComponentPropsWithoutRef } from 'react';
 
 import { cn } from '#/lib/cn';
 
-const LOGO_SRC = '/images/logo.png';
+const LOGO_SRC = '/images/Logo.appiconset/mac32pt2x.png';
 
 const brandLogoVariants = cva(
   'shrink-0 rounded-[22%] object-cover backdrop-blur-md drop-shadow-[0_2px_8px_rgb(230_57_86/0.28)] select-none',
