@@ -7,7 +7,7 @@
     "dev": "vp dev",
     "dev:host": "vp dev --host",
     "i18n:generate": "i18n-cli generate --cwd src",
-    "prebuild": "vp run --filter @bemedev/i18n @bemedev/i18n-cli pretest",
+    "prebuild": "vp run --filter @bemedev/i18n --filter @bemedev/i18n-cli pretest",
     "i18n:watch": "i18n-cli watch --cwd src",
     "app:generate": "app-cli generate --cwd src",
     "app:watch": "app-cli watch --cwd src",
