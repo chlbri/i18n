@@ -178,7 +178,7 @@ export const playgroundMachine = create(
     fallbackSubtitle:
       'Traduire l’objet imbriqué « account » avec des arguments relatifs préserve les feuilles number/boolean et hérite des clés manquantes.',
     codeTitle: 'Appel TypeScript équivalent',
-    lazyMode: 'Paresseux (.translate().to())',
+    lazyMode: 'Indirect (.translate().to())',
     directMode: 'Direct (.translateWithLocale())',
     toolbar: {
       ariaLabel: 'Outils de l’atelier texte',

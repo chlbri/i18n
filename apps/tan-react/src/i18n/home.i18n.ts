@@ -176,7 +176,7 @@ export const homeMachine = create(
         tagline:
           'Moteur i18n fluide et composable pour navigateur, Node et React Native.',
         highlights: [
-          'Builder fluide create() avec .translate().to() paresseux et .translateWithLocale() direct',
+          'Builder fluide create() avec .translate().to(), style lazy, et .translateWithLocale() direct',
           'Marqueurs date, number, plural, list et enum via Intl avec fallbacks Hermes',
           'translation.fromMachine() pour découper les locales en fichiers type-only (mode light)',
           '8 exports granulaires avec sideEffects: false et limite < 10kb',
