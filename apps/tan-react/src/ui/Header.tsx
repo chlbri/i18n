@@ -52,17 +52,6 @@ export function Header() {
             >
               {translate('header.nav.playground').to(locale)}
             </Link>
-            <Link
-              to='/cli'
-              className='text-mono-dim hover:text-mono-fg inline-flex min-h-6 items-center border-b-2 border-transparent pb-0.5 transition-colors'
-              activeProps={{
-                className:
-                  'font-bold text-mono-strawberry-light border-mono-strawberry-light',
-              }}
-            >
-              {translate('header.nav.cli').to(locale)}
-            </Link>
-
             <LocaleSwitcher />
 
             <GithubLink />

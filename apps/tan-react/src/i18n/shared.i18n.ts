@@ -6,7 +6,7 @@ export const sharedMachine = create(
     header: {
       navAria: 'Primary navigation',
       tagline: 'Type-safe i18n',
-      nav: { home: 'Overview', playground: 'Playground', cli: 'CLI Studio' },
+      nav: { home: 'Overview', playground: 'Playground' },
       repository: 'GitHub',
     },
     footer: {
@@ -28,7 +28,7 @@ export const sharedMachine = create(
     header: {
       navAria: 'Navigation principale',
       tagline: 'i18n typé',
-      nav: { home: 'Aperçu', playground: 'Bac à sable', cli: 'Studio CLI' },
+      nav: { home: 'Aperçu', playground: 'Bac à sable' },
       repository: 'GitHub',
     },
     footer: {
@@ -48,7 +48,7 @@ export const sharedMachine = create(
     header: {
       navAria: 'Navegación principal',
       tagline: 'i18n tipado',
-      nav: { home: 'Resumen', playground: 'Laboratorio', cli: 'Estudio CLI' },
+      nav: { home: 'Resumen', playground: 'Laboratorio' },
       repository: 'GitHub',
     },
     footer: {

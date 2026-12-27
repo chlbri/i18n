@@ -33,7 +33,8 @@ export function Footer() {
             {translate('footer.playground').to(locale)}
           </Link>
           <Link
-            to='/cli'
+            to='/'
+            hash='cli'
             className='text-mono-comment hover:text-mono-strawberry-light inline-flex min-h-6 items-center transition-colors'
           >
             {translate('footer.cli').to(locale)}

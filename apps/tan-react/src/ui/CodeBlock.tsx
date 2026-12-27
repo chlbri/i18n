@@ -99,7 +99,7 @@ export function CodeBlock({
               <span
                 className={cn(
                   wrap
-                    ? 'min-w-0 flex-1 whitespace-pre-wrap break-words'
+                    ? 'min-w-0 flex-1 whitespace-pre-wrap wrap-break-word'
                     : 'whitespace-pre',
                   lineNumbers && 'pl-4',
                 )}

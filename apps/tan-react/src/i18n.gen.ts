@@ -1180,7 +1180,6 @@ declare module '@bemedev/i18n' {
         | 'footer.repository'
         | 'header'
         | 'header.nav'
-        | 'header.nav.cli'
         | 'header.nav.home'
         | 'header.nav.playground'
         | 'header.navAria'
@@ -1213,11 +1212,10 @@ declare module '@bemedev/i18n' {
         header: {
           navAria: string;
           tagline: string;
-          nav: { home: string; playground: string; cli: string };
+          nav: { home: string; playground: string };
           repository: string;
         };
-        'header.nav': { home: string; playground: string; cli: string };
-        'header.nav.cli': string;
+        'header.nav': { home: string; playground: string };
         'header.nav.home': string;
         'header.nav.playground': string;
         'header.navAria': string;
@@ -1233,11 +1231,7 @@ declare module '@bemedev/i18n' {
         header: Partial<{
           navAria: _I18nMessage;
           tagline: _I18nMessage;
-          nav: Partial<{
-            home: _I18nMessage;
-            playground: _I18nMessage;
-            cli: _I18nMessage;
-          }>;
+          nav: Partial<{ home: _I18nMessage; playground: _I18nMessage }>;
           repository: _I18nMessage;
         }>;
         footer: Partial<{
