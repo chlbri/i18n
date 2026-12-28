@@ -8,6 +8,8 @@ export const playgroundMachine = create(
     subtitle:
       'Type your own text, slice it on spaces into named parts, attach ParseOptionType options with the cursor, and translate each part across languages.',
     videoTitle: 'How to use the TextInput',
+    videoUrl:
+      'https://www.youtube.com/embed/tSUwAchuSVg?autoplay=1&mute=1&playsinline=1',
     videoSubtitle:
       'A short walkthrough showing how to compose, slice and translate text with the interactive TextInput.',
     videoCloseAria: 'Close video',
@@ -180,6 +182,8 @@ export const playgroundMachine = create(
     subtitle:
       'Saisissez votre propre texte, découpez-le aux espaces en parties nommées, placez des options ParseOptionType au curseur et traduisez chaque partie par langue.',
     videoTitle: 'Comment utiliser le TextInput',
+    videoUrl:
+      'https://www.youtube.com/embed/Ec_jRVoSTfA?autoplay=1&mute=1&playsinline=1',
     videoSubtitle:
       'Une courte démonstration montrant comment composer, découper et traduire du texte avec le TextInput interactif.',
     videoCloseAria: 'Fermer la vidéo',

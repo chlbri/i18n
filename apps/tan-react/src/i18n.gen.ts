@@ -671,7 +671,8 @@ declare module '@bemedev/i18n' {
         | 'validation.pluralOtherMissing'
         | 'videoCloseAria'
         | 'videoSubtitle'
-        | 'videoTitle';
+        | 'videoTitle'
+        | 'videoUrl';
       params: {
         'editor.announcements.langAdded': { lang: string };
         'editor.announcements.merged': { key: string };
@@ -1019,12 +1020,14 @@ declare module '@bemedev/i18n' {
         videoCloseAria: string;
         videoSubtitle: string;
         videoTitle: string;
+        videoUrl: string;
       };
       translation: Partial<{
         kicker: _I18nMessage;
         title: _I18nMessage;
         subtitle: _I18nMessage;
         videoTitle: _I18nMessage;
+        videoUrl: _I18nMessage;
         videoSubtitle: _I18nMessage;
         videoCloseAria: _I18nMessage;
         fallbackTitle: _I18nMessage;

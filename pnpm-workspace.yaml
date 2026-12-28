@@ -39,6 +39,8 @@ overrides:
 catalog:
   # Bemedev packages
   '@bemedev/app': ^4.5.1
+  '@bemedev/app-cli': ^4.5.1
+  '@bemedev/app-reactjs': ^4.5.1
   '@bemedev/better-promise': '^0.1.1'
   '@bemedev/better-set': '^0.2.1'
   '@bemedev/boolean-recursive': '^0.0.3'
@@ -46,6 +48,8 @@ catalog:
   '@bemedev/dev-utils': '^1.6.2'
   '@bemedev/function-swap': '^0.2.5'
   '@bemedev/hook-wrapper': ^1.2.0
+  '@bemedev/i18n': 'workspace:^'
+  '@bemedev/i18n-cli': 'workspace:^'
   '@bemedev/interval2': '^1.2.1'
   '@bemedev/pipe': '^1.6.1'
   '@bemedev/react-sync': '^0.1.1'
@@ -62,6 +66,7 @@ catalog:
   '@types/react-dom': '^19.3.0'
 
   # Build, lint and test tooling
+  '@playwright/test': 1.66.1
   '@size-limit/file': '^14.3.0'
   '@vitest/coverage-v8': 5.1.2
   '@vitest/ui': 5.1.2

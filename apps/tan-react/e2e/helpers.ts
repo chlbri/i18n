@@ -1,46 +1,38 @@
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-import { expect, type Locator, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from '@playwright/test';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const SCREENSHOT_DIR = path.resolve(
   HERE,
-  "../../../.files/videos/screenshots",
+  '../../../.files/videos/screenshots',
 );
 
 fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
 
-export const SOURCE_TEXT = "Hello Tanjiro You have 3 Total 149.95";
+export const SOURCE_TEXT = 'Hello Tanjiro You have 3 Total 149.95';
 
 export function workbench(page: Page): Locator {
-  return page.getByRole("toolbar").locator("../..");
+  return page.getByRole('toolbar').locator('../..');
 }
 
 export function outputPanel(page: Page): Locator {
   return page
-    .getByRole("heading", { name: /live @bemedev\/i18n result/i })
-    .locator("..")
-    .locator("..");
+    .getByRole('heading', { name: /live @bemedev\/i18n result/i })
+    .locator('../../..');
 }
 
 export async function openPlayground(page: Page) {
   await page
     .context()
     .addCookies([
-      {
-        name: "i18n_showcase_locale",
-        value: "en",
-        url: "http://127.0.0.1:3100",
-      },
+      { name: 'i18n_showcase_locale', value: 'en', url: 'http://127.0.0.1:3100' },
     ]);
-  await page.goto("/playground", { waitUntil: "networkidle" });
+  await page.goto('/playground', { waitUntil: 'networkidle' });
   await expect(
-    page.getByRole("heading", {
-      level: 1,
-      name: "@bemedev/i18n Live Playground",
-    }),
+    page.getByRole('heading', { level: 1, name: '@bemedev/i18n Live Playground' }),
   ).toBeVisible();
   await page.evaluate(async () => {
     await document.fonts.ready;
@@ -51,8 +43,8 @@ export async function shot(page: Page, filename: string) {
   await page.waitForTimeout(120);
   await workbench(page).screenshot({
     path: path.join(SCREENSHOT_DIR, filename),
-    animations: "disabled",
-    caret: "hide",
+    animations: 'disabled',
+    caret: 'hide',
   });
 }
 
@@ -60,36 +52,34 @@ export async function pageShot(page: Page, filename: string) {
   await page.waitForTimeout(120);
   await page.screenshot({
     path: path.join(SCREENSHOT_DIR, filename),
-    animations: "disabled",
-    caret: "hide",
+    animations: 'disabled',
+    caret: 'hide',
   });
 }
 
 export async function fillSource(page: Page, text: string) {
-  await page.getByLabel("Source text").fill(text);
+  await page.getByLabel('Source text').fill(text);
 }
 
 export async function toggleMode(
   page: Page,
-  mode: "Slice" | "Select" | "Translate",
+  mode: 'Slice' | 'Select' | 'Translate',
 ) {
-  await page.getByRole("button", { name: mode, exact: true }).click();
+  await page.getByRole('button', { name: mode, exact: true }).click();
 }
 
 export async function selectPart(page: Page, key: string) {
-  await page.getByRole("button", { name: key, exact: true }).click();
+  await page.getByRole('button', { name: key, exact: true }).click();
 }
 
 export async function sliceIntoThreeParts(page: Page, text = SOURCE_TEXT) {
   await fillSource(page, text);
-  await toggleMode(page, "Slice");
-  const sliceButtons = page.getByRole("button", {
-    name: /^Slice .* at space$/,
-  });
+  await toggleMode(page, 'Slice');
+  const sliceButtons = page.getByRole('button', { name: /^Slice .* at space$/ });
   await expect(sliceButtons.nth(1)).toBeVisible();
   await sliceButtons.nth(1).click();
   await expect(sliceButtons).toHaveCount(5);
   await sliceButtons.nth(3).click();
   await expect(sliceButtons).toHaveCount(4);
-  await expect(workbench(page)).toContainText("3 parts");
+  await expect(workbench(page)).toContainText('3 parts');
 }

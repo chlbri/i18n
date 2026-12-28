@@ -4,8 +4,6 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { translate } from '#/i18n/playground.i18n';
 import type { Locale } from '#/ui/locale';
 
-const VIDEO_EMBED_URL =
-  'https://www.youtube.com/embed/Cb8qFSXvZ-8?autoplay=1&mute=1&playsinline=1';
 const FRAME_SHADOW_PADDING = 8;
 const ENTER_DURATION = 280;
 const EXIT_DURATION = 150;
@@ -187,7 +185,7 @@ export function HowItWorksVideo({ locale }: HowItWorksVideoProps) {
             </h2>
             {open ? (
               <iframe
-                src={VIDEO_EMBED_URL}
+                src={translate('videoUrl').to(locale)}
                 title={translate('videoTitle').to(locale)}
                 className='h-full w-full'
                 allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
