@@ -50,6 +50,7 @@
     "tan-react:build": "vp -C apps/tan-react run build",
     "tan-react:preview": "vp -C apps/tan-react run preview",
     "tan-react:start": "vp -C apps/tan-react run start",
+    "tan-react:e2e": "vp -C apps/tan-react run e2e",
     "prepare": "husky",
     "p-q": "pretty-quick"
   },

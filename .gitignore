@@ -156,4 +156,9 @@ tsconfig.vitest-temp.json
 #tanstack
 .tanstack
 
+#playwright
+**/test-results/
+**/playwright-report/
+**/playwright/.cache/
+
 .vitest/
