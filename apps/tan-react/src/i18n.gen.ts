@@ -8,102 +8,337 @@ import type { _I18nMessage } from '@bemedev/i18n';
 
 declare module '@bemedev/i18n' {
   interface Register {
-    'cli': {
-      paths: 'builderSubtitle' | 'builderTitle' | 'commandLabel' | 'cwdLabel' | 'dryRunDesc' | 'excludesLabel' | 'flagsLabel' | 'globLabel' | 'inspectorSubtitle' | 'inspectorTitle' | 'kicker' | 'outputPane' | 'presets' | 'presets.basic' | 'presets.formatters' | 'presets.light' | 'presets.nested' | 'referenceTitle' | 'rows' | 'rows.cwd' | 'rows.dryRun' | 'rows.excludes' | 'rows.generate' | 'rows.glob' | 'rows.watch' | 'sourcePane' | 'subtitle' | 'tableHeaders' | 'tableHeaders.defaultVal' | 'tableHeaders.description' | 'tableHeaders.flag' | 'tableHeaders.short' | 'terminalTitle' | 'title';
+    cli: {
+      paths:
+        | 'builderSubtitle'
+        | 'builderTitle'
+        | 'commandLabel'
+        | 'cwdLabel'
+        | 'dryRunDesc'
+        | 'excludesLabel'
+        | 'flagsLabel'
+        | 'globLabel'
+        | 'inspectorSubtitle'
+        | 'inspectorTitle'
+        | 'kicker'
+        | 'outputPane'
+        | 'presets'
+        | 'presets.basic'
+        | 'presets.formatters'
+        | 'presets.light'
+        | 'presets.nested'
+        | 'referenceTitle'
+        | 'rows'
+        | 'rows.cwd'
+        | 'rows.dryRun'
+        | 'rows.excludes'
+        | 'rows.generate'
+        | 'rows.glob'
+        | 'rows.watch'
+        | 'sourcePane'
+        | 'subtitle'
+        | 'tableHeaders'
+        | 'tableHeaders.defaultVal'
+        | 'tableHeaders.description'
+        | 'tableHeaders.flag'
+        | 'tableHeaders.short'
+        | 'terminalTitle'
+        | 'title';
       params: {};
       values: {
-        'builderSubtitle': string;
-        'builderTitle': string;
-        'commandLabel': string;
-        'cwdLabel': string;
-        'dryRunDesc': string;
-        'excludesLabel': string;
-        'flagsLabel': string;
-        'globLabel': string;
-        'inspectorSubtitle': string;
-        'inspectorTitle': string;
-        'kicker': string;
-        'outputPane': string;
-        'presets': { 'basic': string; 'formatters': string; 'nested': string; 'light': string };
+        builderSubtitle: string;
+        builderTitle: string;
+        commandLabel: string;
+        cwdLabel: string;
+        dryRunDesc: string;
+        excludesLabel: string;
+        flagsLabel: string;
+        globLabel: string;
+        inspectorSubtitle: string;
+        inspectorTitle: string;
+        kicker: string;
+        outputPane: string;
+        presets: {
+          basic: string;
+          formatters: string;
+          nested: string;
+          light: string;
+        };
         'presets.basic': string;
         'presets.formatters': string;
         'presets.light': string;
         'presets.nested': string;
-        'referenceTitle': string;
-        'rows': { 'generate': string; 'watch': string; 'cwd': string; 'glob': string; 'excludes': string; 'dryRun': string };
+        referenceTitle: string;
+        rows: {
+          generate: string;
+          watch: string;
+          cwd: string;
+          glob: string;
+          excludes: string;
+          dryRun: string;
+        };
         'rows.cwd': string;
         'rows.dryRun': string;
         'rows.excludes': string;
         'rows.generate': string;
         'rows.glob': string;
         'rows.watch': string;
-        'sourcePane': string;
-        'subtitle': string;
-        'tableHeaders': { 'flag': string; 'short': string; 'defaultVal': string; 'description': string };
+        sourcePane: string;
+        subtitle: string;
+        tableHeaders: {
+          flag: string;
+          short: string;
+          defaultVal: string;
+          description: string;
+        };
         'tableHeaders.defaultVal': string;
         'tableHeaders.description': string;
         'tableHeaders.flag': string;
         'tableHeaders.short': string;
-        'terminalTitle': string;
-        'title': string;
+        terminalTitle: string;
+        title: string;
       };
-      translation: Partial<{ 'kicker': _I18nMessage; 'title': _I18nMessage; 'subtitle': _I18nMessage; 'inspectorTitle': _I18nMessage; 'inspectorSubtitle': _I18nMessage; 'presets': Partial<{ 'basic': _I18nMessage; 'formatters': _I18nMessage; 'nested': _I18nMessage; 'light': _I18nMessage }>; 'sourcePane': _I18nMessage; 'outputPane': _I18nMessage; 'builderTitle': _I18nMessage; 'builderSubtitle': _I18nMessage; 'commandLabel': _I18nMessage; 'flagsLabel': _I18nMessage; 'dryRunDesc': _I18nMessage; 'cwdLabel': _I18nMessage; 'globLabel': _I18nMessage; 'excludesLabel': _I18nMessage; 'terminalTitle': _I18nMessage; 'referenceTitle': _I18nMessage; 'tableHeaders': Partial<{ 'flag': _I18nMessage; 'short': _I18nMessage; 'defaultVal': _I18nMessage; 'description': _I18nMessage }>; 'rows': Partial<{ 'generate': _I18nMessage; 'watch': _I18nMessage; 'cwd': _I18nMessage; 'glob': _I18nMessage; 'excludes': _I18nMessage; 'dryRun': _I18nMessage }> }>;
+      translation: Partial<{
+        kicker: _I18nMessage;
+        title: _I18nMessage;
+        subtitle: _I18nMessage;
+        inspectorTitle: _I18nMessage;
+        inspectorSubtitle: _I18nMessage;
+        presets: Partial<{
+          basic: _I18nMessage;
+          formatters: _I18nMessage;
+          nested: _I18nMessage;
+          light: _I18nMessage;
+        }>;
+        sourcePane: _I18nMessage;
+        outputPane: _I18nMessage;
+        builderTitle: _I18nMessage;
+        builderSubtitle: _I18nMessage;
+        commandLabel: _I18nMessage;
+        flagsLabel: _I18nMessage;
+        dryRunDesc: _I18nMessage;
+        cwdLabel: _I18nMessage;
+        globLabel: _I18nMessage;
+        excludesLabel: _I18nMessage;
+        terminalTitle: _I18nMessage;
+        referenceTitle: _I18nMessage;
+        tableHeaders: Partial<{
+          flag: _I18nMessage;
+          short: _I18nMessage;
+          defaultVal: _I18nMessage;
+          description: _I18nMessage;
+        }>;
+        rows: Partial<{
+          generate: _I18nMessage;
+          watch: _I18nMessage;
+          cwd: _I18nMessage;
+          glob: _I18nMessage;
+          excludes: _I18nMessage;
+          dryRun: _I18nMessage;
+        }>;
+      }>;
     };
 
-    'demo': {
-      paths: 'account' | 'account.badge' | 'account.greeting' | 'account.limits' | 'account.limits.seats' | 'account.limits.ssoEnabled' | 'account.tags' | 'account.tags.[0]' | 'account.tags.[1]' | 'account.tags.[2]' | 'collaborators' | 'greeting' | 'inbox' | 'invoice' | 'lastSync' | 'localeTag' | 'orderStatus';
+    demo: {
+      paths:
+        | 'account'
+        | 'account.badge'
+        | 'account.greeting'
+        | 'account.limits'
+        | 'account.limits.seats'
+        | 'account.limits.ssoEnabled'
+        | 'account.tags'
+        | 'account.tags.[0]'
+        | 'account.tags.[1]'
+        | 'account.tags.[2]'
+        | 'collaborators'
+        | 'greeting'
+        | 'inbox'
+        | 'invoice'
+        | 'lastSync'
+        | 'localeTag'
+        | 'orderStatus';
       params: {
-        'account.greeting': { 'name': string };
-        'collaborators': { 'names': string[] };
-        'greeting': { 'name': string };
-        'inbox': { 'count': number };
-        'invoice': { 'amount': number };
-        'lastSync': { 'date': Date };
-        'orderStatus': { 'status': 'pending' | 'packed' | 'shipped' | 'delivered' };
+        'account.greeting': { name: string };
+        collaborators: { names: string[] };
+        greeting: { name: string };
+        inbox: { count: number };
+        invoice: { amount: number };
+        lastSync: { date: Date };
+        orderStatus: { status: 'pending' | 'packed' | 'shipped' | 'delivered' };
       };
       values: {
-        'account': { 'badge': string; 'greeting': string; 'limits': { 'seats': number; 'ssoEnabled': boolean }; 'tags': Array<string> };
+        account: {
+          badge: string;
+          greeting: string;
+          limits: { seats: number; ssoEnabled: boolean };
+          tags: Array<string>;
+        };
         'account.badge': string;
         'account.greeting': string;
-        'account.limits': { 'seats': number; 'ssoEnabled': boolean };
+        'account.limits': { seats: number; ssoEnabled: boolean };
         'account.limits.seats': number;
         'account.limits.ssoEnabled': boolean;
         'account.tags': Array<string>;
         'account.tags.[0]': string;
         'account.tags.[1]': string;
         'account.tags.[2]': string;
-        'collaborators': string;
-        'greeting': string;
-        'inbox': string;
-        'invoice': string;
-        'lastSync': string;
-        'localeTag': string;
-        'orderStatus': string;
+        collaborators: string;
+        greeting: string;
+        inbox: string;
+        invoice: string;
+        lastSync: string;
+        localeTag: string;
+        orderStatus: string;
       };
-      translation: Partial<{ 'localeTag': _I18nMessage; 'greeting': _I18nMessage; 'inbox': _I18nMessage; 'invoice': _I18nMessage; 'lastSync': _I18nMessage; 'orderStatus': _I18nMessage; 'collaborators': _I18nMessage; 'account': Partial<{ 'badge': _I18nMessage; 'greeting': _I18nMessage; 'limits': Partial<{ 'seats': number; 'ssoEnabled': boolean }>; 'tags': Array<_I18nMessage | undefined> }> }>;
+      translation: Partial<{
+        localeTag: _I18nMessage;
+        greeting: _I18nMessage;
+        inbox: _I18nMessage;
+        invoice: _I18nMessage;
+        lastSync: _I18nMessage;
+        orderStatus: _I18nMessage;
+        collaborators: _I18nMessage;
+        account: Partial<{
+          badge: _I18nMessage;
+          greeting: _I18nMessage;
+          limits: Partial<{ seats: number; ssoEnabled: boolean }>;
+          tags: Array<_I18nMessage | undefined>;
+        }>;
+      }>;
     };
 
-    'home': {
-      paths: 'features' | 'features.items' | 'features.items.fallbacks' | 'features.items.fallbacks.body' | 'features.items.fallbacks.lead' | 'features.items.fallbacks.title' | 'features.items.formatters' | 'features.items.formatters.body' | 'features.items.formatters.lead' | 'features.items.formatters.title' | 'features.items.registry' | 'features.items.registry.body' | 'features.items.registry.lead' | 'features.items.registry.title' | 'features.kicker' | 'features.title' | 'hero' | 'hero.descriptionBody' | 'hero.descriptionLead' | 'hero.descriptionMiddle' | 'hero.descriptionStrong1' | 'hero.descriptionStrong2' | 'hero.descriptionTail' | 'hero.hermesReady' | 'hero.primaryCta' | 'hero.repository' | 'hero.secondaryCta' | 'hero.tinyBundle' | 'hero.titleAccent1' | 'hero.titleAccent2' | 'hero.titleJoin' | 'hero.titleLead' | 'hero.titleTail' | 'hero.visualAria' | 'hero.zeroDeps' | 'libraries' | 'libraries.cli' | 'libraries.cli.badge' | 'libraries.cli.cta' | 'libraries.cli.highlights' | 'libraries.cli.highlights.[0]' | 'libraries.cli.highlights.[1]' | 'libraries.cli.highlights.[2]' | 'libraries.cli.highlights.[3]' | 'libraries.cli.tagline' | 'libraries.diagramAria' | 'libraries.kicker' | 'libraries.runtime' | 'libraries.runtime.badge' | 'libraries.runtime.cta' | 'libraries.runtime.highlights' | 'libraries.runtime.highlights.[0]' | 'libraries.runtime.highlights.[1]' | 'libraries.runtime.highlights.[2]' | 'libraries.runtime.highlights.[3]' | 'libraries.runtime.tagline' | 'libraries.title' | 'liveBanner' | 'liveBanner.body' | 'liveBanner.ctaCli' | 'liveBanner.ctaPlayground' | 'liveBanner.kicker' | 'liveBanner.title' | 'quickStart' | 'quickStart.footerCliLink' | 'quickStart.footerEnd' | 'quickStart.footerLead' | 'quickStart.footerLink' | 'quickStart.footerTail' | 'quickStart.installCli' | 'quickStart.installRuntime' | 'quickStart.kicker' | 'quickStart.steps' | 'quickStart.steps.[0]' | 'quickStart.steps.[1]' | 'quickStart.steps.[2]' | 'quickStart.steps.[3]' | 'quickStart.title' | 'quickStart.visualNote';
+    home: {
+      paths:
+        | 'features'
+        | 'features.items'
+        | 'features.items.fallbacks'
+        | 'features.items.fallbacks.body'
+        | 'features.items.fallbacks.lead'
+        | 'features.items.fallbacks.title'
+        | 'features.items.formatters'
+        | 'features.items.formatters.body'
+        | 'features.items.formatters.lead'
+        | 'features.items.formatters.title'
+        | 'features.items.registry'
+        | 'features.items.registry.body'
+        | 'features.items.registry.lead'
+        | 'features.items.registry.title'
+        | 'features.kicker'
+        | 'features.title'
+        | 'hero'
+        | 'hero.descriptionBody'
+        | 'hero.descriptionLead'
+        | 'hero.descriptionMiddle'
+        | 'hero.descriptionStrong1'
+        | 'hero.descriptionStrong2'
+        | 'hero.descriptionTail'
+        | 'hero.hermesReady'
+        | 'hero.primaryCta'
+        | 'hero.repository'
+        | 'hero.secondaryCta'
+        | 'hero.tinyBundle'
+        | 'hero.titleAccent1'
+        | 'hero.titleAccent2'
+        | 'hero.titleJoin'
+        | 'hero.titleLead'
+        | 'hero.titleTail'
+        | 'hero.visualAria'
+        | 'hero.zeroDeps'
+        | 'libraries'
+        | 'libraries.cli'
+        | 'libraries.cli.badge'
+        | 'libraries.cli.cta'
+        | 'libraries.cli.highlights'
+        | 'libraries.cli.highlights.[0]'
+        | 'libraries.cli.highlights.[1]'
+        | 'libraries.cli.highlights.[2]'
+        | 'libraries.cli.highlights.[3]'
+        | 'libraries.cli.tagline'
+        | 'libraries.diagramAria'
+        | 'libraries.kicker'
+        | 'libraries.runtime'
+        | 'libraries.runtime.badge'
+        | 'libraries.runtime.cta'
+        | 'libraries.runtime.highlights'
+        | 'libraries.runtime.highlights.[0]'
+        | 'libraries.runtime.highlights.[1]'
+        | 'libraries.runtime.highlights.[2]'
+        | 'libraries.runtime.highlights.[3]'
+        | 'libraries.runtime.tagline'
+        | 'libraries.title'
+        | 'liveBanner'
+        | 'liveBanner.body'
+        | 'liveBanner.ctaCli'
+        | 'liveBanner.ctaPlayground'
+        | 'liveBanner.kicker'
+        | 'liveBanner.title'
+        | 'quickStart'
+        | 'quickStart.footerCliLink'
+        | 'quickStart.footerEnd'
+        | 'quickStart.footerLead'
+        | 'quickStart.footerLink'
+        | 'quickStart.footerTail'
+        | 'quickStart.installCli'
+        | 'quickStart.installRuntime'
+        | 'quickStart.kicker'
+        | 'quickStart.steps'
+        | 'quickStart.steps.[0]'
+        | 'quickStart.steps.[1]'
+        | 'quickStart.steps.[2]'
+        | 'quickStart.steps.[3]'
+        | 'quickStart.title'
+        | 'quickStart.visualNote';
       params: {};
       values: {
-        'features': { 'kicker': string; 'title': string; 'items': { 'formatters': { 'title': string; 'lead': string; 'body': string }; 'fallbacks': { 'title': string; 'lead': string; 'body': string }; 'registry': { 'title': string; 'lead': string; 'body': string } } };
-        'features.items': { 'formatters': { 'title': string; 'lead': string; 'body': string }; 'fallbacks': { 'title': string; 'lead': string; 'body': string }; 'registry': { 'title': string; 'lead': string; 'body': string } };
-        'features.items.fallbacks': { 'title': string; 'lead': string; 'body': string };
+        features: {
+          kicker: string;
+          title: string;
+          items: {
+            formatters: { title: string; lead: string; body: string };
+            fallbacks: { title: string; lead: string; body: string };
+            registry: { title: string; lead: string; body: string };
+          };
+        };
+        'features.items': {
+          formatters: { title: string; lead: string; body: string };
+          fallbacks: { title: string; lead: string; body: string };
+          registry: { title: string; lead: string; body: string };
+        };
+        'features.items.fallbacks': { title: string; lead: string; body: string };
         'features.items.fallbacks.body': string;
         'features.items.fallbacks.lead': string;
         'features.items.fallbacks.title': string;
-        'features.items.formatters': { 'title': string; 'lead': string; 'body': string };
+        'features.items.formatters': { title: string; lead: string; body: string };
         'features.items.formatters.body': string;
         'features.items.formatters.lead': string;
         'features.items.formatters.title': string;
-        'features.items.registry': { 'title': string; 'lead': string; 'body': string };
+        'features.items.registry': { title: string; lead: string; body: string };
         'features.items.registry.body': string;
         'features.items.registry.lead': string;
         'features.items.registry.title': string;
         'features.kicker': string;
         'features.title': string;
-        'hero': { 'zeroDeps': string; 'tinyBundle': string; 'hermesReady': string; 'titleLead': string; 'titleAccent1': string; 'titleJoin': string; 'titleAccent2': string; 'titleTail': string; 'descriptionLead': string; 'descriptionBody': string; 'descriptionStrong1': string; 'descriptionMiddle': string; 'descriptionStrong2': string; 'descriptionTail': string; 'primaryCta': string; 'secondaryCta': string; 'repository': string; 'visualAria': string };
+        hero: {
+          zeroDeps: string;
+          tinyBundle: string;
+          hermesReady: string;
+          titleLead: string;
+          titleAccent1: string;
+          titleJoin: string;
+          titleAccent2: string;
+          titleTail: string;
+          descriptionLead: string;
+          descriptionBody: string;
+          descriptionStrong1: string;
+          descriptionMiddle: string;
+          descriptionStrong2: string;
+          descriptionTail: string;
+          primaryCta: string;
+          secondaryCta: string;
+          repository: string;
+          visualAria: string;
+        };
         'hero.descriptionBody': string;
         'hero.descriptionLead': string;
         'hero.descriptionMiddle': string;
@@ -122,8 +357,29 @@ declare module '@bemedev/i18n' {
         'hero.titleTail': string;
         'hero.visualAria': string;
         'hero.zeroDeps': string;
-        'libraries': { 'kicker': string; 'title': string; 'runtime': { 'badge': string; 'tagline': string; 'highlights': Array<string>; 'cta': string }; 'cli': { 'badge': string; 'tagline': string; 'highlights': Array<string>; 'cta': string }; 'diagramAria': string };
-        'libraries.cli': { 'badge': string; 'tagline': string; 'highlights': Array<string>; 'cta': string };
+        libraries: {
+          kicker: string;
+          title: string;
+          runtime: {
+            badge: string;
+            tagline: string;
+            highlights: Array<string>;
+            cta: string;
+          };
+          cli: {
+            badge: string;
+            tagline: string;
+            highlights: Array<string>;
+            cta: string;
+          };
+          diagramAria: string;
+        };
+        'libraries.cli': {
+          badge: string;
+          tagline: string;
+          highlights: Array<string>;
+          cta: string;
+        };
         'libraries.cli.badge': string;
         'libraries.cli.cta': string;
         'libraries.cli.highlights': Array<string>;
@@ -134,7 +390,12 @@ declare module '@bemedev/i18n' {
         'libraries.cli.tagline': string;
         'libraries.diagramAria': string;
         'libraries.kicker': string;
-        'libraries.runtime': { 'badge': string; 'tagline': string; 'highlights': Array<string>; 'cta': string };
+        'libraries.runtime': {
+          badge: string;
+          tagline: string;
+          highlights: Array<string>;
+          cta: string;
+        };
         'libraries.runtime.badge': string;
         'libraries.runtime.cta': string;
         'libraries.runtime.highlights': Array<string>;
@@ -144,13 +405,31 @@ declare module '@bemedev/i18n' {
         'libraries.runtime.highlights.[3]': string;
         'libraries.runtime.tagline': string;
         'libraries.title': string;
-        'liveBanner': { 'kicker': string; 'title': string; 'body': string; 'ctaPlayground': string; 'ctaCli': string };
+        liveBanner: {
+          kicker: string;
+          title: string;
+          body: string;
+          ctaPlayground: string;
+          ctaCli: string;
+        };
         'liveBanner.body': string;
         'liveBanner.ctaCli': string;
         'liveBanner.ctaPlayground': string;
         'liveBanner.kicker': string;
         'liveBanner.title': string;
-        'quickStart': { 'kicker': string; 'title': string; 'installRuntime': string; 'installCli': string; 'steps': Array<string>; 'visualNote': string; 'footerLead': string; 'footerLink': string; 'footerTail': string; 'footerCliLink': string; 'footerEnd': string };
+        quickStart: {
+          kicker: string;
+          title: string;
+          installRuntime: string;
+          installCli: string;
+          steps: Array<string>;
+          visualNote: string;
+          footerLead: string;
+          footerLink: string;
+          footerTail: string;
+          footerCliLink: string;
+          footerEnd: string;
+        };
         'quickStart.footerCliLink': string;
         'quickStart.footerEnd': string;
         'quickStart.footerLead': string;
@@ -167,38 +446,287 @@ declare module '@bemedev/i18n' {
         'quickStart.title': string;
         'quickStart.visualNote': string;
       };
-      translation: Partial<{ 'hero': Partial<{ 'zeroDeps': _I18nMessage; 'tinyBundle': _I18nMessage; 'hermesReady': _I18nMessage; 'titleLead': _I18nMessage; 'titleAccent1': _I18nMessage; 'titleJoin': _I18nMessage; 'titleAccent2': _I18nMessage; 'titleTail': _I18nMessage; 'descriptionLead': _I18nMessage; 'descriptionBody': _I18nMessage; 'descriptionStrong1': _I18nMessage; 'descriptionMiddle': _I18nMessage; 'descriptionStrong2': _I18nMessage; 'descriptionTail': _I18nMessage; 'primaryCta': _I18nMessage; 'secondaryCta': _I18nMessage; 'repository': _I18nMessage; 'visualAria': _I18nMessage }>; 'quickStart': Partial<{ 'kicker': _I18nMessage; 'title': _I18nMessage; 'installRuntime': _I18nMessage; 'installCli': _I18nMessage; 'steps': Array<_I18nMessage | undefined>; 'visualNote': _I18nMessage; 'footerLead': _I18nMessage; 'footerLink': _I18nMessage; 'footerTail': _I18nMessage; 'footerCliLink': _I18nMessage; 'footerEnd': _I18nMessage }>; 'features': Partial<{ 'kicker': _I18nMessage; 'title': _I18nMessage; 'items': Partial<{ 'formatters': Partial<{ 'title': _I18nMessage; 'lead': _I18nMessage; 'body': _I18nMessage }>; 'fallbacks': Partial<{ 'title': _I18nMessage; 'lead': _I18nMessage; 'body': _I18nMessage }>; 'registry': Partial<{ 'title': _I18nMessage; 'lead': _I18nMessage; 'body': _I18nMessage }> }> }>; 'libraries': Partial<{ 'kicker': _I18nMessage; 'title': _I18nMessage; 'runtime': Partial<{ 'badge': _I18nMessage; 'tagline': _I18nMessage; 'highlights': Array<_I18nMessage | undefined>; 'cta': _I18nMessage }>; 'cli': Partial<{ 'badge': _I18nMessage; 'tagline': _I18nMessage; 'highlights': Array<_I18nMessage | undefined>; 'cta': _I18nMessage }>; 'diagramAria': _I18nMessage }>; 'liveBanner': Partial<{ 'kicker': _I18nMessage; 'title': _I18nMessage; 'body': _I18nMessage; 'ctaPlayground': _I18nMessage; 'ctaCli': _I18nMessage }> }>;
+      translation: Partial<{
+        hero: Partial<{
+          zeroDeps: _I18nMessage;
+          tinyBundle: _I18nMessage;
+          hermesReady: _I18nMessage;
+          titleLead: _I18nMessage;
+          titleAccent1: _I18nMessage;
+          titleJoin: _I18nMessage;
+          titleAccent2: _I18nMessage;
+          titleTail: _I18nMessage;
+          descriptionLead: _I18nMessage;
+          descriptionBody: _I18nMessage;
+          descriptionStrong1: _I18nMessage;
+          descriptionMiddle: _I18nMessage;
+          descriptionStrong2: _I18nMessage;
+          descriptionTail: _I18nMessage;
+          primaryCta: _I18nMessage;
+          secondaryCta: _I18nMessage;
+          repository: _I18nMessage;
+          visualAria: _I18nMessage;
+        }>;
+        quickStart: Partial<{
+          kicker: _I18nMessage;
+          title: _I18nMessage;
+          installRuntime: _I18nMessage;
+          installCli: _I18nMessage;
+          steps: Array<_I18nMessage | undefined>;
+          visualNote: _I18nMessage;
+          footerLead: _I18nMessage;
+          footerLink: _I18nMessage;
+          footerTail: _I18nMessage;
+          footerCliLink: _I18nMessage;
+          footerEnd: _I18nMessage;
+        }>;
+        features: Partial<{
+          kicker: _I18nMessage;
+          title: _I18nMessage;
+          items: Partial<{
+            formatters: Partial<{
+              title: _I18nMessage;
+              lead: _I18nMessage;
+              body: _I18nMessage;
+            }>;
+            fallbacks: Partial<{
+              title: _I18nMessage;
+              lead: _I18nMessage;
+              body: _I18nMessage;
+            }>;
+            registry: Partial<{
+              title: _I18nMessage;
+              lead: _I18nMessage;
+              body: _I18nMessage;
+            }>;
+          }>;
+        }>;
+        libraries: Partial<{
+          kicker: _I18nMessage;
+          title: _I18nMessage;
+          runtime: Partial<{
+            badge: _I18nMessage;
+            tagline: _I18nMessage;
+            highlights: Array<_I18nMessage | undefined>;
+            cta: _I18nMessage;
+          }>;
+          cli: Partial<{
+            badge: _I18nMessage;
+            tagline: _I18nMessage;
+            highlights: Array<_I18nMessage | undefined>;
+            cta: _I18nMessage;
+          }>;
+          diagramAria: _I18nMessage;
+        }>;
+        liveBanner: Partial<{
+          kicker: _I18nMessage;
+          title: _I18nMessage;
+          body: _I18nMessage;
+          ctaPlayground: _I18nMessage;
+          ctaCli: _I18nMessage;
+        }>;
+      }>;
     };
 
-    'playground': {
-      paths: 'codeTitle' | 'directMode' | 'editor' | 'editor.announcements' | 'editor.announcements.langAdded' | 'editor.announcements.merged' | 'editor.announcements.placed' | 'editor.announcements.sliced' | 'editor.cancelPlace' | 'editor.closeOptionsAria' | 'editor.emptySelectHint' | 'editor.emptySliceHint' | 'editor.insertHereAria' | 'editor.keyLabel' | 'editor.keyPlaceholder' | 'editor.placeHint' | 'editor.placeholder' | 'editor.replaceWordAria' | 'editor.selectHint' | 'editor.selectPartAria' | 'editor.sliceHint' | 'editor.sliceSpaceAria' | 'editor.textLabel' | 'editor.unsliceAria' | 'fallbackSubtitle' | 'fallbackTitle' | 'kicker' | 'kinds' | 'kinds.date' | 'kinds.enum' | 'kinds.list' | 'kinds.number' | 'kinds.plain' | 'kinds.plural' | 'lazyMode' | 'options' | 'options.date' | 'options.date.auto' | 'options.date.dateStyle' | 'options.date.day' | 'options.date.hour' | 'options.date.hour12' | 'options.date.minute' | 'options.date.mode' | 'options.date.month' | 'options.date.no' | 'options.date.none' | 'options.date.partsMode' | 'options.date.presetMode' | 'options.date.timeStyle' | 'options.date.weekday' | 'options.date.year' | 'options.date.yes' | 'options.enum' | 'options.enum.addVariant' | 'options.enum.entriesLabel' | 'options.enum.keyAria' | 'options.enum.keyPlaceholder' | 'options.enum.removeVariantAria' | 'options.enum.valueAria' | 'options.enum.valuePlaceholder' | 'options.list' | 'options.list.localeMatcher' | 'options.list.style' | 'options.list.type' | 'options.number' | 'options.number.autoPlaceholder' | 'options.number.currency' | 'options.number.currencyDisplay' | 'options.number.maxFraction' | 'options.number.minFraction' | 'options.number.notation' | 'options.number.style' | 'options.number.unit' | 'options.number.useGrouping' | 'options.paramName' | 'options.paramType' | 'options.pickTypeHint' | 'options.plural' | 'options.plural.cardinal' | 'options.plural.formatterGrouping' | 'options.plural.formatterNotation' | 'options.plural.optionalPlaceholder' | 'options.plural.ordinal' | 'options.plural.otherRequired' | 'options.plural.ruleType' | 'options.plural.useFormatter' | 'options.previewTitle' | 'options.removeParam' | 'options.removeParamAria' | 'options.sampleValue' | 'options.selectPartPrompt' | 'options.title' | 'output' | 'output.invalidKeyBadge' | 'output.runtimeError' | 'output.tabCode' | 'output.tabLive' | 'output.title' | 'subtitle' | 'title' | 'toolbar' | 'toolbar.ariaLabel' | 'toolbar.baseLangAria' | 'toolbar.baseLangLabel' | 'toolbar.howItWorks' | 'toolbar.modeEdit' | 'toolbar.modeSelect' | 'toolbar.modeSlice' | 'toolbar.modeTranslate' | 'toolbar.redo' | 'toolbar.select' | 'toolbar.slice' | 'toolbar.translate' | 'toolbar.undo' | 'translate' | 'translate.addLang' | 'translate.addLangAria' | 'translate.addLangPlaceholder' | 'translate.addLangSubmit' | 'translate.baseBadge' | 'translate.duplicateLang' | 'translate.emptyHint' | 'translate.fallbackTag' | 'translate.insertTokenHint' | 'translate.invalidLang' | 'translate.partInputAria' | 'translate.partInputPlaceholder' | 'translate.readOnlyBaseHint' | 'translate.selectKeyAria' | 'validation' | 'validation.array' | 'validation.conflict' | 'validation.duplicate' | 'validation.empty' | 'validation.format' | 'validation.invalidParamName' | 'validation.numeric' | 'validation.pluralOtherMissing' | 'videoCloseAria' | 'videoSubtitle' | 'videoTitle';
+    playground: {
+      paths:
+        | 'codeTitle'
+        | 'directMode'
+        | 'editor'
+        | 'editor.announcements'
+        | 'editor.announcements.langAdded'
+        | 'editor.announcements.merged'
+        | 'editor.announcements.placed'
+        | 'editor.announcements.sliced'
+        | 'editor.cancelPlace'
+        | 'editor.closeOptionsAria'
+        | 'editor.emptySelectHint'
+        | 'editor.emptySliceHint'
+        | 'editor.insertHereAria'
+        | 'editor.keyLabel'
+        | 'editor.keyPlaceholder'
+        | 'editor.placeHint'
+        | 'editor.placeholder'
+        | 'editor.replaceWordAria'
+        | 'editor.selectHint'
+        | 'editor.selectPartAria'
+        | 'editor.sliceHint'
+        | 'editor.sliceSpaceAria'
+        | 'editor.textLabel'
+        | 'editor.unsliceAria'
+        | 'fallbackSubtitle'
+        | 'fallbackTitle'
+        | 'kicker'
+        | 'kinds'
+        | 'kinds.date'
+        | 'kinds.enum'
+        | 'kinds.list'
+        | 'kinds.number'
+        | 'kinds.plain'
+        | 'kinds.plural'
+        | 'lazyMode'
+        | 'options'
+        | 'options.date'
+        | 'options.date.auto'
+        | 'options.date.dateStyle'
+        | 'options.date.day'
+        | 'options.date.hour'
+        | 'options.date.hour12'
+        | 'options.date.minute'
+        | 'options.date.mode'
+        | 'options.date.month'
+        | 'options.date.no'
+        | 'options.date.none'
+        | 'options.date.partsMode'
+        | 'options.date.presetMode'
+        | 'options.date.timeStyle'
+        | 'options.date.weekday'
+        | 'options.date.year'
+        | 'options.date.yes'
+        | 'options.enum'
+        | 'options.enum.addVariant'
+        | 'options.enum.entriesLabel'
+        | 'options.enum.keyAria'
+        | 'options.enum.keyPlaceholder'
+        | 'options.enum.removeVariantAria'
+        | 'options.enum.valueAria'
+        | 'options.enum.valuePlaceholder'
+        | 'options.list'
+        | 'options.list.localeMatcher'
+        | 'options.list.style'
+        | 'options.list.type'
+        | 'options.number'
+        | 'options.number.autoPlaceholder'
+        | 'options.number.currency'
+        | 'options.number.currencyDisplay'
+        | 'options.number.maxFraction'
+        | 'options.number.minFraction'
+        | 'options.number.notation'
+        | 'options.number.style'
+        | 'options.number.unit'
+        | 'options.number.useGrouping'
+        | 'options.paramName'
+        | 'options.paramType'
+        | 'options.pickTypeHint'
+        | 'options.plural'
+        | 'options.plural.cardinal'
+        | 'options.plural.formatterGrouping'
+        | 'options.plural.formatterNotation'
+        | 'options.plural.optionalPlaceholder'
+        | 'options.plural.ordinal'
+        | 'options.plural.otherRequired'
+        | 'options.plural.ruleType'
+        | 'options.plural.useFormatter'
+        | 'options.previewTitle'
+        | 'options.removeParam'
+        | 'options.removeParamAria'
+        | 'options.sampleValue'
+        | 'options.selectPartPrompt'
+        | 'options.title'
+        | 'output'
+        | 'output.invalidKeyBadge'
+        | 'output.runtimeError'
+        | 'output.tabCode'
+        | 'output.tabLive'
+        | 'output.title'
+        | 'subtitle'
+        | 'title'
+        | 'toolbar'
+        | 'toolbar.ariaLabel'
+        | 'toolbar.baseLangAria'
+        | 'toolbar.baseLangLabel'
+        | 'toolbar.howItWorks'
+        | 'toolbar.modeEdit'
+        | 'toolbar.modeSelect'
+        | 'toolbar.modeSlice'
+        | 'toolbar.modeTranslate'
+        | 'toolbar.redo'
+        | 'toolbar.select'
+        | 'toolbar.slice'
+        | 'toolbar.translate'
+        | 'toolbar.undo'
+        | 'translate'
+        | 'translate.addLang'
+        | 'translate.addLangAria'
+        | 'translate.addLangPlaceholder'
+        | 'translate.addLangSubmit'
+        | 'translate.baseBadge'
+        | 'translate.duplicateLang'
+        | 'translate.emptyHint'
+        | 'translate.fallbackTag'
+        | 'translate.insertTokenHint'
+        | 'translate.invalidLang'
+        | 'translate.partInputAria'
+        | 'translate.partInputPlaceholder'
+        | 'translate.readOnlyBaseHint'
+        | 'translate.selectKeyAria'
+        | 'validation'
+        | 'validation.array'
+        | 'validation.conflict'
+        | 'validation.duplicate'
+        | 'validation.empty'
+        | 'validation.format'
+        | 'validation.invalidParamName'
+        | 'validation.numeric'
+        | 'validation.pluralOtherMissing'
+        | 'videoCloseAria'
+        | 'videoSubtitle'
+        | 'videoTitle';
       params: {
-        'editor.announcements.langAdded': { 'lang': string };
-        'editor.announcements.merged': { 'key': string };
-        'editor.announcements.placed': { 'param': string; 'kind': string; 'key': string };
-        'editor.announcements.sliced': { 'key': string };
-        'editor.insertHereAria': { 'kind': string };
-        'editor.placeHint': { 'key': string; 'kind': string };
-        'editor.replaceWordAria': { 'word': string; 'kind': string };
-        'editor.selectPartAria': { 'key': string };
-        'editor.sliceSpaceAria': { 'key': string };
-        'editor.unsliceAria': { 'key': string };
-        'options.enum.removeVariantAria': { 'key': string };
-        'options.removeParamAria': { 'param': string };
-        'toolbar.modeSelect': { 'count': number };
-        'toolbar.modeSlice': { 'count': number };
-        'toolbar.modeTranslate': { 'count': number };
-        'translate.partInputAria': { 'key': string; 'lang': string };
-        'translate.partInputPlaceholder': { 'key': string; 'lang': string };
-        'validation.conflict': { 'key': string };
-        'validation.duplicate': { 'key': string };
-        'validation.pluralOtherMissing': { 'token': string };
+        'editor.announcements.langAdded': { lang: string };
+        'editor.announcements.merged': { key: string };
+        'editor.announcements.placed': { param: string; kind: string; key: string };
+        'editor.announcements.sliced': { key: string };
+        'editor.insertHereAria': { kind: string };
+        'editor.placeHint': { key: string; kind: string };
+        'editor.replaceWordAria': { word: string; kind: string };
+        'editor.selectPartAria': { key: string };
+        'editor.sliceSpaceAria': { key: string };
+        'editor.unsliceAria': { key: string };
+        'options.enum.removeVariantAria': { key: string };
+        'options.removeParamAria': { param: string };
+        'toolbar.modeSelect': { count: number };
+        'toolbar.modeSlice': { count: number };
+        'toolbar.modeTranslate': { count: number };
+        'translate.partInputAria': { key: string; lang: string };
+        'translate.partInputPlaceholder': { key: string; lang: string };
+        'validation.conflict': { key: string };
+        'validation.duplicate': { key: string };
+        'validation.pluralOtherMissing': { token: string };
       };
       values: {
-        'codeTitle': string;
-        'directMode': string;
-        'editor': { 'textLabel': string; 'placeholder': string; 'emptySliceHint': string; 'emptySelectHint': string; 'sliceHint': string; 'selectHint': string; 'placeHint': string; 'cancelPlace': string; 'closeOptionsAria': string; 'unsliceAria': string; 'sliceSpaceAria': string; 'selectPartAria': string; 'insertHereAria': string; 'replaceWordAria': string; 'keyLabel': string; 'keyPlaceholder': string; 'announcements': { 'sliced': string; 'merged': string; 'placed': string; 'langAdded': string } };
-        'editor.announcements': { 'sliced': string; 'merged': string; 'placed': string; 'langAdded': string };
+        codeTitle: string;
+        directMode: string;
+        editor: {
+          textLabel: string;
+          placeholder: string;
+          emptySliceHint: string;
+          emptySelectHint: string;
+          sliceHint: string;
+          selectHint: string;
+          placeHint: string;
+          cancelPlace: string;
+          closeOptionsAria: string;
+          unsliceAria: string;
+          sliceSpaceAria: string;
+          selectPartAria: string;
+          insertHereAria: string;
+          replaceWordAria: string;
+          keyLabel: string;
+          keyPlaceholder: string;
+          announcements: {
+            sliced: string;
+            merged: string;
+            placed: string;
+            langAdded: string;
+          };
+        };
+        'editor.announcements': {
+          sliced: string;
+          merged: string;
+          placed: string;
+          langAdded: string;
+        };
         'editor.announcements.langAdded': string;
         'editor.announcements.merged': string;
         'editor.announcements.placed': string;
@@ -219,19 +747,102 @@ declare module '@bemedev/i18n' {
         'editor.sliceSpaceAria': string;
         'editor.textLabel': string;
         'editor.unsliceAria': string;
-        'fallbackSubtitle': string;
-        'fallbackTitle': string;
-        'kicker': string;
-        'kinds': { 'plain': string; 'number': string; 'plural': string; 'date': string; 'list': string; 'enum': string };
+        fallbackSubtitle: string;
+        fallbackTitle: string;
+        kicker: string;
+        kinds: {
+          plain: string;
+          number: string;
+          plural: string;
+          date: string;
+          list: string;
+          enum: string;
+        };
         'kinds.date': string;
         'kinds.enum': string;
         'kinds.list': string;
         'kinds.number': string;
         'kinds.plain': string;
         'kinds.plural': string;
-        'lazyMode': string;
-        'options': { 'title': string; 'selectPartPrompt': string; 'pickTypeHint': string; 'paramName': string; 'paramType': string; 'sampleValue': string; 'removeParam': string; 'removeParamAria': string; 'previewTitle': string; 'number': { 'style': string; 'currency': string; 'currencyDisplay': string; 'unit': string; 'notation': string; 'minFraction': string; 'maxFraction': string; 'autoPlaceholder': string; 'useGrouping': string }; 'plural': { 'ruleType': string; 'cardinal': string; 'ordinal': string; 'otherRequired': string; 'optionalPlaceholder': string; 'useFormatter': string; 'formatterNotation': string; 'formatterGrouping': string }; 'date': { 'mode': string; 'presetMode': string; 'partsMode': string; 'dateStyle': string; 'timeStyle': string; 'weekday': string; 'year': string; 'month': string; 'day': string; 'hour': string; 'minute': string; 'hour12': string; 'none': string; 'auto': string; 'yes': string; 'no': string }; 'list': { 'type': string; 'style': string; 'localeMatcher': string }; 'enum': { 'entriesLabel': string; 'keyAria': string; 'valueAria': string; 'keyPlaceholder': string; 'valuePlaceholder': string; 'addVariant': string; 'removeVariantAria': string } };
-        'options.date': { 'mode': string; 'presetMode': string; 'partsMode': string; 'dateStyle': string; 'timeStyle': string; 'weekday': string; 'year': string; 'month': string; 'day': string; 'hour': string; 'minute': string; 'hour12': string; 'none': string; 'auto': string; 'yes': string; 'no': string };
+        lazyMode: string;
+        options: {
+          title: string;
+          selectPartPrompt: string;
+          pickTypeHint: string;
+          paramName: string;
+          paramType: string;
+          sampleValue: string;
+          removeParam: string;
+          removeParamAria: string;
+          previewTitle: string;
+          number: {
+            style: string;
+            currency: string;
+            currencyDisplay: string;
+            unit: string;
+            notation: string;
+            minFraction: string;
+            maxFraction: string;
+            autoPlaceholder: string;
+            useGrouping: string;
+          };
+          plural: {
+            ruleType: string;
+            cardinal: string;
+            ordinal: string;
+            otherRequired: string;
+            optionalPlaceholder: string;
+            useFormatter: string;
+            formatterNotation: string;
+            formatterGrouping: string;
+          };
+          date: {
+            mode: string;
+            presetMode: string;
+            partsMode: string;
+            dateStyle: string;
+            timeStyle: string;
+            weekday: string;
+            year: string;
+            month: string;
+            day: string;
+            hour: string;
+            minute: string;
+            hour12: string;
+            none: string;
+            auto: string;
+            yes: string;
+            no: string;
+          };
+          list: { type: string; style: string; localeMatcher: string };
+          enum: {
+            entriesLabel: string;
+            keyAria: string;
+            valueAria: string;
+            keyPlaceholder: string;
+            valuePlaceholder: string;
+            addVariant: string;
+            removeVariantAria: string;
+          };
+        };
+        'options.date': {
+          mode: string;
+          presetMode: string;
+          partsMode: string;
+          dateStyle: string;
+          timeStyle: string;
+          weekday: string;
+          year: string;
+          month: string;
+          day: string;
+          hour: string;
+          minute: string;
+          hour12: string;
+          none: string;
+          auto: string;
+          yes: string;
+          no: string;
+        };
         'options.date.auto': string;
         'options.date.dateStyle': string;
         'options.date.day': string;
@@ -248,7 +859,15 @@ declare module '@bemedev/i18n' {
         'options.date.weekday': string;
         'options.date.year': string;
         'options.date.yes': string;
-        'options.enum': { 'entriesLabel': string; 'keyAria': string; 'valueAria': string; 'keyPlaceholder': string; 'valuePlaceholder': string; 'addVariant': string; 'removeVariantAria': string };
+        'options.enum': {
+          entriesLabel: string;
+          keyAria: string;
+          valueAria: string;
+          keyPlaceholder: string;
+          valuePlaceholder: string;
+          addVariant: string;
+          removeVariantAria: string;
+        };
         'options.enum.addVariant': string;
         'options.enum.entriesLabel': string;
         'options.enum.keyAria': string;
@@ -256,11 +875,21 @@ declare module '@bemedev/i18n' {
         'options.enum.removeVariantAria': string;
         'options.enum.valueAria': string;
         'options.enum.valuePlaceholder': string;
-        'options.list': { 'type': string; 'style': string; 'localeMatcher': string };
+        'options.list': { type: string; style: string; localeMatcher: string };
         'options.list.localeMatcher': string;
         'options.list.style': string;
         'options.list.type': string;
-        'options.number': { 'style': string; 'currency': string; 'currencyDisplay': string; 'unit': string; 'notation': string; 'minFraction': string; 'maxFraction': string; 'autoPlaceholder': string; 'useGrouping': string };
+        'options.number': {
+          style: string;
+          currency: string;
+          currencyDisplay: string;
+          unit: string;
+          notation: string;
+          minFraction: string;
+          maxFraction: string;
+          autoPlaceholder: string;
+          useGrouping: string;
+        };
         'options.number.autoPlaceholder': string;
         'options.number.currency': string;
         'options.number.currencyDisplay': string;
@@ -273,7 +902,16 @@ declare module '@bemedev/i18n' {
         'options.paramName': string;
         'options.paramType': string;
         'options.pickTypeHint': string;
-        'options.plural': { 'ruleType': string; 'cardinal': string; 'ordinal': string; 'otherRequired': string; 'optionalPlaceholder': string; 'useFormatter': string; 'formatterNotation': string; 'formatterGrouping': string };
+        'options.plural': {
+          ruleType: string;
+          cardinal: string;
+          ordinal: string;
+          otherRequired: string;
+          optionalPlaceholder: string;
+          useFormatter: string;
+          formatterNotation: string;
+          formatterGrouping: string;
+        };
         'options.plural.cardinal': string;
         'options.plural.formatterGrouping': string;
         'options.plural.formatterNotation': string;
@@ -288,15 +926,35 @@ declare module '@bemedev/i18n' {
         'options.sampleValue': string;
         'options.selectPartPrompt': string;
         'options.title': string;
-        'output': { 'title': string; 'tabLive': string; 'tabCode': string; 'invalidKeyBadge': string; 'runtimeError': string };
+        output: {
+          title: string;
+          tabLive: string;
+          tabCode: string;
+          invalidKeyBadge: string;
+          runtimeError: string;
+        };
         'output.invalidKeyBadge': string;
         'output.runtimeError': string;
         'output.tabCode': string;
         'output.tabLive': string;
         'output.title': string;
-        'subtitle': string;
-        'title': string;
-        'toolbar': { 'ariaLabel': string; 'baseLangLabel': string; 'baseLangAria': string; 'slice': string; 'select': string; 'translate': string; 'howItWorks': string; 'undo': string; 'redo': string; 'modeEdit': string; 'modeSlice': string; 'modeSelect': string; 'modeTranslate': string };
+        subtitle: string;
+        title: string;
+        toolbar: {
+          ariaLabel: string;
+          baseLangLabel: string;
+          baseLangAria: string;
+          slice: string;
+          select: string;
+          translate: string;
+          howItWorks: string;
+          undo: string;
+          redo: string;
+          modeEdit: string;
+          modeSlice: string;
+          modeSelect: string;
+          modeTranslate: string;
+        };
         'toolbar.ariaLabel': string;
         'toolbar.baseLangAria': string;
         'toolbar.baseLangLabel': string;
@@ -310,7 +968,22 @@ declare module '@bemedev/i18n' {
         'toolbar.slice': string;
         'toolbar.translate': string;
         'toolbar.undo': string;
-        'translate': { 'emptyHint': string; 'baseBadge': string; 'readOnlyBaseHint': string; 'addLang': string; 'addLangPlaceholder': string; 'addLangAria': string; 'addLangSubmit': string; 'invalidLang': string; 'duplicateLang': string; 'partInputPlaceholder': string; 'partInputAria': string; 'fallbackTag': string; 'insertTokenHint': string; 'selectKeyAria': string };
+        translate: {
+          emptyHint: string;
+          baseBadge: string;
+          readOnlyBaseHint: string;
+          addLang: string;
+          addLangPlaceholder: string;
+          addLangAria: string;
+          addLangSubmit: string;
+          invalidLang: string;
+          duplicateLang: string;
+          partInputPlaceholder: string;
+          partInputAria: string;
+          fallbackTag: string;
+          insertTokenHint: string;
+          selectKeyAria: string;
+        };
         'translate.addLang': string;
         'translate.addLangAria': string;
         'translate.addLangPlaceholder': string;
@@ -325,7 +998,16 @@ declare module '@bemedev/i18n' {
         'translate.partInputPlaceholder': string;
         'translate.readOnlyBaseHint': string;
         'translate.selectKeyAria': string;
-        'validation': { 'empty': string; 'array': string; 'numeric': string; 'format': string; 'duplicate': string; 'conflict': string; 'pluralOtherMissing': string; 'invalidParamName': string };
+        validation: {
+          empty: string;
+          array: string;
+          numeric: string;
+          format: string;
+          duplicate: string;
+          conflict: string;
+          pluralOtherMissing: string;
+          invalidParamName: string;
+        };
         'validation.array': string;
         'validation.conflict': string;
         'validation.duplicate': string;
@@ -334,42 +1016,250 @@ declare module '@bemedev/i18n' {
         'validation.invalidParamName': string;
         'validation.numeric': string;
         'validation.pluralOtherMissing': string;
-        'videoCloseAria': string;
-        'videoSubtitle': string;
-        'videoTitle': string;
+        videoCloseAria: string;
+        videoSubtitle: string;
+        videoTitle: string;
       };
-      translation: Partial<{ 'kicker': _I18nMessage; 'title': _I18nMessage; 'subtitle': _I18nMessage; 'videoTitle': _I18nMessage; 'videoSubtitle': _I18nMessage; 'videoCloseAria': _I18nMessage; 'fallbackTitle': _I18nMessage; 'fallbackSubtitle': _I18nMessage; 'codeTitle': _I18nMessage; 'lazyMode': _I18nMessage; 'directMode': _I18nMessage; 'toolbar': Partial<{ 'ariaLabel': _I18nMessage; 'baseLangLabel': _I18nMessage; 'baseLangAria': _I18nMessage; 'slice': _I18nMessage; 'select': _I18nMessage; 'translate': _I18nMessage; 'howItWorks': _I18nMessage; 'undo': _I18nMessage; 'redo': _I18nMessage; 'modeEdit': _I18nMessage; 'modeSlice': _I18nMessage; 'modeSelect': _I18nMessage; 'modeTranslate': _I18nMessage }>; 'editor': Partial<{ 'textLabel': _I18nMessage; 'placeholder': _I18nMessage; 'emptySliceHint': _I18nMessage; 'emptySelectHint': _I18nMessage; 'sliceHint': _I18nMessage; 'selectHint': _I18nMessage; 'placeHint': _I18nMessage; 'cancelPlace': _I18nMessage; 'closeOptionsAria': _I18nMessage; 'unsliceAria': _I18nMessage; 'sliceSpaceAria': _I18nMessage; 'selectPartAria': _I18nMessage; 'insertHereAria': _I18nMessage; 'replaceWordAria': _I18nMessage; 'keyLabel': _I18nMessage; 'keyPlaceholder': _I18nMessage; 'announcements': Partial<{ 'sliced': _I18nMessage; 'merged': _I18nMessage; 'placed': _I18nMessage; 'langAdded': _I18nMessage }> }>; 'translate': Partial<{ 'emptyHint': _I18nMessage; 'baseBadge': _I18nMessage; 'readOnlyBaseHint': _I18nMessage; 'addLang': _I18nMessage; 'addLangPlaceholder': _I18nMessage; 'addLangAria': _I18nMessage; 'addLangSubmit': _I18nMessage; 'invalidLang': _I18nMessage; 'duplicateLang': _I18nMessage; 'partInputPlaceholder': _I18nMessage; 'partInputAria': _I18nMessage; 'fallbackTag': _I18nMessage; 'insertTokenHint': _I18nMessage; 'selectKeyAria': _I18nMessage }>; 'validation': Partial<{ 'empty': _I18nMessage; 'array': _I18nMessage; 'numeric': _I18nMessage; 'format': _I18nMessage; 'duplicate': _I18nMessage; 'conflict': _I18nMessage; 'pluralOtherMissing': _I18nMessage; 'invalidParamName': _I18nMessage }>; 'kinds': Partial<{ 'plain': _I18nMessage; 'number': _I18nMessage; 'plural': _I18nMessage; 'date': _I18nMessage; 'list': _I18nMessage; 'enum': _I18nMessage }>; 'options': Partial<{ 'title': _I18nMessage; 'selectPartPrompt': _I18nMessage; 'pickTypeHint': _I18nMessage; 'paramName': _I18nMessage; 'paramType': _I18nMessage; 'sampleValue': _I18nMessage; 'removeParam': _I18nMessage; 'removeParamAria': _I18nMessage; 'previewTitle': _I18nMessage; 'number': Partial<{ 'style': _I18nMessage; 'currency': _I18nMessage; 'currencyDisplay': _I18nMessage; 'unit': _I18nMessage; 'notation': _I18nMessage; 'minFraction': _I18nMessage; 'maxFraction': _I18nMessage; 'autoPlaceholder': _I18nMessage; 'useGrouping': _I18nMessage }>; 'plural': Partial<{ 'ruleType': _I18nMessage; 'cardinal': _I18nMessage; 'ordinal': _I18nMessage; 'otherRequired': _I18nMessage; 'optionalPlaceholder': _I18nMessage; 'useFormatter': _I18nMessage; 'formatterNotation': _I18nMessage; 'formatterGrouping': _I18nMessage }>; 'date': Partial<{ 'mode': _I18nMessage; 'presetMode': _I18nMessage; 'partsMode': _I18nMessage; 'dateStyle': _I18nMessage; 'timeStyle': _I18nMessage; 'weekday': _I18nMessage; 'year': _I18nMessage; 'month': _I18nMessage; 'day': _I18nMessage; 'hour': _I18nMessage; 'minute': _I18nMessage; 'hour12': _I18nMessage; 'none': _I18nMessage; 'auto': _I18nMessage; 'yes': _I18nMessage; 'no': _I18nMessage }>; 'list': Partial<{ 'type': _I18nMessage; 'style': _I18nMessage; 'localeMatcher': _I18nMessage }>; 'enum': Partial<{ 'entriesLabel': _I18nMessage; 'keyAria': _I18nMessage; 'valueAria': _I18nMessage; 'keyPlaceholder': _I18nMessage; 'valuePlaceholder': _I18nMessage; 'addVariant': _I18nMessage; 'removeVariantAria': _I18nMessage }> }>; 'output': Partial<{ 'title': _I18nMessage; 'tabLive': _I18nMessage; 'tabCode': _I18nMessage; 'invalidKeyBadge': _I18nMessage; 'runtimeError': _I18nMessage }> }>;
+      translation: Partial<{
+        kicker: _I18nMessage;
+        title: _I18nMessage;
+        subtitle: _I18nMessage;
+        videoTitle: _I18nMessage;
+        videoSubtitle: _I18nMessage;
+        videoCloseAria: _I18nMessage;
+        fallbackTitle: _I18nMessage;
+        fallbackSubtitle: _I18nMessage;
+        codeTitle: _I18nMessage;
+        lazyMode: _I18nMessage;
+        directMode: _I18nMessage;
+        toolbar: Partial<{
+          ariaLabel: _I18nMessage;
+          baseLangLabel: _I18nMessage;
+          baseLangAria: _I18nMessage;
+          slice: _I18nMessage;
+          select: _I18nMessage;
+          translate: _I18nMessage;
+          howItWorks: _I18nMessage;
+          undo: _I18nMessage;
+          redo: _I18nMessage;
+          modeEdit: _I18nMessage;
+          modeSlice: _I18nMessage;
+          modeSelect: _I18nMessage;
+          modeTranslate: _I18nMessage;
+        }>;
+        editor: Partial<{
+          textLabel: _I18nMessage;
+          placeholder: _I18nMessage;
+          emptySliceHint: _I18nMessage;
+          emptySelectHint: _I18nMessage;
+          sliceHint: _I18nMessage;
+          selectHint: _I18nMessage;
+          placeHint: _I18nMessage;
+          cancelPlace: _I18nMessage;
+          closeOptionsAria: _I18nMessage;
+          unsliceAria: _I18nMessage;
+          sliceSpaceAria: _I18nMessage;
+          selectPartAria: _I18nMessage;
+          insertHereAria: _I18nMessage;
+          replaceWordAria: _I18nMessage;
+          keyLabel: _I18nMessage;
+          keyPlaceholder: _I18nMessage;
+          announcements: Partial<{
+            sliced: _I18nMessage;
+            merged: _I18nMessage;
+            placed: _I18nMessage;
+            langAdded: _I18nMessage;
+          }>;
+        }>;
+        translate: Partial<{
+          emptyHint: _I18nMessage;
+          baseBadge: _I18nMessage;
+          readOnlyBaseHint: _I18nMessage;
+          addLang: _I18nMessage;
+          addLangPlaceholder: _I18nMessage;
+          addLangAria: _I18nMessage;
+          addLangSubmit: _I18nMessage;
+          invalidLang: _I18nMessage;
+          duplicateLang: _I18nMessage;
+          partInputPlaceholder: _I18nMessage;
+          partInputAria: _I18nMessage;
+          fallbackTag: _I18nMessage;
+          insertTokenHint: _I18nMessage;
+          selectKeyAria: _I18nMessage;
+        }>;
+        validation: Partial<{
+          empty: _I18nMessage;
+          array: _I18nMessage;
+          numeric: _I18nMessage;
+          format: _I18nMessage;
+          duplicate: _I18nMessage;
+          conflict: _I18nMessage;
+          pluralOtherMissing: _I18nMessage;
+          invalidParamName: _I18nMessage;
+        }>;
+        kinds: Partial<{
+          plain: _I18nMessage;
+          number: _I18nMessage;
+          plural: _I18nMessage;
+          date: _I18nMessage;
+          list: _I18nMessage;
+          enum: _I18nMessage;
+        }>;
+        options: Partial<{
+          title: _I18nMessage;
+          selectPartPrompt: _I18nMessage;
+          pickTypeHint: _I18nMessage;
+          paramName: _I18nMessage;
+          paramType: _I18nMessage;
+          sampleValue: _I18nMessage;
+          removeParam: _I18nMessage;
+          removeParamAria: _I18nMessage;
+          previewTitle: _I18nMessage;
+          number: Partial<{
+            style: _I18nMessage;
+            currency: _I18nMessage;
+            currencyDisplay: _I18nMessage;
+            unit: _I18nMessage;
+            notation: _I18nMessage;
+            minFraction: _I18nMessage;
+            maxFraction: _I18nMessage;
+            autoPlaceholder: _I18nMessage;
+            useGrouping: _I18nMessage;
+          }>;
+          plural: Partial<{
+            ruleType: _I18nMessage;
+            cardinal: _I18nMessage;
+            ordinal: _I18nMessage;
+            otherRequired: _I18nMessage;
+            optionalPlaceholder: _I18nMessage;
+            useFormatter: _I18nMessage;
+            formatterNotation: _I18nMessage;
+            formatterGrouping: _I18nMessage;
+          }>;
+          date: Partial<{
+            mode: _I18nMessage;
+            presetMode: _I18nMessage;
+            partsMode: _I18nMessage;
+            dateStyle: _I18nMessage;
+            timeStyle: _I18nMessage;
+            weekday: _I18nMessage;
+            year: _I18nMessage;
+            month: _I18nMessage;
+            day: _I18nMessage;
+            hour: _I18nMessage;
+            minute: _I18nMessage;
+            hour12: _I18nMessage;
+            none: _I18nMessage;
+            auto: _I18nMessage;
+            yes: _I18nMessage;
+            no: _I18nMessage;
+          }>;
+          list: Partial<{
+            type: _I18nMessage;
+            style: _I18nMessage;
+            localeMatcher: _I18nMessage;
+          }>;
+          enum: Partial<{
+            entriesLabel: _I18nMessage;
+            keyAria: _I18nMessage;
+            valueAria: _I18nMessage;
+            keyPlaceholder: _I18nMessage;
+            valuePlaceholder: _I18nMessage;
+            addVariant: _I18nMessage;
+            removeVariantAria: _I18nMessage;
+          }>;
+        }>;
+        output: Partial<{
+          title: _I18nMessage;
+          tabLive: _I18nMessage;
+          tabCode: _I18nMessage;
+          invalidKeyBadge: _I18nMessage;
+          runtimeError: _I18nMessage;
+        }>;
+      }>;
     };
 
-    'shared': {
-      paths: 'code' | 'code.copied' | 'code.copy' | 'footer' | 'footer.cli' | 'footer.copyrightLead' | 'footer.copyrightTail' | 'footer.createdBy' | 'footer.playground' | 'footer.repository' | 'header' | 'header.nav' | 'header.nav.home' | 'header.nav.playground' | 'header.navAria' | 'header.repository' | 'header.tagline' | 'install' | 'install.packageManager' | 'language' | 'language.label' | 'skipLink';
+    shared: {
+      paths:
+        | 'code'
+        | 'code.copied'
+        | 'code.copy'
+        | 'footer'
+        | 'footer.cli'
+        | 'footer.copyrightLead'
+        | 'footer.copyrightTail'
+        | 'footer.createdBy'
+        | 'footer.playground'
+        | 'footer.repository'
+        | 'header'
+        | 'header.nav'
+        | 'header.nav.home'
+        | 'header.nav.playground'
+        | 'header.navAria'
+        | 'header.repository'
+        | 'header.tagline'
+        | 'install'
+        | 'install.packageManager'
+        | 'language'
+        | 'language.label'
+        | 'skipLink';
       params: {};
       values: {
-        'code': { 'copy': string; 'copied': string };
+        code: { copy: string; copied: string };
         'code.copied': string;
         'code.copy': string;
-        'footer': { 'copyrightLead': string; 'copyrightTail': string; 'playground': string; 'cli': string; 'repository': string; 'createdBy': string };
+        footer: {
+          copyrightLead: string;
+          copyrightTail: string;
+          playground: string;
+          cli: string;
+          repository: string;
+          createdBy: string;
+        };
         'footer.cli': string;
         'footer.copyrightLead': string;
         'footer.copyrightTail': string;
         'footer.createdBy': string;
         'footer.playground': string;
         'footer.repository': string;
-        'header': { 'navAria': string; 'tagline': string; 'nav': { 'home': string; 'playground': string }; 'repository': string };
-        'header.nav': { 'home': string; 'playground': string };
+        header: {
+          navAria: string;
+          tagline: string;
+          nav: { home: string; playground: string };
+          repository: string;
+        };
+        'header.nav': { home: string; playground: string };
         'header.nav.home': string;
         'header.nav.playground': string;
         'header.navAria': string;
         'header.repository': string;
         'header.tagline': string;
-        'install': { 'packageManager': string };
+        install: { packageManager: string };
         'install.packageManager': string;
-        'language': { 'label': string };
+        language: { label: string };
         'language.label': string;
-        'skipLink': string;
+        skipLink: string;
       };
-      translation: Partial<{ 'header': Partial<{ 'navAria': _I18nMessage; 'tagline': _I18nMessage; 'nav': Partial<{ 'home': _I18nMessage; 'playground': _I18nMessage }>; 'repository': _I18nMessage }>; 'footer': Partial<{ 'copyrightLead': _I18nMessage; 'copyrightTail': _I18nMessage; 'playground': _I18nMessage; 'cli': _I18nMessage; 'repository': _I18nMessage; 'createdBy': _I18nMessage }>; 'language': Partial<{ 'label': _I18nMessage }>; 'install': Partial<{ 'packageManager': _I18nMessage }>; 'code': Partial<{ 'copy': _I18nMessage; 'copied': _I18nMessage }>; 'skipLink': _I18nMessage }>;
+      translation: Partial<{
+        header: Partial<{
+          navAria: _I18nMessage;
+          tagline: _I18nMessage;
+          nav: Partial<{ home: _I18nMessage; playground: _I18nMessage }>;
+          repository: _I18nMessage;
+        }>;
+        footer: Partial<{
+          copyrightLead: _I18nMessage;
+          copyrightTail: _I18nMessage;
+          playground: _I18nMessage;
+          cli: _I18nMessage;
+          repository: _I18nMessage;
+          createdBy: _I18nMessage;
+        }>;
+        language: Partial<{ label: _I18nMessage }>;
+        install: Partial<{ packageManager: _I18nMessage }>;
+        code: Partial<{ copy: _I18nMessage; copied: _I18nMessage }>;
+        skipLink: _I18nMessage;
+      }>;
     };
-
   }
 }

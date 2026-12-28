@@ -1,10 +1,11 @@
-import { Play, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 
 import { translate } from '#/i18n/playground.i18n';
 import type { Locale } from '#/ui/locale';
 
-const VIDEO_EMBED_URL = 'https://www.youtube.com/embed/Cb8qFSXvZ-8';
+const VIDEO_EMBED_URL =
+  'https://www.youtube.com/embed/Cb8qFSXvZ-8?autoplay=1&mute=1&playsinline=1';
 const FRAME_SHADOW_PADDING = 8;
 const ENTER_DURATION = 280;
 const EXIT_DURATION = 150;
@@ -143,10 +144,14 @@ export function HowItWorksVideo({ locale }: HowItWorksVideoProps) {
         aria-label='Youtube explanation'
         className='bg-mono-bg text-mono-dim hover:text-mono-fg inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-sm border-2 border-red-400/50 px-3 py-1 font-mono text-xs font-semibold transition-colors hover:border-red-400/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400 pointer-coarse:min-h-10'
       >
-        <Play
+        <svg
           aria-hidden='true'
-          className='size-4 stroke-3 font-bold text-red-400'
-        />
+          viewBox='0 0 24 24'
+          fill='currentColor'
+          className='size-5 text-red-400'
+        >
+          <path d='M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM8.71 17V7L17.49 12l-8.78 5z' />
+        </svg>
         <span>{translate('toolbar.howItWorks').to(locale)}</span>
       </button>
 
@@ -196,9 +201,9 @@ export function HowItWorksVideo({ locale }: HowItWorksVideoProps) {
               onClick={requestClose}
               aria-label={translate('videoCloseAria').to(locale)}
               title={translate('videoCloseAria').to(locale)}
-              className='border-mono-line bg-mono-ink/80 text-mono-fg hover:border-mono-strawberry-light hover:text-mono-strawberry-light focus-visible:outline-mono-strawberry-light absolute top-2 right-2 inline-flex size-8 cursor-pointer items-center justify-center rounded-sm border backdrop-blur-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2'
+              className='border-mono-line bg-mono-ink/80 text-mono-fg hover:border-mono-strawberry-light hover:text-mono-strawberry-light focus-visible:outline-mono-strawberry-light absolute top-2 right-2 inline-flex size-4 cursor-pointer items-center justify-center rounded-sm border backdrop-blur-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2'
             >
-              <X aria-hidden='true' className='h-4 w-4' />
+              <X aria-hidden='true' className='size-3' />
             </button>
           </div>
         </div>

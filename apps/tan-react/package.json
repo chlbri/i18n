@@ -33,6 +33,7 @@
   "devDependencies": {
     "@bemedev/app-cli": "^4.5.1",
     "@bemedev/i18n-cli": "workspace:^",
+    "@playwright/test": "1.66.1",
     "@tailwindcss/vite": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
