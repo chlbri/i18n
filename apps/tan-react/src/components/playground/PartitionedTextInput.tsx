@@ -24,6 +24,7 @@ import {
   parsePlaceholders,
   tokenizeForSlicing,
 } from './engine';
+import { HowItWorksVideo } from './HowItWorksVideo';
 import { ParamOptionsMenu } from './ParamOptionsEditor';
 import type { MachineNotice } from './textInput.machine';
 import type { TextInputService } from './textInput.service';
@@ -460,6 +461,7 @@ export function PartitionedTextInput({
         </div>
 
         <div className='flex items-center gap-2'>
+          <HowItWorksVideo locale={locale} />
           {/* Machine-owned History Rewind / Forward */}
           <div className='flex items-center gap-1'>
             <button

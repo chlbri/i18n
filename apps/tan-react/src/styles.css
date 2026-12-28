@@ -370,3 +370,61 @@
     stroke-dashoffset: 0;
   }
 }
+
+/* Fullscreen top-layer shell for the "How it's work" video dialog. */
+.video-dialog {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.video-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.video-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(25 26 21 / 0.55);
+  backdrop-filter: blur(12px);
+  animation: video-backdrop-in 280ms ease-out both;
+}
+
+.video-dialog[data-closing]::backdrop {
+  animation: video-backdrop-out 150ms ease-in both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-dialog::backdrop,
+  .video-dialog[data-closing]::backdrop {
+    animation: none;
+  }
+}
+
+@keyframes video-backdrop-in {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(12px);
+  }
+}
+
+@keyframes video-backdrop-out {
+  from {
+    opacity: 1;
+    backdrop-filter: blur(12px);
+  }
+  to {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+}

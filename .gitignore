@@ -4,6 +4,9 @@
 #For Libraries
 lib
 
+#my files
+/.files
+
 #
 ### Node ###
 # Logs

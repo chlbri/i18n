@@ -7,6 +7,10 @@ export const playgroundMachine = create(
     title: '@bemedev/i18n Live Playground',
     subtitle:
       'Type your own text, slice it on spaces into named parts, attach ParseOptionType options with the cursor, and translate each part across languages.',
+    videoTitle: 'How to use the TextInput',
+    videoSubtitle:
+      'A short walkthrough showing how to compose, slice and translate text with the interactive TextInput.',
+    videoCloseAria: 'Close video',
     fallbackTitle: 'Recursive Container Resolution',
     fallbackSubtitle:
       'Translating the nested "account" object with relative args preserves number & boolean leaves and inherits missing keys.',
@@ -20,6 +24,7 @@ export const playgroundMachine = create(
       slice: 'Slice',
       select: 'Select',
       translate: 'Translate',
+      howItWorks: "How it's work ?",
       undo: 'Rewind (Ctrl/Cmd+Z)',
       redo: 'Forward (Ctrl/Cmd+Shift+Z)',
       modeEdit: 'Edit',
@@ -174,6 +179,10 @@ export const playgroundMachine = create(
     title: 'Bac à sable @bemedev/i18n',
     subtitle:
       'Saisissez votre propre texte, découpez-le aux espaces en parties nommées, placez des options ParseOptionType au curseur et traduisez chaque partie par langue.',
+    videoTitle: 'Comment utiliser le TextInput',
+    videoSubtitle:
+      'Une courte démonstration montrant comment composer, découper et traduire du texte avec le TextInput interactif.',
+    videoCloseAria: 'Fermer la vidéo',
     fallbackTitle: 'Résolution récursive de conteneur',
     fallbackSubtitle:
       'Traduire l’objet imbriqué « account » avec des arguments relatifs préserve les feuilles number/boolean et hérite des clés manquantes.',
@@ -187,6 +196,7 @@ export const playgroundMachine = create(
       slice: 'Découper',
       select: 'Sélection',
       translate: 'Traduire',
+      howItWorks: 'Comment ça marche ?',
       undo: 'Annuler (Ctrl/Cmd+Z)',
       redo: 'Rétablir (Ctrl/Cmd+Maj+Z)',
       modeEdit: 'Édition',
@@ -350,6 +360,10 @@ export const playgroundMachine = create(
     title: 'Laboratorio en vivo de @bemedev/i18n',
     subtitle:
       'Escribe tu propio texto, divídelo en los espacios en partes nombradas, coloca opciones ParseOptionType con el cursor y traduce cada parte por idioma.',
+    videoTitle: 'Cómo usar el TextInput',
+    videoSubtitle:
+      'Un breve recorrido que muestra cómo componer, dividir y traducir texto con el TextInput interactivo.',
+    videoCloseAria: 'Cerrar el video',
     fallbackTitle: 'Resolución recursiva de contenedor',
     fallbackSubtitle:
       'Traducir el objeto anidado "account" con argumentos relativos conserva hojas number/boolean y hereda claves faltantes.',
@@ -363,6 +377,7 @@ export const playgroundMachine = create(
       slice: 'Dividir',
       select: 'Seleccionar',
       translate: 'Traducir',
+      howItWorks: 'Cómo funciona ?',
       undo: 'Deshacer (Ctrl/Cmd+Z)',
       redo: 'Rehacer (Ctrl/Cmd+Mayús+Z)',
       modeEdit: 'Edición',
