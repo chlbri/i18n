@@ -54,6 +54,40 @@ export default defineConfig({
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
     exclude: [...defaultExclude, '**/e2e/**'],
   },
+  run: {
+    tasks: {
+      pretest: {
+        command: [
+          'vp exec i18n-cli generate --cwd src',
+          'app-cli generate --cwd src',
+          'vp build',
+          'tsc --noEmit',
+        ],
+        dependsOn: ['@bemedev/i18n#pretest', '@bemedev/i18n-cli#pretest'],
+        cache: {
+          input: [
+            'src/**',
+            '!src/i18n.gen.ts',
+            '!src/app.gen.ts',
+            '!src/routeTree.gen.ts',
+            'public/**',
+            'package.json',
+            'tsconfig.json',
+            'vite.config.ts',
+            { pattern: 'pnpm-lock.yaml', base: 'workspace' },
+            { pattern: 'packages/i18n/lib/**', base: 'workspace' },
+            { pattern: 'packages/cli/lib/**', base: 'workspace' },
+          ],
+          output: [
+            '.output/**',
+            'src/i18n.gen.ts',
+            'src/app.gen.ts',
+            'src/routeTree.gen.ts',
+          ],
+        },
+      },
+    },
+  },
   plugins: [
     tailwindcss(),
     tanstackStart({ srcDirectory: 'src' }),
