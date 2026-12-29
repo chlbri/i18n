@@ -230,6 +230,8 @@ const getTranslationByKey = (obj: LanguageMessages, key: string): any => {
   return current;
 };
 
+const PLACEHOLDER = /\{([^{}]+)\}/g;
+
 /**
  * Replaces typed placeholders in a message with locale-aware formatted values.
  *
@@ -246,11 +248,13 @@ function performSubstitution(
   args: Record<string, any>,
   translationParams: ParamOptions,
 ) {
-  const entries = Object.entries(args);
+  return str.replace(PLACEHOLDER, (whole, token: string) => {
+    const colon = token.indexOf(':');
+    const argKey = colon === -1 ? token : token.slice(0, colon);
+    const argType = colon === -1 ? undefined : token.slice(colon + 1);
+    if (!Object.prototype.hasOwnProperty.call(args, argKey)) return whole;
 
-  return entries.reduce((result, [argKey, argValue]) => {
-    const match = result.match(`{${argKey}:?([^}]*)?}`);
-    const [replaceKey, argType] = match!;
+    const argValue = args[argKey];
 
     switch (argType) {
       case 'plural': {
@@ -259,35 +263,24 @@ function performSubstitution(
         const replacement = pluralMap![rule] ?? pluralMap!.other;
 
         const count = formatNumber(locale, argValue, pluralMap?.formatter);
-        return result.replace(replaceKey, replacement.replace(`{?}`, count));
+        return replacement.replace('{?}', () => count);
       }
       case 'enum': {
-        const replacement = translationParams.enum![argKey][argValue];
-
-        return result.replace(replaceKey, replacement);
+        return translationParams.enum![argKey][argValue];
       }
       case 'number': {
-        return result.replace(
-          replaceKey,
-          formatNumber(locale, argValue, translationParams.number?.[argKey]),
-        );
+        return formatNumber(locale, argValue, translationParams.number?.[argKey]);
       }
       case 'list': {
-        return result.replace(
-          replaceKey,
-          formatList(locale, argValue, translationParams.list?.[argKey]),
-        );
+        return formatList(locale, argValue, translationParams.list?.[argKey]);
       }
       case 'date': {
-        return result.replace(
-          replaceKey,
-          formatDate(locale, argValue, translationParams.date?.[argKey]),
-        );
+        return formatDate(locale, argValue, translationParams.date?.[argKey]);
       }
       default:
-        return result.replace(replaceKey, String(argValue));
+        return String(argValue);
     }
-  }, str);
+  });
 }
 
 /**

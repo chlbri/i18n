@@ -210,7 +210,9 @@ type __Translations<R> =
               ? number
               : R extends boolean
                 ? boolean
-                : string;
+                : R extends string
+                  ? ExtractParamString<R>
+                  : string;
 
 /**
  * Partial locale shape derived from a config tree.
@@ -247,7 +249,9 @@ type _RequiredTranslations<R> =
             ? number
             : R extends boolean
               ? boolean
-              : string;
+              : R extends string
+                ? ExtractParamString<R>
+                : string;
 
 /**
  * Fully populated translation tree derived from a config.
