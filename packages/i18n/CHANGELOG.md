@@ -6,6 +6,35 @@
 <details>
 <summary>
 
+## **[1.4.0-beta] - 29/12/2026** => _13:09_
+
+</summary>
+
+- **Features**:
+  - Add a `strict` variant to `provideTranslation` that requires a complete
+    translation of the root configuration and keeps a fully required translation
+    shape for later additions.
+  - Add the `expandFn` helper, which copies extension members with `defineProperty`
+    so read-only function properties such as `length` and `name` can be replaced, and
+    exposes a `typed` variant with a strict argument tuple.
+- **Fixes**:
+  - Replace placeholders in a single regex pass so repeated keys, shared-prefix
+    arguments and literal dollar sequences are preserved, and missing placeholders no
+    longer throw.
+  - Require translated messages to retain their base placeholders at the type level.
+  - Handle empty tuples in required translations.
+- **Docs**:
+  - Add comprehensive JSDoc across the bemedev type utilities, the `expandFn` helper
+    and the placeholder constant.
+- <u>Test coverage **_100%_**</u>
+
+</details>
+
+<br/>
+
+<details>
+<summary>
+
 ## **[1.3.0] - 25/12/2026** => _12:12_
 
 </summary>

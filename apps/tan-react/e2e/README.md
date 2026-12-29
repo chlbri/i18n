@@ -12,7 +12,8 @@ pnpm run tan-react:e2e
 # Or from apps/tan-react
 pnpm e2e             # headless
 pnpm e2e:ui          # Playwright UI mode
-pnpm e2e:headed      # visible browser
+pnpm e2e:headed    # visible browser
+pnpm e2e:slow      # human-paced playback (slowMo, typing) for videos
 pnpm e2e:report      # open the HTML report
 ```
 
@@ -24,9 +25,13 @@ developer server on port `3000` or `3001`.
 
 - **Screenshots (documentation walkthrough):** `../../.files/videos/screenshots/` —
   named, numbered PNGs for each step.
-- **Traces, videos and failure screenshots:** `apps/tan-react/test-results/`. Every
-  test records a trace (`trace: 'on'`) plus a post-test screenshot
-  (`screenshot: 'on'`). Open any trace with:
+- **Traces and videos:** `apps/tan-react/test-results/`. Every test records a trace
+  (`trace: 'on'`) plus a 1440×1100 video (manually screencast-recorded per test and
+  attached). The slow/headed runs reuse the same browser context and page across
+  tests (`reuseContext: true`) so the navigator stays open; `pnpm e2e:slow` and
+  `pnpm e2e:headed` also draw the pointer/highlight overlay. Automatic screenshots
+  are disabled (`screenshot: 'off'`); the documentation walkthrough PNGs above are
+  captured explicitly by the tests. Open any trace with:
 
   ```sh
   pnpm -C apps/tan-react exec playwright show-trace test-results/<test>/trace.zip

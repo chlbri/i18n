@@ -1,6 +1,10 @@
 import { expect, test } from '@playwright/test';
 
 import {
+  CURSOR_ACTIONS,
+  SHOW_CURSOR,
+  SLOW_MO,
+  VIDEO,
   fillSource,
   openPlayground,
   outputPanel,
@@ -9,8 +13,25 @@ import {
   shot,
   sliceIntoThreeParts,
   toggleMode,
+  typeInto,
   workbench,
 } from './helpers';
+
+test.use({ reuseContext: true, video: 'off', launchOptions: { slowMo: SLOW_MO } });
+
+test.beforeEach(async ({ page }, testInfo) => {
+  await page.screencast.start({ path: testInfo.outputPath('video.webm'), ...VIDEO });
+  if (SHOW_CURSOR) await page.screencast.showActions(CURSOR_ACTIONS);
+});
+
+test.afterEach(async ({ page }, testInfo) => {
+  await page.screencast.stop();
+  if (SHOW_CURSOR) await page.screencast.hideActions();
+  await testInfo.attach('video', {
+    path: testInfo.outputPath('video.webm'),
+    contentType: 'video/webm',
+  });
+});
 
 test.describe('PlaygroundWorkbench', () => {
   test('01 - edit mode, base language dropdown and empty mode states', async ({
@@ -228,51 +249,51 @@ test.describe('PlaygroundWorkbench', () => {
     await expect(keyInput).toHaveValue('part_1');
     await shot(page, '13-select-mode-part-selected.png');
 
-    await keyInput.fill('greeting');
+    await typeInto(keyInput, 'greeting');
     await expect(keyInput).toHaveValue('greeting');
     await expect(editor).toContainText('greeting');
     await shot(page, '14-key-renamed-greeting.png');
 
-    await keyInput.fill('bad key');
+    await typeInto(keyInput, 'bad key');
     await expect(
       page.getByText('Use flat or dotted string keys like "part_1" or "data.id".'),
     ).toBeVisible();
     await expect(keyInput).toHaveAttribute('aria-invalid', 'true');
     await shot(page, '15-key-validation-error.png');
 
-    await keyInput.fill('');
+    await typeInto(keyInput, '');
     await expect(page.getByText('Key is required.')).toBeVisible();
-    await keyInput.fill('items[0]');
+    await typeInto(keyInput, 'items[0]');
     await expect(
       page.getByText(
         'Array indices like [0] are not allowed — use string keys only.',
       ),
     ).toBeVisible();
-    await keyInput.fill('123');
+    await typeInto(keyInput, '123');
     await expect(
       page.getByText(
         'Pure numeric segments are not allowed — use string keys only.',
       ),
     ).toBeVisible();
 
-    await keyInput.fill('greeting');
+    await typeInto(keyInput, 'greeting');
     await selectPart(page, 'part_2');
-    await page.getByLabel('Key').fill('greeting');
+    await typeInto(page.getByLabel('Key'), 'greeting');
     await expect(page.getByText('Duplicate key "greeting".')).toBeVisible();
     await shot(page, '16-duplicate-key-error.png');
 
-    await page.getByLabel('Key').fill('greeting.detail');
+    await typeInto(page.getByLabel('Key'), 'greeting.detail');
     await expect(
       page.getByText('Conflicts with nested key "greeting".'),
     ).toBeVisible();
-    await page.getByLabel('Key').fill('messages');
+    await typeInto(page.getByLabel('Key'), 'messages');
     await expect(page.getByText('Duplicate key "greeting".')).toHaveCount(0);
     await expect(
       page.getByText('Conflicts with nested key "greeting".'),
     ).toHaveCount(0);
 
     await selectPart(page, 'part_3');
-    await page.getByLabel('Key').fill('invoice');
+    await typeInto(page.getByLabel('Key'), 'invoice');
     await expect(page.getByLabel('Key')).toHaveValue('invoice');
   });
 
@@ -296,17 +317,17 @@ test.describe('PlaygroundWorkbench', () => {
     await expect(dialog.getByLabel('Test value')).toHaveValue('Tanjiro');
     await shot(page, '17-plain-param-options.png');
 
-    await dialog.getByLabel('Test value').fill('Zenitsu');
+    await typeInto(dialog.getByLabel('Test value'), 'Zenitsu');
     await expect(output).toContainText('Hello Zenitsu');
 
-    await dialog.getByLabel('Param name').fill('1bad');
+    await typeInto(dialog.getByLabel('Param name'), '1bad');
     await dialog.getByLabel('Param name').press('Enter');
     await expect(
       dialog.getByText('Use letters, digits, _ or - (start with a letter).'),
     ).toBeVisible();
     await shot(page, '18-param-rename-invalid.png');
 
-    await dialog.getByLabel('Param name').fill('person');
+    await typeInto(dialog.getByLabel('Param name'), 'person');
     await dialog.getByLabel('Param name').press('Enter');
     await expect(dialog).toHaveAttribute('aria-label', 'Options: person');
     await expect(editor).toContainText('{person}');
@@ -367,14 +388,14 @@ test.describe('PlaygroundWorkbench', () => {
     await expect(output).toContainText('Total $149.95');
     await shot(page, '21-number-options-menu.png');
 
-    await dialog.getByLabel('Test value').fill('2.5');
+    await typeInto(dialog.getByLabel('Test value'), '2.5');
     await dialog.getByLabel('Style').selectOption('unit');
     await dialog.getByLabel('Unit').selectOption('kilogram');
     await expect(output).toContainText('Total 2.5 kg');
     await shot(page, '22-number-configured-unit.png');
 
     await dialog.getByLabel('Style').selectOption('currency');
-    await dialog.getByLabel('Currency (ISO)').fill('eur');
+    await typeInto(dialog.getByLabel('Currency (ISO)'), 'eur');
     await dialog.getByLabel('Currency display').selectOption('code');
     await expect(output).toContainText(/Total EUR\s2\.50/);
 
@@ -411,9 +432,9 @@ test.describe('PlaygroundWorkbench', () => {
 
     const dialog = page.getByRole('dialog');
     await expect(dialog).toHaveAttribute('aria-label', 'Options: count');
-    await dialog.getByLabel('other (required)').fill('{?} messages');
-    await dialog.getByLabel('one', { exact: true }).fill('1 message');
-    await dialog.getByLabel('zero').fill('no messages');
+    await typeInto(dialog.getByLabel('other (required)'), '{?} messages');
+    await typeInto(dialog.getByLabel('one', { exact: true }), '1 message');
+    await typeInto(dialog.getByLabel('zero'), 'no messages');
     await expect(output).toContainText('You have 3 messages');
     await shot(page, '23-plural-options-menu.png');
 
@@ -435,7 +456,7 @@ test.describe('PlaygroundWorkbench', () => {
       dialog.getByRole('button', { name: 'ordinal', exact: true }),
     ).toHaveAttribute('aria-pressed', 'true');
 
-    await dialog.getByLabel('other (required)').fill('items');
+    await typeInto(dialog.getByLabel('other (required)'), 'items');
     await expect(
       dialog.getByText('Include {?} in "other" so the count is formatted.'),
     ).toBeVisible();
@@ -493,7 +514,7 @@ test.describe('PlaygroundWorkbench', () => {
 
     const dialog = page.getByRole('dialog');
     await expect(dialog).toHaveAttribute('aria-label', 'Options: items');
-    await dialog.getByLabel('Test value').fill('Tanjiro, Nezuko, Zenitsu');
+    await typeInto(dialog.getByLabel('Test value'), 'Tanjiro, Nezuko, Zenitsu');
     await expect(output).toContainText('Team Tanjiro, Nezuko, and Zenitsu');
 
     await dialog.getByLabel('List type').selectOption('disjunction');
@@ -526,8 +547,8 @@ test.describe('PlaygroundWorkbench', () => {
     const keyInputs = dialog.getByLabel('Enum variant key');
     const valueInputs = dialog.getByLabel('Enum variant display text');
     await expect(keyInputs).toHaveCount(4);
-    await keyInputs.nth(3).fill('processing');
-    await valueInputs.nth(3).fill('Being prepared');
+    await typeInto(keyInputs.nth(3), 'processing');
+    await typeInto(valueInputs.nth(3), 'Being prepared');
     await dialog.getByLabel('Test value').selectOption('processing');
     await expect(output).toContainText('Status: Being prepared');
     await shot(page, '30-enum-custom-variant.png');
@@ -584,18 +605,18 @@ test.describe('PlaygroundWorkbench', () => {
     await page.getByRole('button', { name: 'Add language', exact: true }).click();
     const langInput = page.getByLabel('Language code (BCP 47)');
     await expect(langInput).toBeVisible();
-    await langInput.fill('bad tag');
+    await typeInto(langInput, 'bad tag');
     await page.getByRole('button', { name: 'Add', exact: true }).click();
     await expect(
       page.getByText('Enter a valid BCP 47 tag like fr-FR, es-ES, or ja-JP.'),
     ).toBeVisible();
     await shot(page, '33-translate-add-language-invalid.png');
 
-    await langInput.fill('en');
+    await typeInto(langInput, 'en');
     await page.getByRole('button', { name: 'Add', exact: true }).click();
     await expect(page.getByText('This language is already added.')).toBeVisible();
 
-    await langInput.fill('fr-FR');
+    await typeInto(langInput, 'fr-FR');
     await langInput.press('Enter');
     await expect(page.getByRole('status')).toHaveText('Added language "fr-FR"');
     await expect(
@@ -636,7 +657,7 @@ test.describe('PlaygroundWorkbench', () => {
     await toggleMode(page, 'Translate');
     await page.getByRole('button', { name: 'Add language', exact: true }).click();
     const langInput = page.getByLabel('Language code (BCP 47)');
-    await langInput.fill('fr-FR');
+    await typeInto(langInput, 'fr-FR');
     await langInput.press('Enter');
     await expect(page.getByRole('status')).toHaveText('Added language "fr-FR"');
 
@@ -649,7 +670,7 @@ test.describe('PlaygroundWorkbench', () => {
 
     const translation = page.getByLabel('Translation for part_1 in fr-FR');
     await expect(translation).toHaveValue('{amount:number}');
-    await translation.fill('Montant {amount:number}');
+    await typeInto(translation, 'Montant {amount:number}');
     await expect(outputPanel(page)).toContainText(/Montant\s149,95\s\$US/);
     await expect(page.getByText('fallback', { exact: true })).toHaveCount(0);
     await shot(page, '35-translate-token-translation.png');

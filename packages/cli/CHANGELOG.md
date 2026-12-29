@@ -6,6 +6,24 @@
 <details>
 <summary>
 
+## **[1.4.0-beta] - 29/12/2026** => _13:09_
+
+</summary>
+
+- **Features**:
+  - Export the `generate` and `watch` commands, the `CUSTOM_MESSAGE` symbol and the
+    `EvalContext` type from the package root.
+- **Dependencies**:
+  - Align version with `@bemedev/i18n` 1.4.0-beta.
+- <u>Test coverage **_100%_**</u>
+
+</details>
+
+<br/>
+
+<details>
+<summary>
+
 ## **[1.3.0] - 25/12/2026** => _12:12_
 
 </summary>

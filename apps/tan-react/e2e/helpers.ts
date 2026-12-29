@@ -13,6 +13,22 @@ export const SCREENSHOT_DIR = path.resolve(
 fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
 
 export const SOURCE_TEXT = 'Hello Tanjiro You have 3 Total 149.95';
+export const SLOW_MO = process.env.E2E_SLOW ? 300 : 0;
+export const SHOW_CURSOR = Boolean(process.env.E2E_SLOW || process.env.E2E_HEADED);
+
+export const VIDEO = { size: { width: 1440, height: 1100 }, fps: 25, quality: 95 };
+
+export const CURSOR_ACTIONS = {
+  cursor: 'pointer' as const,
+  duration: 650,
+  style: {
+    point:
+      'width: 16px; height: 16px; border-radius: 50%; background: rgba(255, 70, 70, .85)',
+    highlight:
+      'outline: 2px solid rgba(80, 160, 255, .9); background: rgba(80, 160, 255, .12)',
+    title: 'display: none',
+  },
+};
 
 export function workbench(page: Page): Locator {
   return page.getByRole('toolbar').locator('../..');
@@ -37,28 +53,63 @@ export async function openPlayground(page: Page) {
   await page.evaluate(async () => {
     await document.fonts.ready;
   });
+  if (SLOW_MO) await page.waitForTimeout(800);
 }
 
 export async function shot(page: Page, filename: string) {
   await page.waitForTimeout(120);
+  if (SHOW_CURSOR) await page.screencast.hideActions();
   await workbench(page).screenshot({
     path: path.join(SCREENSHOT_DIR, filename),
     animations: 'disabled',
     caret: 'hide',
   });
+  if (SHOW_CURSOR) await page.screencast.showActions(CURSOR_ACTIONS);
 }
 
 export async function pageShot(page: Page, filename: string) {
   await page.waitForTimeout(120);
+  if (SHOW_CURSOR) await page.screencast.hideActions();
   await page.screenshot({
     path: path.join(SCREENSHOT_DIR, filename),
     animations: 'disabled',
     caret: 'hide',
   });
+  if (SHOW_CURSOR) await page.screencast.showActions(CURSOR_ACTIONS);
+}
+
+export async function typeInto(locator: Locator, text: string) {
+  if (!SLOW_MO) {
+    await locator.fill(text);
+    return;
+  }
+
+  const isNumberInput = (await locator.getAttribute('type')) === 'number';
+  const dotIndex = text.indexOf('.');
+
+  if (!isNumberInput || dotIndex === -1) {
+    await locator.fill('');
+    if (text) await locator.pressSequentially(text, { delay: 35 });
+    return;
+  }
+
+  // Type all digits slowly, then insert the decimal point in place so the
+  // controlled number input never receives the intermediate "2." value.
+  await locator.fill('');
+  const digitsOnly = text.replace('.', '');
+  if (digitsOnly) {
+    await locator.pressSequentially(digitsOnly, { delay: 35 });
+  }
+
+  const digitsAfterDot = text.length - dotIndex - 1;
+  for (let i = 0; i < digitsAfterDot; i++) {
+    await locator.press('ArrowLeft');
+  }
+  await locator.press('.');
 }
 
 export async function fillSource(page: Page, text: string) {
-  await page.getByLabel('Source text').fill(text);
+  await typeInto(page.getByLabel('Source text'), text);
 }
 
 export async function toggleMode(

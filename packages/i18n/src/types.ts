@@ -237,21 +237,23 @@ export type _Translations<R extends LanguageMessages> =
 type _RequiredTranslations<R> =
   R extends CustomMessage<infer S, infer A>
     ? CustomMessage<ExtractParamString<S>, A>
-    : R extends readonly [infer A, ...infer Rest]
-      ? [_RequiredTranslations<A>, ..._RequiredTranslations<Rest>]
-      : R extends readonly (infer A)[]
-        ? _RequiredTranslations<A>[]
-        : R extends object
-          ? {
-              -readonly [K in keyof R]: _RequiredTranslations<R[K]>;
-            }
-          : R extends number
-            ? number
-            : R extends boolean
-              ? boolean
-              : R extends string
-                ? ExtractParamString<R>
-                : string;
+    : R extends readonly []
+      ? []
+      : R extends readonly [infer A, ...infer Rest]
+        ? [_RequiredTranslations<A>, ..._RequiredTranslations<Rest>]
+        : R extends readonly (infer A)[]
+          ? _RequiredTranslations<A>[]
+          : R extends object
+            ? {
+                -readonly [K in keyof R]: _RequiredTranslations<R[K]>;
+              }
+            : R extends number
+              ? number
+              : R extends boolean
+                ? boolean
+                : R extends string
+                  ? ExtractParamString<R>
+                  : string;
 
 /**
  * Fully populated translation tree derived from a config.
