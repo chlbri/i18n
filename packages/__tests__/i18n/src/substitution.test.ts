@@ -8,6 +8,11 @@ const machine = create(
       plural: { n: { one: 'one item', other: '{?} items' } },
     }),
     prefix: dt('{name} has {n:number}', { number: { n: {} } }),
+    prefixReversed: dt('{n:number} is {name}', { number: { n: {} } }),
+    manyRepeated: dt(
+      '{n:number}:{name} {n:number}:{name} {name}:{n:number} {n:number}:{name} {n:number}:{name}',
+      { number: { n: {} } },
+    ),
     literal: dt('{value}'),
   }),
   'en',
@@ -33,6 +38,12 @@ describe('performSubstitution regressions', () => {
     test('#03 => mixed number and plural handles singular', () => {
       expect(machine.translate('mixed', { n: 1 }).to('en')).toBe('1 and one item');
     });
+
+    test('#04 => repeated option handles mixed placement across five occurrences', () => {
+      expect(machine.translate('manyRepeated', { n: 2, name: 'Awa' }).to('en')).toBe(
+        '2:Awa 2:Awa Awa:2 2:Awa 2:Awa',
+      );
+    });
   });
 
   describe('#02 => argument names with a shared prefix', () => {
@@ -46,6 +57,18 @@ describe('performSubstitution regressions', () => {
       expect(machine.translate('prefix', { name: 'Awa', n: 2 }).to('en')).toBe(
         'Awa has 2',
       );
+    });
+
+    test('#03 => shorter typed argument before longer placeholder', () => {
+      expect(
+        machine.translate('prefixReversed', { n: 2, name: 'Awa' }).to('en'),
+      ).toBe('2 is Awa');
+    });
+
+    test('#04 => shorter typed argument before longer placeholder #2 (reversed)', () => {
+      expect(
+        machine.translate('prefixReversed', { name: 'Awa', n: 2 }).to('en'),
+      ).toBe('2 is Awa');
     });
   });
 
