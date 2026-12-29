@@ -6,7 +6,7 @@ import {
   FACTORY_NAMES,
   I18N_GLOB,
   LIB,
-} from '../../../../cli/src/core/constants';
+} from '@bemedev/i18n-cli';
 
 describe('#01 => constants', () => {
   test('#01 => BIN', () => expect(BIN).toBe('i18n-cli'));

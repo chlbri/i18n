@@ -2,7 +2,8 @@ import {
   CUSTOM_MESSAGE,
   evaluateNode,
   isCustomMessageValue,
-} from '../../../../cli/src/core/evaluate';
+} from '@bemedev/i18n-cli';
+
 import { evaluate, sourceProject } from './helpers';
 
 describe('#01 => isCustomMessageValue', () => {

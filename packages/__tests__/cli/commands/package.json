@@ -13,6 +13,7 @@
     "test:watch": "vp test"
   },
   "devDependencies": {
+    "@bemedev/i18n-cli": "workspace:^",
     "typescript": "7.0.2",
     "vite-plus": "catalog:"
   }

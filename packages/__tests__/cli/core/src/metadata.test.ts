@@ -1,5 +1,4 @@
-import { CUSTOM_MESSAGE } from '../../../../cli/src/core/evaluate';
-import { buildMetadata } from '../../../../cli/src/core/metadata';
+import { CUSTOM_MESSAGE, buildMetadata } from '@bemedev/i18n-cli';
 
 const message = (translate: string, args?: Record<string, unknown>) => ({
   [CUSTOM_MESSAGE]: true,

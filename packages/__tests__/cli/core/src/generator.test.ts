@@ -2,8 +2,8 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { DEFAULT_OUTPUT } from '../../../../cli/src/core/constants';
-import { generator } from '../../../../cli/src/core/generator';
+import { DEFAULT_OUTPUT, generator } from '@bemedev/i18n-cli';
+
 import { makeCwd, removeCwd, writeSource } from './helpers';
 
 const machine = (name: string) =>

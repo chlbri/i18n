@@ -4,6 +4,13 @@
 export { cli } from './cli';
 
 /**
+ * Command definitions exported from {@linkcode generate} and
+ * {@linkcode watch}.
+ */
+export { generate } from './commands/generate';
+export { watch } from './commands/watch';
+
+/**
  * CLI configuration constants: {@linkcode BIN}, {@linkcode DEFAULT_OUTPUT},
  * {@linkcode LIB}, {@linkcode I18N_GLOB}, {@linkcode DEFAULT_EXCLUDES},
  * {@linkcode FACTORY_NAMES} and {@linkcode DEFAULT_REGEX}.
@@ -21,9 +28,11 @@ export { emitEntry, emitRegistry, type EmittedEntry } from './core/emit';
  * plus type {@linkcode CustomMessageValue}.
  */
 export {
+  CUSTOM_MESSAGE,
   evaluateNode,
   isCustomMessageValue,
   type CustomMessageValue,
+  type EvalContext,
 } from './core/evaluate';
 
 /**

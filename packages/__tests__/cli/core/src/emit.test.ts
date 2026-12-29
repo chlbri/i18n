@@ -1,6 +1,4 @@
-import { LIB } from '../../../../cli/src/core/constants';
-import { emitEntry, emitRegistry } from '../../../../cli/src/core/emit';
-import type { Metadata } from '../../../../cli/src/core/metadata';
+import { LIB, emitEntry, emitRegistry, type Metadata } from '@bemedev/i18n-cli';
 
 const metadata = (overrides: Partial<Metadata> = {}): Metadata => ({
   paths: [],

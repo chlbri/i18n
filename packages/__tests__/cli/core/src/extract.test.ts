@@ -1,5 +1,5 @@
-import { isCustomMessageValue } from '../../../../cli/src/core/evaluate';
-import { extractMachines } from '../../../../cli/src/core/extract';
+import { extractMachines, isCustomMessageValue } from '@bemedev/i18n-cli';
+
 import { extract, nextProject } from './helpers';
 
 const source = "export const machine = create('alpha', { hello: 'Hi' }, 'en');";

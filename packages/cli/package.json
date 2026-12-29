@@ -51,6 +51,38 @@
     ".": {
       "import": "./lib/index.js",
       "types": "./lib/index.d.ts"
+    },
+    "./commands/generate": {
+      "import": "./lib/commands/generate.js",
+      "types": "./lib/commands/generate.d.ts"
+    },
+    "./commands/watch": {
+      "import": "./lib/commands/watch.js",
+      "types": "./lib/commands/watch.d.ts"
+    },
+    "./core/constants": {
+      "import": "./lib/core/constants.js",
+      "types": "./lib/core/constants.d.ts"
+    },
+    "./core/emit": {
+      "import": "./lib/core/emit.js",
+      "types": "./lib/core/emit.d.ts"
+    },
+    "./core/evaluate": {
+      "import": "./lib/core/evaluate.js",
+      "types": "./lib/core/evaluate.d.ts"
+    },
+    "./core/extract": {
+      "import": "./lib/core/extract.js",
+      "types": "./lib/core/extract.d.ts"
+    },
+    "./core/generator": {
+      "import": "./lib/core/generator.js",
+      "types": "./lib/core/generator.d.ts"
+    },
+    "./core/metadata": {
+      "import": "./lib/core/metadata.js",
+      "types": "./lib/core/metadata.d.ts"
     }
   },
   "scripts": {

@@ -2,10 +2,8 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
+import { evaluateNode, extractMachines, type EvalContext } from '@bemedev/i18n-cli';
 import { Project } from 'ts-morph';
-
-import { evaluateNode, type EvalContext } from '../../../../cli/src/core/evaluate';
-import { extractMachines } from '../../../../cli/src/core/extract';
 
 let count = 0;
 

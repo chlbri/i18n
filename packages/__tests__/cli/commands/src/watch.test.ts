@@ -1,6 +1,5 @@
+import { watch } from '@bemedev/i18n-cli';
 import { run } from 'cmd-ts';
-
-import { watch } from '../../../../cli/src/commands/watch';
 
 const { watcher, nodeWatch, generate } = vi.hoisted(() => {
   const watcher = { on: vi.fn(), close: vi.fn() };
@@ -12,7 +11,7 @@ const { watcher, nodeWatch, generate } = vi.hoisted(() => {
 });
 
 vi.mock('node-watch', () => ({ default: nodeWatch }));
-vi.mock('../../../../cli/src/core/generator', () => ({ generator: generate }));
+vi.mock('@bemedev/i18n-cli/core/generator', () => ({ generator: generate }));
 
 const options = {
   cwd: '/tmp/project',

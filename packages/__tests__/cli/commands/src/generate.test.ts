@@ -1,9 +1,7 @@
+import { generate, generator } from '@bemedev/i18n-cli';
 import { run } from 'cmd-ts';
 
-import { generate } from '../../../../cli/src/commands/generate';
-import { generator } from '../../../../cli/src/core/generator';
-
-vi.mock('../../../../cli/src/core/generator', () => ({
+vi.mock('@bemedev/i18n-cli/core/generator', () => ({
   generator: vi.fn(async () => undefined),
 }));
 
