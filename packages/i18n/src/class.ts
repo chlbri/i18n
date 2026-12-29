@@ -1,4 +1,5 @@
 import { _unknown } from '#bemedev/globals/utils/_unknown';
+import { expandFn } from '#bemedev/globals/utils/expandFn';
 
 import { addFn, defineTranslation, resolveTranslation } from './helpers';
 import type { Register } from './registry';
@@ -9,6 +10,7 @@ import type {
   KeyU,
   LanguageMessages,
   MetaOf,
+  RequiredTranslations,
   Translate_F,
   TranslateWithLocale_F,
 } from './types';
@@ -127,30 +129,73 @@ class I18n<
   };
 
   /**
-   * Returns a new machine with an additional translation installed.
+   * Copies the machine and installs one translation under a new locale key.
    *
    * @template K - Locale key added to the returned instance.
-   * @template V - Value for the new locale, or the result of its builder.
+   * @template Tr2 - Translation shape of the returned machine.
    * @param key - Locale key to add.
    * @param func - A translation value or a callback receiving {@linkcode defineTranslation}.
    * @returns A new class {@linkcode I18n} holding the copied trees and the new entry.
    */
-  provideTranslation = <const K extends string, V extends Tr>(
+  private _withTranslation = <const K extends string, Tr2>(
     key: K,
-    func: ((define: typeof defineTranslation) => V) | V,
-  ): I18n<R, [...Locales, K], Tr, M, Name> => {
-    const out = new I18n<R, [...Locales, K], Tr, M, Name>(
+    func: ((define: typeof defineTranslation) => Tr2) | Tr2,
+  ): I18n<R, [...Locales, K], Tr2, M, Name> => {
+    const out = new I18n<R, [...Locales, K], Tr2, M, Name>(
       this._config,
       ...(this._initials as any),
     );
 
-    out._translations = { ...this._translations };
+    out._translations = { ...(this._translations as any) };
     out.name = this.name;
 
     out._addTranslation(key, func);
 
     return out;
   };
+
+  /**
+   * Returns a new machine with an additional translation installed.
+   *
+   * The returned function exposes a `strict` add-on that requires the config
+   * to cover every translation key (no partial fallback).
+   *
+   * @template K - Locale key added to the returned instance.
+   * @template V - Value for the new locale, or the result of its builder.
+   * @param key - Locale key to add.
+   * @param func - A translation value or a callback receiving {@linkcode defineTranslation}.
+   * @returns A new class {@linkcode I18n} holding the copied trees and the new entry.
+   * @see {@linkcode I18n.provideTranslation.strict}
+   */
+  provideTranslation = expandFn(
+    <const K extends string, V extends Tr>(
+      key: K,
+      func: ((define: typeof defineTranslation) => V) | V,
+    ): I18n<R, [...Locales, K], Tr, M, Name> =>
+      this._withTranslation<K, Tr>(key, func),
+    {
+      /**
+       * Returns a new machine with a complete translation installed.
+       *
+       * Unlike the regular call, the config must cover every key of the root
+       * configuration: no partial tree, no fallback. The returned machine keeps
+       * the fully required translation shape, so later additions are checked
+       * against every key as well.
+       *
+       * @template K - Locale key added to the returned instance.
+       * @param key - Locale key to add.
+       * @param func - A complete translation value or a callback receiving {@linkcode defineTranslation}.
+       * @returns A new class {@linkcode I18n} typed with {@linkcode RequiredTranslations}.
+       */
+      strict: <const K extends string>(
+        key: K,
+        func:
+          | ((define: typeof defineTranslation) => RequiredTranslations<R>)
+          | RequiredTranslations<R>,
+      ): I18n<R, [...Locales, K], RequiredTranslations<R>, M, Name> =>
+        this._withTranslation<K, RequiredTranslations<R>>(key, func),
+    },
+  );
 
   /**
    * Expands a locale into its hyphen-separated fallback chain.
