@@ -12,13 +12,19 @@
     "app:generate": "app-cli generate --cwd src",
     "app:watch": "app-cli watch --cwd src",
     "build": "vp run i18n:generate && vp run app:generate && vp build && tsc --noEmit",
+    "pretest": "vp run build",
     "preview": "vp preview",
     "start": "node .output/server/index.mjs",
-    "e2e": "playwright test",
-    "e2e:ui": "playwright test --ui",
-    "e2e:headed": "playwright test --headed",
+    "e2e": "playwright test --config vite.config.ts",
+    "e2e:ui": "playwright test --config vite.config.ts --ui",
+    "e2e:headed": "playwright test --config vite.config.ts --headed",
     "e2e:report": "playwright show-report",
-    "e2e:trace": "playwright show-trace"
+    "e2e:trace": "playwright show-trace",
+    "posttest": "vp fmt",
+    "test:coverage": "vp test run",
+    "test": "vp run test:coverage --no-coverage && vp run e2e",
+    "test:only": "vp run test",
+    "test:watch": "vp test"
   },
   "dependencies": {
     "@bemedev/app": "catalog:",

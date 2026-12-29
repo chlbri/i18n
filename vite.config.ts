@@ -192,10 +192,28 @@ export default defineConfig({
             'apps/*/src/**/*.ts',
             'apps/*/vite.config.ts',
             ...common_ignore_reverse,
+            '**/package.json',
           ],
 
           output: ['.coverage/**'],
           env: [],
+        },
+      },
+
+      'tan-react:e2e': {
+        command: 'vp -C apps/tan-react run e2e',
+
+        cache: {
+          input: [
+            'apps/tan-react/vite.config.ts',
+            'apps/tan-react/src/**/*.ts',
+            'apps/tan-react/vite.config.ts',
+            'apps/tan-react/test-results',
+            ...common_ignore_reverse,
+            '**/package.json',
+          ],
+
+          output: ['.coverage/**'],
         },
       },
 
