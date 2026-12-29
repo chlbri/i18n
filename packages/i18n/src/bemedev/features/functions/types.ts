@@ -2,13 +2,13 @@ import type { AnyArray } from '../../globals/types';
 import type { UndefinedHelper } from '../common/types';
 
 /**
- * Generic callable signature taking `Args` and producing `R`.
+ * Generic function type.
  *
- * @template Args - Tuple of accepted arguments.
- * @template R - Type returned by the callable.
- *
- * @param args - Arguments passed to the callable.
- * @returns The result of type `R`.
+ * @template Args - Tuple of the function parameters.
+ * @template R - Type returned by the function.
+ */
+/**
+ * Fn type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -20,10 +20,15 @@ import type { UndefinedHelper } from '../common/types';
 export type Fn<Args extends any[] = any[], R = any> = (...args: Args) => R;
 
 /**
- * A callable of type {@linkcode Fn} augmented with the properties of `Tr`.
+ * Function augmented with extension members.
  *
- * @template | {@linkcode Fn} `Main` - Base callable signature to augment.
- * @template Tr - Object whose properties are merged into the callable.
+ * Intersects the extension object `Tr` with the main function type `Main`.
+ *
+ * @template Main - Base function type.
+ * @template Tr - Type of the extension members.
+ */
+/**
+ * FnBasic type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -35,13 +40,14 @@ export type Fn<Args extends any[] = any[], R = any> = (...args: Args) => R;
 export type FnBasic<Main extends Fn, Tr extends object> = Tr & Main;
 
 /**
- * Predicate that inspects an unknown value, either narrowing it to `T` or simply
- * reporting a boolean result.
+ * Predicate over an unknown value.
  *
- * @template T - Type that a narrowing predicate accepts.
+ * Either a type guard narrowing to `T` or a plain boolean-returning function.
  *
- * @param value - The value to test.
- * @returns Whether the value satisfies the check.
+ * @template T - Type narrowed by the guard variant.
+ */
+/**
+ * Checker type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -55,10 +61,16 @@ export type Checker<T = unknown> =
   | Fn<[unknown], boolean>;
 
 /**
- * Makes every slot of an array or tuple required, marking genuinely optional
- * slots with the {@linkcode UndefinedHelper} sentinel.
+ * Makes every element of tuple `T` required.
  *
- * @template | {@linkcode AnyArray} `T` - Array or tuple whose slots are required.
+ * Members admitting `undefined` are widened with the class
+ * {@linkcode UndefinedHelper} rather than dropped, so the position is kept
+ * while becoming required.
+ *
+ * @template T - Tuple whose members become required.
+ */
+/**
+ * _Requirify type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -72,9 +84,12 @@ export type _Requirify<T extends AnyArray> = Required<{
 }>;
 
 /**
- * Recursively converts sentinel-marked tuple slots back into optional slots.
+ * Rebuilds tuple `T`, turning members that include the class
+ * {@linkcode UndefinedHelper} into optional elements.
  *
- * @template | {@linkcode AnyArray} `T` - Required tuple produced by type {@linkcode _Requirify}.
+ * Recurses from the head of the tuple, keeping the remaining members intact.
+ *
+ * @template T - Tuple to transform.
  */
 type _UndefinfyTuple<T extends AnyArray> = T extends readonly [
   infer U,
@@ -88,10 +103,17 @@ type _UndefinfyTuple<T extends AnyArray> = T extends readonly [
   : T;
 
 /**
- * Union of every prefix of `T`, including `T` itself, in readonly form.
+ * Every leading prefix of tuple `T`, each made readonly.
  *
- * @template | {@linkcode AnyArray} `T` - Tuple whose prefixes are enumerated.
- * @template R - Tuple currently being reduced to its next prefix.
+ * Starts from the required form produced by the type {@linkcode _Requirify}
+ * and adds each shorter prefix. Members marked with the class
+ * {@linkcode UndefinedHelper} become optional in the resulting prefixes.
+ *
+ * @template T - Tuple split into its prefixes.
+ * @template R - Accumulator used while recursing over `T`.
+ */
+/**
+ * Parts type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -108,12 +130,11 @@ export type Parts<T extends AnyArray, R = _Requirify<T>> = R extends readonly [
   : Readonly<T>;
 
 /**
- * Given a full readonly tuple `T1` and one of its prefixes `T2`, produces the
- * remaining ordered suffix as a readonly tuple.
+ * Given a full readonly tuple `T1` and one of its prefixes `T2`,
+ * produces the remaining ordered suffix.
  *
- * @template | {@linkcode AnyArray} `T1` - Full tuple to subtract from.
- * @template T2 - Prefix of `T1` built from type {@linkcode Parts}.
- *
+ * @template T1 - Full tuple.
+ * @template T2 - Prefix of `T1` whose suffix is computed.
  * @example
  * PartDiff<readonly [1, 2, 3], readonly [1]>
  * // => readonly [2, 3]
@@ -123,6 +144,9 @@ export type Parts<T extends AnyArray, R = _Requirify<T>> = R extends readonly [
  *
  * PartDiff<[1, 2, 3], [1, 2, 3]>
  * // => readonly []
+ */
+/**
+ * PartDiff type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -137,10 +161,12 @@ export type PartDiff<
 > = T1 extends readonly [...T2, ...infer Rest] ? Readonly<Rest> : T1;
 
 /**
- * Callable handle that resolves a promise of type `T` and can be cancelled by
- * {@linkcode TimeoutPromise.abort}.
+ * Promise factory with cancellation and a stable identifier.
  *
- * @template T - Type produced by the managed promise.
+ * @template T - Type resolved by the promise.
+ */
+/**
+ * TimeoutPromise interface - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -151,29 +177,25 @@ export type PartDiff<
  */
 export interface TimeoutPromise<T = any> {
   /**
-   * Creates the promise whose resolution is managed by this handle.
+   * Creates a new promise.
    *
-   * @returns A promise resolving to `T`.
+   * @returns The promise resolved with a value of type `T`.
    */
   (): Promise<T>;
-
-  /**
-   * Cancels the pending timeout associated with this handle.
-   *
-   * @returns Nothing.
-   */
+  /** Cancels the pending operation. */
   abort: () => void;
-
-  /**
-   * Identifier of the timeout, usable for cancellation through a scheduler.
-   */
+  /** Identifier of the timeout. */
   id: string;
 }
 
 /**
- * Extracts the resolved type of a promise managed by type {@linkcode TimeoutPromise}.
+ * Resolves the value type produced by the interface
+ * {@linkcode TimeoutPromise}.
  *
- * @template T - Timeout handle to inspect.
+ * @template T - Promise factory to inspect.
+ */
+/**
+ * TypeFromTimeout type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -186,10 +208,13 @@ export type TypeFromTimeout<T extends TimeoutPromise> =
   T extends TimeoutPromise<infer U> ? U : never;
 
 /**
- * Extracts the resolved type shared by the members of an array of type
- * {@linkcode TimeoutPromise}.
+ * Resolves the union of values produced by an array of
+ * interface {@linkcode TimeoutPromise} factories.
  *
- * @template T - Array of timeout handles to inspect.
+ * @template T - Array or tuple of promise factories.
+ */
+/**
+ * TypeFromTimeouts type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -203,10 +228,12 @@ export type TypeFromTimeouts<T extends TimeoutPromise[]> = TypeFromTimeout<
 >;
 
 /**
- * Error-first callback that reports only a failure.
+ * Node-style error-only callback.
  *
- * @param err - The error that occurred.
- * @returns Nothing; the callback reports through its argument.
+ * @param err - Error passed to the callback.
+ */
+/**
+ * CallBackError type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -218,13 +245,14 @@ export type TypeFromTimeouts<T extends TimeoutPromise[]> = TypeFromTimeout<
 export type CallBackError = (err: any) => void;
 
 /**
- * Error-first callback that also delivers a successful result of type `T`.
+ * Node-style callback receiving an error and a result.
  *
- * @template T - Type of the delivered result.
- *
- * @param err - The error that occurred, if any.
- * @param result - The produced result of type `T`.
- * @returns Nothing; the callback reports through its arguments.
+ * @template T - Type of the result.
+ * @param err - Error passed to the callback.
+ * @param result - Result passed to the callback.
+ */
+/**
+ * CallBackResult type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -236,8 +264,11 @@ export type CallBackError = (err: any) => void;
 export type CallBackResult<T = any> = (err: any, result: T) => void;
 
 /**
- * Union of the error-only and error-with-result callback forms accepted by
- * asynchronous helpers.
+ * Union of the type {@linkcode CallBackError} and the type
+ * {@linkcode CallBackResult}.
+ */
+/**
+ * Callback type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -249,18 +280,22 @@ export type CallBackResult<T = any> = (err: any, result: T) => void;
 export type Callback = CallBackError | CallBackResult;
 
 /**
- * Derives the result type carried by type {@linkcode Callback}: `void` for an
- * error-only callback, otherwise the type of its second parameter.
+ * Resolves the result type carried by a callback.
  *
- * @template Cb - Callback whose result type is inferred.
+ * Yields `void` for single-argument error-only callbacks, otherwise the second
+ * parameter type.
+ *
+ * @template Cb - Callback to inspect.
  */
 type GetResult<Cb extends Callback> = Parameters<Cb>['length'] extends 2
   ? Parameters<Cb>[1]
   : void;
 
 /**
- * Parameter tuple accepted by a callback-based function: arbitrary leading
- * arguments followed by a trailing type {@linkcode Callback}.
+ * Tuple of arguments ending with a callback.
+ */
+/**
+ * CbParams type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -272,10 +307,15 @@ type GetResult<Cb extends Callback> = Parameters<Cb>['length'] extends 2
 export type CbParams = [...any[], Callback];
 
 /**
- * Transforms a callback-style parameter tuple into an async callable whose
- * promoted result is derived from the trailing type {@linkcode Callback}.
+ * Converts a callback-style parameter tuple into a promise-returning function.
  *
- * @template T - Parameter tuple ending with a callback.
+ * The trailing callback is removed from the parameters and its result type
+ * becomes the resolved value of the returned promise.
+ *
+ * @template T - Tuple of leading arguments followed by a callback.
+ */
+/**
+ * ResultFrom type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -290,3 +330,15 @@ export type ResultFrom<T> = T extends [
 ]
   ? Fn<Args, Promise<GetResult<Cb>>>
   : never;
+
+/**
+ * OnlyFn type - Auto-generated expression
+ *
+ * ⚠️ WARNING: This expression is auto-generated and should not be modified.
+ * Any manual changes will be overwritten during the next generation.
+ *
+ * @generated
+ * @readonly
+ * @author chlbri (bri_lvi@icloud.com)
+ */
+export type OnlyFn<T extends Fn> = { (...args: Parameters<T>): ReturnType<T> };

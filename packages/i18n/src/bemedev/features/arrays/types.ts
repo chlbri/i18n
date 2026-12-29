@@ -1,10 +1,20 @@
 import type { UnionOmit, UnionToTuple } from '../../globals/types';
 
 /**
- * Recursively enumerates the numeric indexes of a tuple-like type into a union.
+ * Union of the valid indexes of a tuple type.
  *
- * @template | {@linkcode RuA} `T` - Tuple-like type whose indexes are collected.
- * @template S - Accumulator holding the indexes gathered so far.
+ * Recursively grows the accumulator `S` until its length equals
+ * `T['length']`, then returns `S[number]`. An empty tuple yields `never`.
+ * Intended for tuple types: a non-tuple array has a `number` length, so the
+ * termination test can never succeed.
+ *
+ * @template T - Tuple type whose indexes are computed.
+ * @template S - Internal accumulator; leave at its default value.
+ *
+ * @see -- type {@linkcode Permutations}
+ */
+/**
+ * IndexesOfArray type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -20,37 +30,41 @@ export type IndexesOfArray<
   ? S[number]
   : IndexesOfArray<T, [S['length'], ...S]>;
 
-// type _DivideBy<
-//   N extends number,
-//   T extends readonly any[],
-// > = T['length'] extends N
-//   ? [true]
-//   : T extends readonly [...TupleOf<T[number], N>, ...infer U]
-//     ? [true, ..._DivideBy<N, U>]
-//     : never;
-
-// export type DivideTupleLengthBy<
-//   N extends number,
-//   T extends readonly any[],
-// > = _DivideBy<N, T>['length'];
-
 /**
- * Recursively appends `T` to the accumulator until it reaches length `N`.
+ * Builds a tuple with `N` copies of `T`.
  *
- * @template T - Element type repeated in the resulting tuple.
- * @template N - Target tuple length.
- * @template R - Accumulator holding the elements added so far.
+ * Recursion helper of type {@linkcode TupleOf}: grows the accumulator `R`
+ * until its length equals `N`, which must be a numeric literal for the
+ * recursion to terminate.
+ *
+ * @template T - Element type repeated in the tuple.
+ * @template N - Number of repetitions.
+ * @template R - Internal accumulator; leave at its default value.
  */
 type _TupleOf<T, N extends number, R extends unknown[] = []> = R['length'] extends N
   ? R
   : _TupleOf<T, N, [...R, T]>;
 
 /**
- * Produces a fixed-length tuple of `T` when `N` is a literal, or an unbounded
- * array of `T` when `N` is `number`.
+ * Builds a fixed-length tuple type from an element type and a length.
  *
- * @template T - Element type of the resulting tuple or array.
- * @template N - Requested length; `number` yields a variable-length array.
+ * When `N` is a numeric literal, produces a tuple of exactly `N` elements of
+ * type `T`; when `N` is the broad `number` type (the default), falls back to
+ * the mutable array `T[]`. Distributes over the members of the union `N`.
+ *
+ * @template T - Element type of the tuple.
+ * @template N - Requested length, either a numeric literal or `number`.
+ *
+ * @example
+ * ```ts
+ * type Fixed = TupleOf<string, 3>; // [string, string, string]
+ * type Wide = TupleOf<string>; // string[]
+ * ```
+ *
+ * @see -- type {@linkcode _TupleOf}
+ */
+/**
+ * TupleOf type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -66,9 +80,16 @@ export type TupleOf<T = any, N extends number = number> = N extends N
   : never;
 
 /**
- * Reverses the order of the elements of each union member in a readonly tuple.
+ * Reverses the order of the elements of a tuple type.
  *
- * @template | {@linkcode RuA} `T` - Tuple-like type to reverse, distributed over unions.
+ * Recursively moves the head of the tuple to the end of the result. Types that
+ * do not match the mutable `[infer Head, ...infer Tail]` pattern, such as
+ * arrays and readonly tuples, are returned unchanged.
+ *
+ * @template T - Tuple type to reverse.
+ */
+/**
+ * ReverseArray type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -86,7 +107,16 @@ export type ReverseArray<T extends RuA> = T extends any
   : never;
 
 /**
- * Constraint for readonly arrays and tuples shared by the array helpers.
+ * Any readonly array type.
+ *
+ * Equivalent to `readonly unknown[]`, it accepts tuples as well as readonly
+ * arrays of any element type, and serves as the base constraint of the tuple
+ * helpers.
+ *
+ * @see -- type {@linkcode AnyArray}
+ */
+/**
+ * RuA type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -98,9 +128,15 @@ export type ReverseArray<T extends RuA> = T extends any
 export type RuA = readonly unknown[];
 
 /**
- * A mutable or readonly array of `T`.
+ * Union of the mutable and readonly array forms of `T`.
  *
- * @template T - Element type accepted by the array.
+ * Matches `T[]` as well as `ReadonlyArray<T>`; the element type defaults to
+ * `unknown`.
+ *
+ * @template T - Element type of the arrays.
+ */
+/**
+ * AnyArray type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -112,13 +148,17 @@ export type RuA = readonly unknown[];
 export type AnyArray<T = unknown> = ReadonlyArray<T> | T[];
 
 /**
- * Omits the keys `K` from each member of the element union of a tuple, retaining
- * only the resulting object members.
+ * Union of the object element types of `T` with the keys `K` removed.
  *
- * @template T - Tuple of object types whose element union is transformed.
- * @template K - Keys to remove from every union member.
+ * Applies type {@linkcode UnionOmit} to `T[number]` and keeps only the object
+ * results, discarding primitives. Intermediate step of type
+ * {@linkcode NArrayOmit}.
  *
- * @see -- type {@linkcode UnionOmit}
+ * @template T - Readonly array whose element types are omitted from.
+ * @template K - Keys to remove; defaults to no key.
+ */
+/**
+ * _NArrayOmit type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -133,11 +173,24 @@ export type _NArrayOmit<
 > = Extract<UnionOmit<T[number], K>, object>;
 
 /**
- * Converts the object union produced by type {@linkcode _NArrayOmit} into a tuple
- * of its members.
+ * Distributes `Omit` over the element types of an array and returns the result
+ * as a tuple.
  *
- * @template T - Tuple of object types whose elements are transformed.
- * @template K - Keys to remove from every union member.
+ * Each object member of `T[number]` is first omitted of `K` by
+ * {@linkcode UnionOmit}, non-object members are dropped, and the resulting
+ * union is converted to a tuple by {@linkcode UnionToTuple}.
+ *
+ * @template T - Readonly array whose element types are omitted from.
+ * @template K - Keys to remove; defaults to no key.
+ *
+ * @example
+ * ```ts
+ * type T = NArrayOmit<[{ a: 1; b: 2 }, { a: 3; c: 4 }], 'a'>;
+ * // [{ b: 2 }, { c: 4 }], in the union's internal order
+ * ```
+ */
+/**
+ * NArrayOmit type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -152,10 +205,19 @@ export type NArrayOmit<
 > = _NArrayOmit<T, K> extends infer N extends object ? UnionToTuple<N> : never;
 
 /**
- * Collects, in their original order, the elements of `T` that are assignable to `U`.
+ * Keeps, as a tuple type, the elements of `T` that are assignable to `U`.
  *
- * @template | {@linkcode AnyArray} `T` - Array or tuple to filter.
- * @template U - Type that element types must extend to be kept.
+ * Walks the tuple head by head, retaining each element that extends `U` and
+ * dropping the others. Arrays that are not tuples match no pattern and
+ * produce the empty tuple `[]`.
+ *
+ * @template T - Array or tuple type to filter.
+ * @template U - Type the retained elements must be assignable to.
+ *
+ * @see -- type {@linkcode ExcludeArray}
+ */
+/**
+ * ExtractArray type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -174,11 +236,17 @@ export type ExtractArray<T extends AnyArray, U> = T extends readonly [
   : [];
 
 /**
- * Collects, in their original order, the elements of `T` that are not assignable
- * to `U`.
+ * Removes, from a tuple type, the elements of `T` that are assignable to `U`.
  *
- * @template | {@linkcode AnyArray} `T` - Array or tuple to filter.
- * @template U - Type that element types must not extend to be kept.
+ * Walks the tuple head by head, dropping each element that extends `U` and
+ * keeping the others. Arrays that are not tuples match no pattern and produce
+ * the empty tuple `[]`.
+ *
+ * @template T - Array or tuple type to filter.
+ * @template U - Type that the removed elements must be assignable to.
+ */
+/**
+ * ExcludeArray type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -197,10 +265,17 @@ export type ExcludeArray<T extends AnyArray, U> = T extends readonly [
   : [];
 
 /**
- * Collapses an array-like `T` to its element type, returning non-array types
- * unchanged.
+ * Extracts the element type of an array type.
+ *
+ * Resolves to `T[number]` when `T` is an array or tuple, and to `T` itself
+ * otherwise, acting as an identity on non-array types.
  *
  * @template T - Type to reduce.
+ *
+ * @see -- type {@linkcode ReduceArrayS}
+ */
+/**
+ * ReduceArray type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -211,10 +286,15 @@ export type ExcludeArray<T extends AnyArray, U> = T extends readonly [
  */
 export type ReduceArray<T> = T extends AnyArray ? T[number] : T;
 /**
- * Collapses an array-like `T` to its first element type, returning non-array
- * types unchanged.
+ * Extracts the first element type of an array type.
+ *
+ * Resolves to `T[0]` when `T` is an array or tuple, and to `T` itself
+ * otherwise.
  *
  * @template T - Type to reduce.
+ */
+/**
+ * ReduceArrayS type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -226,9 +306,15 @@ export type ReduceArray<T> = T extends AnyArray ? T[number] : T;
 export type ReduceArrayS<T> = T extends AnyArray ? T[0] : T;
 
 /**
- * Recursively collapses nested arrays in `T` down to the innermost element type.
+ * Recursively unwraps nested array types.
  *
- * @template T - Possibly nested array type to reduce.
+ * Applies {@linkcode ReduceArray} until the result is no longer an array, so
+ * `number[][][]` reduces to `number`.
+ *
+ * @template T - Type to reduce.
+ */
+/**
+ * ReduceDeepArray type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -241,10 +327,15 @@ export type ReduceDeepArray<T> =
   ReduceArray<T> extends AnyArray ? ReduceDeepArray<ReduceArray<T>> : ReduceArray<T>;
 
 /**
- * Normalizes `T` into an array type, wrapping non-array values with type
- * {@linkcode AnyArray}.
+ * Wraps a type in an array unless it already is one.
  *
- * @template T - Value type to normalize.
+ * Returns `T` unchanged when it already is an array or tuple, otherwise
+ * returns type {@linkcode AnyArray} of `T`.
+ *
+ * @template T - Type to wrap.
+ */
+/**
+ * ToArray type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -256,10 +347,18 @@ export type ReduceDeepArray<T> =
 export type ToArray<T> = T extends AnyArray ? T : AnyArray<T>;
 
 /**
- * A mutable or readonly array whose elements are `T` or further nested arrays
- * of `T`.
+ * Array type whose elements may themselves be arrays, to any depth.
  *
- * @template T - Leaf element type allowed at any nesting depth.
+ * Each level accepts both mutable arrays and readonly arrays of `T` or of a
+ * deeper recursive array, so nested arrays of `T` are accepted without a fixed
+ * depth.
+ *
+ * @template T - Leaf element type.
+ *
+ * @see -- type {@linkcode _SingleOrRecursiveArrayOf}
+ */
+/**
+ * RecursiveArrayOf type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -273,18 +372,29 @@ export type RecursiveArrayOf<T> =
   | ReadonlyArray<_SingleOrRecursiveArrayOf<T>>;
 
 /**
- * A leaf value of type `T` or a nested array built from type {@linkcode RecursiveArrayOf}.
+ * Either `T` or a recursive array of `T`.
  *
- * @template T - Leaf element type allowed at any nesting depth.
+ * Helper of type {@linkcode RecursiveArrayOf}, describing the element type
+ * accepted at each nesting level.
+ *
+ * @template T - Leaf element type.
  */
 type _SingleOrRecursiveArrayOf<T> = T | RecursiveArrayOf<T>;
 
 /**
- * Enumerates every ordering of the elements of a readonly tuple as a union of
- * tuples.
+ * Union of all the orderings of a tuple type.
  *
- * @template | {@linkcode RuA} `T` - Tuple whose elements are permuted.
- * @template I - Indexes currently available for selecting the next element.
+ * Picks each index `I` of `T` in turn, removes every occurrence of the picked
+ * value with {@linkcode ExcludeArray}, and recursively permutes the rest. An
+ * empty tuple yields `[]` and a single-element tuple yields a one-element
+ * tuple. Repeated values collapse: removing by value discards all the
+ * occurrences, so equal elements are not permuted among themselves.
+ *
+ * @template T - Tuple type to permute.
+ * @template I - Internal union of indexes; leave at its default value.
+ */
+/**
+ * Permutations type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.

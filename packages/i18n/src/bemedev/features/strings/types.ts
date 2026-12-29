@@ -2,8 +2,15 @@ import type { AnyArray } from '../../globals/types';
 import type { ENGLISH_LETTERS } from './constants';
 
 /**
- * Values accepted as elements of type {@linkcode ArrayS} in compile-time string
- * concatenation.
+ * Union of the values that can be interpolated into a template literal type.
+ *
+ * Includes the primitives `string`, `number`, `bigint` and `boolean`, plus
+ * `null` and `undefined`, so that any value accepted by string interpolation
+ * is covered. Used as the element type of {@linkcode ArrayS} and as the
+ * separator constraint of {@linkcode JoinString}.
+ */
+/**
+ * PossibleString type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -15,7 +22,14 @@ import type { ENGLISH_LETTERS } from './constants';
 export type PossibleString = string | number | bigint | boolean | null | undefined;
 
 /**
- * Mutable or readonly array of type {@linkcode PossibleString} elements.
+ * Array of values accepted by string interpolation.
+ *
+ * Matches both mutable and readonly arrays whose elements are of type
+ * {@linkcode PossibleString}. Serves as the tuple constraint of
+ * {@linkcode JoinString}.
+ */
+/**
+ * ArrayS type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -27,7 +41,12 @@ export type PossibleString = string | number | bigint | boolean | null | undefin
 export type ArrayS = AnyArray<PossibleString>;
 
 /**
- * Union of the lowercase English letters supplied by {@linkcode ENGLISH_LETTERS}.
+ * Union of the lowercase English letters `a` through `z`.
+ *
+ * Derived from the {@linkcode ENGLISH_LETTERS} tuple.
+ */
+/**
+ * LowerLetters type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -37,8 +56,14 @@ export type ArrayS = AnyArray<PossibleString>;
  * @author chlbri (bri_lvi@icloud.com)
  */
 export type LowerLetters = (typeof ENGLISH_LETTERS)[number];
+
 /**
- * Uppercase counterparts of the letters in type {@linkcode LowerLetters}.
+ * Union of the uppercase English letters `A` through `Z`.
+ *
+ * Computed by uppercasing type {@linkcode LowerLetters}.
+ */
+/**
+ * UpperLetters type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -48,8 +73,14 @@ export type LowerLetters = (typeof ENGLISH_LETTERS)[number];
  * @author chlbri (bri_lvi@icloud.com)
  */
 export type UpperLetters = Uppercase<LowerLetters>;
+
 /**
- * Union of the lowercase and uppercase English letters.
+ * Union of the English letters, in both lowercase and uppercase forms.
+ *
+ * Combines type {@linkcode UpperLetters} with type {@linkcode LowerLetters}.
+ */
+/**
+ * Letters type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -59,9 +90,15 @@ export type UpperLetters = Uppercase<LowerLetters>;
  * @author chlbri (bri_lvi@icloud.com)
  */
 export type Letters = UpperLetters | LowerLetters;
+
 /**
- * Template literal shape of an email-like string containing `@` followed by a
- * dotted domain.
+ * Template-literal type describing the shape of an email address.
+ *
+ * Accepts any string containing an `@` followed later by a `.`, such as
+ * `user@example.com`; no further validation is applied at the type level.
+ */
+/**
+ * Email type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -73,10 +110,17 @@ export type Letters = UpperLetters | LowerLetters;
 export type Email = `${string}@${string}.${string}`;
 
 /**
- * Joins the elements of `T` into a string literal using `sep` as the separator.
+ * Concatenates a tuple of string values, separated by `sep`.
  *
- * @template | {@linkcode ArrayS} `T` - Tuple of stringifiable values to join.
- * @template sep - Literal separator inserted between consecutive elements.
+ * An empty tuple yields the empty string, a one-element tuple yields that
+ * element alone, and any longer tuple is joined recursively. When `T` is a
+ * generic array rather than a tuple, the result falls back to `string`.
+ *
+ * @template | {@linkcode ArrayS} `T` - Tuple or array of values to join.
+ * @template | {@linkcode PossibleString} `sep` - Separator, defaults to `' '`.
+ */
+/**
+ * JoinString type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -97,11 +141,17 @@ export type JoinString<
       : string;
 
 /**
- * Wraps the string form of `T` between the `Before` and `After` literals.
+ * Wraps the string form of `T` between `Before` and `After`.
+ *
+ * `T` is intersected with `string`, so non-string values are still accepted
+ * and stringified. `Before` and `After` default to the empty string.
  *
  * @template T - Value whose string form is wrapped.
- * @template Before - Literal prefixed to the result.
- * @template After - Literal appended to the result.
+ * @template Before - Prefix prepended to the value, defaulting to `''`.
+ * @template After - Suffix appended to the value, defaulting to `''`.
+ */
+/**
+ * AddString type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -117,10 +167,17 @@ export type AddString<
 > = `${Before}${T & string}${After}`;
 
 /**
- * Determines whether `S` ends with `E` and reports the preceding portion.
+ * Tests at the type level whether `S` ends with `E`.
+ *
+ * Resolves to an object whose `response` flag states the result. On a match,
+ * `prev` holds the part of `S` preceding the suffix; otherwise `prev` is `S`
+ * itself. `full` always contains `S` unchanged.
  *
  * @template S - String literal to inspect.
- * @template E - Suffix to look for.
+ * @template E - Expected suffix.
+ */
+/**
+ * StringEndWith type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -137,10 +194,17 @@ export type StringEndWith<
   : { response: false; full: S; prev: S };
 
 /**
- * Determines whether `S` starts with `E` and reports the following portion.
+ * Tests at the type level whether `S` starts with `E`.
+ *
+ * Resolves to an object whose `response` flag states the result. On a match,
+ * `next` holds the part of `S` following the prefix; otherwise `next` is `S`
+ * itself. `full` always contains `S` unchanged.
  *
  * @template S - String literal to inspect.
- * @template E - Prefix to look for.
+ * @template E - Expected prefix.
+ */
+/**
+ * StringStartWith type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -157,10 +221,18 @@ export type StringStartWith<
   : { response: false; full: S; next: S };
 
 /**
- * Determines whether `S` contains `E` and reports both surrounding portions.
+ * Tests at the type level whether `S` contains `E`.
+ *
+ * Resolves to an object whose `response` flag states the result. On a match,
+ * `prev` and `next` hold the parts of `S` surrounding the matched occurrence
+ * of `E`; otherwise they fall back to `string`. `full` always contains `S`
+ * unchanged.
  *
  * @template S - String literal to inspect.
  * @template E - Substring to look for.
+ */
+/**
+ * StringContains type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -177,13 +249,19 @@ export type StringContains<
   : { response: false; full: S; prev: string; next: string };
 
 /**
- * Splits a string literal `S` on each occurrence of `By`, yielding `string[]`
- * when `S` is not a literal.
+ * Splits the string literal `S` on every occurrence of `By`.
+ *
+ * A generic `string` yields `string[]`, an empty string yields the empty
+ * tuple, and any other literal is split recursively into a tuple of its
+ * parts. `By` defaults to `.`.
  *
  * @template S - String literal to split.
- * @template By - Literal delimiter, defaulting to a dot.
+ * @template By - Separator used to split the string, defaulting to `.`.
  *
- * @remarks Credit to {@link https://stackoverflow.com/a/70831818/11704485 | Matthieu Riegler}.
+ * @see {@link https://stackoverflow.com/a/70831818/11704485 | Matthieu Riegler}
+ */
+/**
+ * SplitStringBy type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -204,9 +282,14 @@ export type SplitStringBy<
       : [S];
 
 /**
- * Extracts the string members of `T`.
+ * Keeps only the string members of the union `T`.
+ *
+ * Equivalent to `Extract<T, string>`.
  *
  * @template T - Union to filter.
+ */
+/**
+ * ExtractS type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -218,10 +301,16 @@ export type SplitStringBy<
 export type ExtractS<T> = Extract<T, string>;
 
 /**
- * Counts the characters of a string literal by recursing one character at a time.
+ * Computes the length of the string literal `T` as a numeric literal type.
  *
- * @template T - String literal whose length is computed.
- * @template Counter - Accumulator tracking the characters consumed so far.
+ * Consumes the string one character at a time, growing the `Counter` tuple, so
+ * the final length is read from `Counter['length']`.
+ *
+ * @template T - String literal whose length is measured.
+ * @template Counter - Accumulator tuple; not meant to be supplied directly.
+ */
+/**
+ * StringLength type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -238,12 +327,18 @@ export type StringLength<
   : Counter['length'];
 
 /**
- * Compares two numeric literals by counting up to each one, yielding `-1`, `0`,
- * or `1`.
+ * Compares two non-negative integer types at the type level.
  *
- * @template First - Left-hand operand.
- * @template Second - Right-hand operand.
- * @template Counter - Accumulator used for the comparison.
+ * Resolves to `0` when `First` and `Second` are equal, to `-1` when `First` is
+ * smaller and to `1` when `First` is greater. Comparison is performed by
+ * growing the `Counter` tuple alongside both operands.
+ *
+ * @template First - Left operand of the comparison.
+ * @template Second - Right operand of the comparison.
+ * @template Counter - Accumulator tuple; not meant to be supplied directly.
+ */
+/**
+ * StringCompare type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -265,10 +360,16 @@ export type StringCompare<
       : StringCompare<First, Second, [...Counter, 0]>;
 
 /**
- * Compares the literal lengths of two strings using type {@linkcode StringCompare}.
+ * Compares the lengths of two string literals at the type level.
  *
- * @template First - String whose length is compared on the left.
- * @template Second - String whose length is compared on the right.
+ * Delegates to {@linkcode StringCompare} using the values produced by
+ * {@linkcode StringLength}, yielding `0`, `-1` or `1`.
+ *
+ * @template First - Left string literal.
+ * @template Second - Right string literal.
+ */
+/**
+ * StringCompareWith type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -283,10 +384,13 @@ export type StringCompareWith<
 > = StringCompare<StringLength<First>, StringLength<Second>>;
 
 /**
- * Keeps `T` only when its string length equals `Exact`.
+ * Keeps `T` when its length is exactly `Exact`, otherwise resolves to `never`.
  *
- * @template Exact - Required number of characters.
- * @template T - String literal to validate.
+ * @template Exact - Required string length.
+ * @template T - String literal to check.
+ */
+/**
+ * ExactLength type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -299,10 +403,14 @@ export type ExactLength<Exact extends number, T extends string> =
   StringCompare<StringLength<T>, Exact> extends 0 ? T : never;
 
 /**
- * Keeps `T` only when its string length is below `Max`.
+ * Keeps `T` when its length is strictly less than `Max`, otherwise resolves to
+ * `never`.
  *
- * @template Max - Exclusive upper bound on the character count.
- * @template T - String literal to validate.
+ * @template Max - Exclusive maximum length.
+ * @template T - String literal to check.
+ */
+/**
+ * MaxLength type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -315,11 +423,16 @@ export type MaxLength<Max extends number, T extends string> =
   StringCompare<StringLength<T>, Max> extends -1 ? T : never;
 
 /**
- * Keeps `T` when its string length is below or equal to `Max`, combining types
- * {@linkcode MaxLength} and {@linkcode ExactLength}.
+ * Keeps `T` when its length is less than or equal to `Max`, otherwise resolves
+ * to `never`.
  *
- * @template Max - Inclusive upper bound on the character count.
- * @template T - String literal to validate.
+ * @template Max - Inclusive maximum length.
+ * @template T - String literal to check.
+ *
+ * @see -- type {@linkcode MaxLength}
+ */
+/**
+ * MaxOrEqualLength type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -333,10 +446,14 @@ export type MaxOrEqualLength<Max extends number, T extends string> =
   | ExactLength<Max, T>;
 
 /**
- * Keeps `T` only when its string length is above `Min`.
+ * Keeps `T` when its length is strictly greater than `Min`, otherwise resolves
+ * to `never`.
  *
- * @template Min - Exclusive lower bound on the character count.
- * @template T - String literal to validate.
+ * @template Min - Exclusive minimum length.
+ * @template T - String literal to check.
+ */
+/**
+ * MinLength type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -349,11 +466,16 @@ export type MinLength<Min extends number, T extends string> =
   StringCompare<StringLength<T>, Min> extends 1 ? T : never;
 
 /**
- * Keeps `T` when its string length is above or equal to `Min`, combining types
- * {@linkcode MinLength} and {@linkcode ExactLength}.
+ * Keeps `T` when its length is greater than or equal to `Min`, otherwise
+ * resolves to `never`.
  *
- * @template Min - Inclusive lower bound on the character count.
- * @template T - String literal to validate.
+ * @template Min - Inclusive minimum length.
+ * @template T - String literal to check.
+ *
+ * @see -- type {@linkcode MinLength}
+ */
+/**
+ * MinOrEqualLength type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -367,11 +489,17 @@ export type MinOrEqualLength<Min extends number, T extends string> =
   | ExactLength<Min, T>;
 
 /**
- * Keeps `T` when its string length lies strictly between `Min` and `Max`.
+ * Keeps `T` when its length lies strictly between `Min` and `Max`.
  *
- * @template Min - Exclusive lower bound on the character count.
- * @template Max - Exclusive upper bound on the character count.
- * @template T - String literal to validate.
+ * Intersects the exclusive lower bound of {@linkcode MinLength} with the
+ * exclusive upper bound of {@linkcode MaxLength}, so both limits are excluded.
+ *
+ * @template Min - Exclusive minimum length.
+ * @template Max - Exclusive maximum length.
+ * @template T - String literal to check.
+ */
+/**
+ * InRangeExclusive type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -387,11 +515,17 @@ export type InRangeExclusive<
 > = MinLength<Min, T> & MaxLength<Max, T>;
 
 /**
- * Keeps `T` when its string length lies between `Min` and `Max`, bounds included.
+ * Keeps `T` when its length lies between `Min` and `Max`, both included.
  *
- * @template Min - Inclusive lower bound on the character count.
- * @template Max - Inclusive upper bound on the character count.
- * @template T - String literal to validate.
+ * Intersects the inclusive lower bound of {@linkcode MinOrEqualLength} with the
+ * inclusive upper bound of {@linkcode MaxOrEqualLength}.
+ *
+ * @template Min - Inclusive minimum length.
+ * @template Max - Inclusive maximum length.
+ * @template T - String literal to check.
+ */
+/**
+ * InRangeInclusive type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.

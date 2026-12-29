@@ -1,8 +1,5 @@
 /**
- * Wraps a function type {@linkcode T} so that its result is wrapped in a promise,
- * leaving already asynchronous functions unchanged.
- *
- * @template T - The callable type to promisify.
+ * PromisifyMethod type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -18,10 +15,18 @@ export type PromisifyMethod<T> = T extends (...args: infer P) => infer R
   : never;
 
 /**
- * Augments an object with `Async`-suffixed counterparts of its methods, each
- * produced by type {@linkcode PromisifyMethod}.
+ * Object type augmented with an `Async`-suffixed counterpart of each method.
  *
- * @template T - The object whose methods should receive async variants.
+ * Every key `P` whose type {@linkcode PromisifyMethod} resolves to `never`
+ * (that is, every non-callable member) is dropped from the mapped part, while
+ * callable members are re-keyed as `${P}Async` and typed with the promisified
+ * signature. The original `T` is intersected so the synchronous members remain
+ * available.
+ *
+ * @template T - Object type whose methods are promisified.
+ */
+/**
+ * PromisifyObject type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.

@@ -1,5 +1,5 @@
 /**
- * Selects whether a pick operation targets an array `element` or an object `key`.
+ * Picker type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.

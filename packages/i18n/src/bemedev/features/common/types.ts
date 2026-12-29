@@ -1,9 +1,14 @@
 import type { Fn, RecursiveArrayOf } from '../../globals/types';
 
 /**
- * A single `T` or a nested array of `T` produced by type {@linkcode RecursiveArrayOf}.
+ * A single value of `T` or a recursively nested array of `T`.
  *
- * @template T - Leaf element type allowed at any nesting depth.
+ * @template T - Type of the single value and of the array leaves.
+ *
+ * @see -- type {@linkcode RecursiveArrayOf}
+ */
+/**
+ * SingleOrRecursiveArrayOf type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -15,9 +20,12 @@ import type { Fn, RecursiveArrayOf } from '../../globals/types';
 export type SingleOrRecursiveArrayOf<T> = T | RecursiveArrayOf<T>;
 
 /**
- * Short alias for type {@linkcode SingleOrRecursiveArrayOf}.
+ * Alias of type {@linkcode SingleOrRecursiveArrayOf}.
  *
- * @template T - Leaf element type allowed at any nesting depth.
+ * @template T - Type of the single value and of the array leaves.
+ */
+/**
+ * SoRa type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -29,7 +37,13 @@ export type SingleOrRecursiveArrayOf<T> = T | RecursiveArrayOf<T>;
 export type SoRa<T> = SingleOrRecursiveArrayOf<T>;
 
 /**
- * Union of the scalar primitive types: `string`, `number`, and `boolean`.
+ * Primitive scalar types `string`, `number` and `boolean`.
+ *
+ * Excludes `null` and `undefined`, which are covered by type
+ * {@linkcode Primitive}.
+ */
+/**
+ * Primitive2 type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -40,7 +54,12 @@ export type SoRa<T> = SingleOrRecursiveArrayOf<T>;
  */
 export type Primitive2 = string | number | boolean;
 /**
- * Union of type {@linkcode Primitive2} with the two nullish values.
+ * Primitive value type.
+ *
+ * Extends type {@linkcode Primitive2} with `undefined` and `null`.
+ */
+/**
+ * Primitive type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -52,9 +71,12 @@ export type Primitive2 = string | number | boolean;
 export type Primitive = Primitive2 | undefined | null;
 
 /**
- * A single `T`, a mutable array of `T`, or a readonly array of `T`.
+ * A single value of `T`, a mutable array of `T` or a readonly array of `T`.
  *
- * @template T - Element type accepted by the wrapper.
+ * @template T - Element type of the array variants.
+ */
+/**
+ * SingleOrArray type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -66,9 +88,12 @@ export type Primitive = Primitive2 | undefined | null;
 export type SingleOrArray<T> = T | T[] | ReadonlyArray<T>;
 
 /**
- * Short alias for type {@linkcode SingleOrArray}.
+ * Alias of type {@linkcode SingleOrArray}.
  *
- * @template T - Element type accepted by the wrapper.
+ * @template T - Element type of the array variants.
+ */
+/**
+ * SoA type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -80,8 +105,13 @@ export type SingleOrArray<T> = T | T[] | ReadonlyArray<T>;
 export type SoA<T> = SingleOrArray<T>;
 
 /**
- * Map with keys of type {@linkcode Keys} whose values hold primitive objects or
- * nested arrays of them.
+ * Object whose every key maps to a possibly nested primitive object or an
+ * array of them.
+ *
+ * Recursive building block of type {@linkcode PrimitiveObject}.
+ */
+/**
+ * PrimitiveObjectMap type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -93,15 +123,21 @@ export type SoA<T> = SingleOrArray<T>;
 export type PrimitiveObjectMap = { [key: Keys]: SoRa<_PrimitiveObject> };
 
 /**
- * Recursive union of a primitive value and a nested map of primitive values.
+ * Primitive value or a primitive object map.
+ *
+ * Recursive element type accepted at each nesting level of type
+ * {@linkcode PrimitiveObject}.
  */
 type _PrimitiveObject = Primitive | PrimitiveObjectMap;
 
 /**
- * A primitive value or an object built from primitive values, optionally nested
- * inside single or recursive arrays.
+ * Recursive primitive object.
  *
- * @see -- type {@linkcode PrimitiveObjectMap}
+ * Accepts a primitive value, a map of primitives, or any nesting of mutable
+ * and readonly arrays of those.
+ */
+/**
+ * PrimitiveObject type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -113,10 +149,16 @@ type _PrimitiveObject = Primitive | PrimitiveObjectMap;
 export type PrimitiveObject = SoRa<_PrimitiveObject>;
 
 /**
- * Restricted form of the built-in `Extract` utility where `U` must extend `T`.
+ * Extracts the members of `T` assignable to `U`.
  *
- * @template T - Union to filter.
- * @template U - Subtype of `T` selecting the retained members.
+ * Type-checked variant of {@linkcode NExclude}, where `U` must be assignable
+ * to `T`.
+ *
+ * @template T - Union type to filter.
+ * @template U - Type to keep, constrained to `T`.
+ */
+/**
+ * NExtract type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -127,10 +169,16 @@ export type PrimitiveObject = SoRa<_PrimitiveObject>;
  */
 export type NExtract<T, U extends T> = Extract<T, U>;
 /**
- * Restricted form of the built-in `Exclude` utility where `U` must extend `T`.
+ * Removes the members of `T` assignable to `U`.
  *
- * @template T - Union to filter.
- * @template U - Subtype of `T` selecting the removed members.
+ * Type-checked variant of {@linkcode NExtract}, where `U` must be assignable
+ * to `T`.
+ *
+ * @template T - Union type to filter.
+ * @template U - Type to exclude, constrained to `T`.
+ */
+/**
+ * NExclude type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -144,7 +192,10 @@ export type NExclude<T, U extends T> = Exclude<T, U>;
 /**
  * Removes `undefined` from `T`.
  *
- * @template T - Union to strip of `undefined`.
+ * @template T - Type to narrow.
+ */
+/**
+ * NotUndefined type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -156,9 +207,12 @@ export type NExclude<T, U extends T> = Exclude<T, U>;
 export type NotUndefined<T> = Exclude<T, undefined>;
 
 /**
- * Short alias for type {@linkcode NotUndefined}.
+ * Alias of type {@linkcode NotUndefined}.
  *
- * @template T - Union to strip of `undefined`.
+ * @template T - Type to narrow.
+ */
+/**
+ * Nu type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -170,9 +224,12 @@ export type NotUndefined<T> = Exclude<T, undefined>;
 export type Nu<T> = NotUndefined<T>;
 
 /**
- * Adds `undefined` to `T`.
+ * Widens `T` with `undefined`.
  *
- * @template T - Type to make optionally undefined.
+ * @template T - Type to widen.
+ */
+/**
+ * Undefiny type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -184,9 +241,12 @@ export type Nu<T> = NotUndefined<T>;
 export type Undefiny<T> = T | undefined;
 
 /**
- * Short alias for type {@linkcode Undefiny}.
+ * Alias of type {@linkcode Undefiny}.
  *
- * @template T - Type to make optionally undefined.
+ * @template T - Type to widen.
+ */
+/**
+ * Un type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -198,10 +258,13 @@ export type Undefiny<T> = T | undefined;
 export type Un<T> = Undefiny<T>;
 
 /**
- * Resolves to `A` when it is assignable to `B`, otherwise resolves to `B`.
+ * Yields `A` when it extends `B`, otherwise `B`.
  *
- * @template A - Candidate type to keep when compatible.
- * @template B - Fallback type used when `A` is incompatible.
+ * @template A - Preferred type.
+ * @template B - Fallback type and condition.
+ */
+/**
+ * Cast type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -213,7 +276,10 @@ export type Un<T> = Undefiny<T>;
 export type Cast<A, B> = A extends B ? A : B;
 
 /**
- * Property-key type accepted by mapped types and `Omit`-style utilities.
+ * Union of all valid object key types: `string`, `number` and `symbol`.
+ */
+/**
+ * Keys type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -225,7 +291,13 @@ export type Cast<A, B> = A extends B ? A : B;
 export type Keys = keyof any;
 
 /**
- * String names returned by the JavaScript `typeof` operator.
+ * String literal names produced by the `typeof` operator.
+ *
+ * Covers the primitive and structural cases returned by `typeof`, without
+ * `null`, whose `typeof` result is `object`.
+ */
+/**
+ * TypeStrings type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -245,8 +317,13 @@ export type TypeStrings =
   | 'function';
 
 /**
- * Recursive description of permitted values for each key of type {@linkcode Keys},
- * allowing string type names, type {@linkcode Checker2} predicates, and nested maps.
+ * Recursive description of the expected type of every key.
+ *
+ * Each key maps to a `typeof` name, a predicate of type {@linkcode Checker2}
+ * or a nested key map.
+ */
+/**
+ * KeyTypes type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -260,10 +337,15 @@ export type KeyTypes = {
 };
 
 /**
- * Removes `null` and `undefined` from `T`, falling back to `any` for nullable
- * inputs.
+ * Non-nullable form of `T`.
  *
- * @template T - Type to make non-nullish.
+ * Falls back to `any` when `T` is `undefined` or `null`, and to `NonNullable`
+ * otherwise.
+ *
+ * @template T - Type to narrow.
+ */
+/**
+ * NonN type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -275,10 +357,14 @@ export type KeyTypes = {
 export type NonN<T> = T extends undefined | null ? any : NonNullable<T>;
 
 /**
- * Substitutes nullish `T` with the fallback `U`, otherwise preserves `T`.
+ * Chooses `U` when `T` may be `undefined`, `null` or `never`, otherwise keeps
+ * `T`.
  *
- * @template T - Type that may be nullish.
- * @template U - Fallback type used when `T` is nullish.
+ * @template T - Type to test.
+ * @template U - Fallback type, constrained to type {@linkcode NonN} of `T`.
+ */
+/**
+ * Defaulted type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -295,17 +381,13 @@ export type Defaulted<T, U extends NonN<T>> = undefined extends T
       ? U
       : T;
 
-// export type Defaulted<T, U extends NonN<T>> = T extends
-//   | undefined
-//   | never
-//   | null
-//   ? U
-//   : T;
-
 /**
- * Infers the shared key union of a union of record types.
+ * Union of the keys of every member of union `U`.
  *
- * @template U - Union of record types to inspect.
+ * @template U - Union type to inspect.
+ */
+/**
+ * UnionKeys type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -317,10 +399,15 @@ export type Defaulted<T, U extends NonN<T>> = undefined extends T
 export type UnionKeys<U> = U extends Record<infer K, any> ? K : never;
 
 /**
- * First stage of union-to-intersection conversion using contra-variant inference,
- * leaving a bare `boolean` union untouched.
+ * Converts union `U` into an intersection.
  *
- * @template U - Union to convert.
+ * Uses contravariant inference, and leaves `boolean` unchanged since it is
+ * both `true` and `false`.
+ *
+ * @template U - Union type to convert.
+ */
+/**
+ * _UnionToIntersection1 type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -336,10 +423,15 @@ export type _UnionToIntersection1<U> = boolean extends U
     : never;
 
 /**
- * Second stage of union-to-intersection conversion, mapping each key of type
- * {@linkcode UnionKeys} back to its contributed type.
+ * Builds the intersection of union `U` from its keys.
  *
- * @template U - Intermediate union produced by the first conversion stage.
+ * Intersects the property types of every member for each key produced by type
+ * {@linkcode UnionKeys}.
+ *
+ * @template U - Union type to convert.
+ */
+/**
+ * _UnionToIntersection2 type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -353,10 +445,15 @@ export type _UnionToIntersection2<U> = {
 };
 
 /**
- * Converts a union of record types into an intersection by applying the two
- * internal conversion helpers in sequence.
+ * Converts union `U` into an intersection.
  *
- * @template U - Union to convert.
+ * Combines type {@linkcode _UnionToIntersection1} and type
+ * {@linkcode _UnionToIntersection2}, preserving `boolean`.
+ *
+ * @template U - Union type to convert.
+ */
+/**
+ * UnionToIntersection type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -368,10 +465,13 @@ export type _UnionToIntersection2<U> = {
 export type UnionToIntersection<U> = _UnionToIntersection2<_UnionToIntersection1<U>>;
 
 /**
- * Applies `Omit` to every member of a union, distributing the result.
+ * Applies `Omit` to every member of union `T`.
  *
- * @template T - Union whose members are transformed.
- * @template K - Keys to remove from each member.
+ * @template T - Union type whose members are trimmed.
+ * @template K - Keys to remove, constrained to all key types.
+ */
+/**
+ * UnionOmit type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -383,10 +483,15 @@ export type UnionToIntersection<U> = _UnionToIntersection2<_UnionToIntersection1
 export type UnionOmit<T, K extends Keys> = T extends any ? Omit<T, K> : never;
 
 /**
- * Distributing omit restricted to keys present on `T`.
+ * `Omit` applied across a union, with keys constrained to the keys of `T`.
  *
- * @template T - Union whose members are transformed.
- * @template K - Keys of `T` to remove from each member.
+ * @template T - Union type whose members are trimmed.
+ * @template K - Keys to remove, constrained to the keys of `T`.
+ *
+ * @see -- type {@linkcode UnionOmit}
+ */
+/**
+ * UnionNOmit type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -398,9 +503,14 @@ export type UnionOmit<T, K extends Keys> = T extends any ? Omit<T, K> : never;
 export type UnionNOmit<T, K extends keyof T> = UnionOmit<T, K>;
 
 /**
- * Extracts the last member of a union according to TypeScript's inference order.
+ * Extracts the last member of union `T`.
  *
- * @template T - Union to inspect.
+ * Uses contravariant inference over thunks to order the members.
+ *
+ * @template T - Union type to inspect.
+ */
+/**
+ * LastOfUnion type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -418,11 +528,16 @@ export type LastOfUnion<T> = (
   : never;
 
 /**
- * Builds a tuple from a union by repeatedly removing the member returned by type
- * {@linkcode LastOfUnion}.
+ * Converts union `T` into a tuple of its members.
  *
- * @template T - Union to convert.
- * @template A - Accumulator holding the extracted members in reverse order.
+ * Repeatedly peels the last member with type {@linkcode LastOfUnion} until the
+ * union is empty, so the resulting order is implementation-defined.
+ *
+ * @template T - Union type to convert.
+ * @template A - Accumulator tuple; leave at its default value.
+ */
+/**
+ * UnionToTuple type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -438,12 +553,14 @@ export type UnionToTuple<T, A extends any[] = []> = [T] extends [never]
 // #endregion
 
 /**
- * Predicate that narrows an unknown input to `T`.
+ * Predicate over an unknown value.
  *
- * @template T - Type that a passing value is narrowed to.
+ * A type guard narrowing `unknown` to `T`.
  *
- * @param value - The value to test.
- * @returns Whether `value` is of type `T`.
+ * @template T - Type narrowed by the guard.
+ */
+/**
+ * Checker2 type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -456,11 +573,13 @@ export type Checker2<T = unknown> = (value: unknown) => value is T;
 // | ((value: unknown) => boolean);
 
 /**
- * Mutual-assignability check that yields `true` only when `T` and `U` are the
- * same type.
+ * Yields `true` when `T` and `U` are mutually assignable, otherwise `false`.
  *
  * @template T - First type to compare.
  * @template U - Second type to compare.
+ */
+/**
+ * Equals type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -472,7 +591,12 @@ export type Checker2<T = unknown> = (value: unknown) => value is T;
 export type Equals<T, U> = T extends U ? (U extends T ? true : false) : false;
 
 /**
- * Constructor-like object usable with `instanceof` through `Symbol.hasInstance`.
+ * Class-like value exposing a `Symbol.hasInstance` method.
+ *
+ * Matches anything usable on the right-hand side of `instanceof`.
+ */
+/**
+ * Classe type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -484,8 +608,14 @@ export type Equals<T, U> = T extends U ? (U extends T ? true : false) : false;
 export type Classe = { [Symbol.hasInstance]: Fn<any, boolean> };
 
 /**
- * Sentinel class used as a type-level marker for optional tuple parameters.
- * Its private constructor prevents instantiation.
+ * Nominal marker type used as a sentinel by type-level tuple helpers.
+ *
+ * The constructor is private and the class carries a unique
+ * {@linkcode UndefinedHelper.__NO_TYPE__} property, so it describes a type no
+ * real value can satisfy.
+ */
+/**
+ * UndefinedHelper class - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -496,12 +626,15 @@ export type Classe = { [Symbol.hasInstance]: Fn<any, boolean> };
  */
 export class UndefinedHelper {
   /**
-   * Branded string identifying the missing-value marker.
+   * Sentinel string identifying the marker.
+   *
+   * Its unique literal type makes {@linkcode UndefinedHelper} distinct from
+   * every other class.
    */
   readonly __NO_TYPE__ = '@bemedev/addons/NO_TYPE';
-
   /**
-   * Prevents external instantiation; instances are never created at runtime.
+   * Prevents instantiation, so the class is only usable as a nominal marker
+   * type.
    */
   private constructor() {}
 }

@@ -1,6 +1,5 @@
 /**
- * Lowercase English alphabet in ascending order, used to derive the letter
- * unions in the string types.
+ * ENGLISH_LETTERS variable - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -39,7 +38,13 @@ export const ENGLISH_LETTERS = [
 ] as const;
 
 /**
- * Dot separator used by default when splitting strings into path segments.
+ * Default delimiter used when splitting strings.
+ *
+ * Set to a single dot and used as the default separator of the string
+ * splitting helpers.
+ */
+/**
+ * DEFAULT_DELIMITER variable - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.

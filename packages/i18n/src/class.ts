@@ -1,4 +1,5 @@
-import { _unknown } from './bemedev/globals/utils/_unknown';
+import { _unknown } from '#bemedev/globals/utils/_unknown';
+
 import { addFn, defineTranslation, resolveTranslation } from './helpers';
 import type { Register } from './registry';
 import type {

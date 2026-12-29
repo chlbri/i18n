@@ -1,6 +1,5 @@
 /**
- * The ten decimal digits in ascending order, used as the source of the literal
- * union in type {@linkcode Digit}.
+ * DIGITS variable - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.

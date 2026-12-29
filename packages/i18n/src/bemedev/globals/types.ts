@@ -9,8 +9,13 @@ export * from '../features/promises/types';
 export * from '../features/strings/types';
 
 /**
- * Union of the string literals listed by {@linkcode PRIMITIVES}, naming each JavaScript
- * primitive kind.
+ * Union of the primitive type names listed in {@linkcode PRIMITIVES}.
+ *
+ * Used as the input of {@linkcode TransformPrimitiveS} and by the runtime type
+ * guards based on `typeof`.
+ */
+/**
+ * PrimitiveS type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
@@ -20,11 +25,20 @@ export * from '../features/strings/types';
  * @author chlbri (bri_lvi@icloud.com)
  */
 export type PrimitiveS = (typeof PRIMITIVES)[number];
+
 /**
- * Maps a primitive-kind name in type {@linkcode PrimitiveS} to the corresponding
- * TypeScript primitive type.
+ * Maps a primitive name to the corresponding TypeScript type.
  *
- * @template T - The primitive-kind name to translate.
+ * @template | {@linkcode PrimitiveS} `T` - Primitive name to transform.
+ *
+ * @example
+ * ```ts
+ * TransformPrimitiveS<'string'> // => string
+ * TransformPrimitiveS<'null'> // => null
+ * ```
+ */
+/**
+ * TransformPrimitiveS type - Auto-generated expression
  *
  * ⚠️ WARNING: This expression is auto-generated and should not be modified.
  * Any manual changes will be overwritten during the next generation.
