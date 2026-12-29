@@ -31,15 +31,48 @@ export type TypedArgs<
 > = Equals<G, EmptyO> extends true ? [main: F] : [main: F, extension: G];
 
 // #region Cooking
+/**
+ * Expands a function with optional extension properties.
+ *
+ * Merges the own keys of `extensions` onto `main` and returns the augmented
+ * function typed as type {@linkcode FnBasic}.
+ *
+ * @template Main - Base function type, extending type {@linkcode Fn}.
+ * @template Tr - Object type of the extension properties.
+ * @param main - Base function to extend.
+ * @param extensions - Optional extension properties to define on the function.
+ * @returns The augmented function.
+ * @see {@linkcode FnBasic}
+ */
 type _ExpandFn_F = <const Main extends Fn, const Tr extends object = object>(
   main: Main,
   extensions?: Tr,
 ) => FnBasic<Main, Tr>;
 
+/**
+ * Typed overload of type {@linkcode _ExpandFn_F} whose extensions are checked
+ * against the base function.
+ *
+ * @template T - Function type being extended.
+ * @param args - Base function followed by its required extensions, as a tuple.
+ * @returns The augmented function typed from the function's own properties.
+ * @see {@linkcode TypedArgs}
+ */
 type _ExpandFnTyped_F = <const T extends Fn>(
   ...args: TypedArgs<T>
 ) => FnBasic<OnlyFn<T>, GetObject<T>>;
 
+/**
+ * Runtime implementation of {@linkcode expandFn}.
+ *
+ * Defines every extension key as a configurable, enumerable and writable own
+ * property so read-only function members such as `length` and `name` can be
+ * replaced.
+ *
+ * @param main - Base function to extend.
+ * @param extensions - Optional extension properties to define on the function.
+ * @returns The augmented function.
+ */
 const _expandFn: _ExpandFn_F = (main, extensions) => {
   const out: any = main;
   if (extensions) {

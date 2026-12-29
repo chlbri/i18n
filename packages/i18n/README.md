@@ -72,6 +72,8 @@ const msg = machine
 - create(config | define => config, ...fallbacks)
   - Returns an I18n machine with methods:
     - provideTranslation(locale, value | define => value): chain new locale entries
+    - provideTranslation.strict(locale, value | define => value): chain a new locale
+      entry that must cover every key of the root config
     - translate(key, args?).to(locale?): lazy translator returning a string
     - translateWithLocale(locale, { key, args? }): direct translation function
     - locales: string[] of known locales
@@ -112,6 +114,23 @@ invite.to('es-ES');
 
 // Direct: provide locale immediately
 machine.translateWithLocale('en', { key: 'greetings', args: { name: 'Ada' } });
+```
+
+### Strict translations
+
+`provideTranslation` accepts partial locale entries by default, merging each tree
+with the root configuration. Use `provideTranslation.strict` when a locale must
+define every key of the root config: no partial tree and no fallback are allowed, and
+the returned machine keeps the fully required translation shape for later additions.
+
+```ts
+const machine = create(
+  { greeting: 'Hello {name}', bye: 'Bye' },
+  'en',
+).provideTranslation.strict('fr', { greeting: 'Bonjour {name}', bye: 'Au revoir' });
+
+// Missing keys are rejected by the type checker
+machine.provideTranslation.strict('de', { greeting: 'Hallo {name}' }); // ❌
 ```
 
 ### Nested keys and dot paths

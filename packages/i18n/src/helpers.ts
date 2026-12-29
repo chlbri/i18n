@@ -230,6 +230,12 @@ const getTranslationByKey = (obj: LanguageMessages, key: string): any => {
   return current;
 };
 
+/**
+ * Pattern matching every `{name}` or `{name:type}` placeholder in a message.
+ *
+ * The captured token is the raw placeholder content; type suffixes are split
+ * later by {@linkcode performSubstitution}.
+ */
 const PLACEHOLDER = /\{([^{}]+)\}/g;
 
 /**
