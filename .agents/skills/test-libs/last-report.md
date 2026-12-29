@@ -8,10 +8,10 @@ Results directory: `/tmp/test-libs-i18n-20261229`
 
 This file is deleted and rewritten on every `test-libs` run.
 
-| Library | npm | yarn | pnpm | bun | Warnings | Verdict |
-| --- | --- | --- | --- | --- | --- | --- |
-| @bemedev/i18n | PASS | PASS | PASS | PASS | — | PASS |
-| @bemedev/i18n-cli | PASS | PASS | PASS | PASS | — | PASS |
+| Library           | npm  | yarn | pnpm | bun  | Warnings | Verdict |
+| ----------------- | ---- | ---- | ---- | ---- | -------- | ------- |
+| @bemedev/i18n     | PASS | PASS | PASS | PASS | —        | PASS    |
+| @bemedev/i18n-cli | PASS | PASS | PASS | PASS | —        | PASS    |
 
 ## Warnings
 
@@ -20,4 +20,3 @@ None.
 ## Failures
 
 None.
-

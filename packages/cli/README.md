@@ -85,3 +85,9 @@ Common options:
 - `--glob, -g` — glob used to find machines (default `**/*.i18n.ts`).
 - `--excludes, -e` — extra glob patterns to exclude.
 - `--dry-run, -d` — print the generated file instead of writing it.
+
+The package root also exports the CLI building blocks for programmatic use: `cli`,
+`generate`, `watch`, `CUSTOM_MESSAGE`, the constants and `core` helpers (`emitEntry`,
+`emitRegistry`, `evaluateNode`, `extractMachines`, `generator`, `buildMetadata`),
+along with their related types (`EvalContext`, `EmittedEntry`, `CustomMessageValue`,
+`ExtractedMachine`, `GeneratorOptions` and `Metadata`).

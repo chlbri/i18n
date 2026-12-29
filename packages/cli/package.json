@@ -1,6 +1,6 @@
 {
   "name": "@bemedev/i18n-cli",
-  "version": "1.4.0-beta",
+  "version": "1.4.0",
   "private": false,
   "description": "CLI type generator for @bemedev/i18n, pre-computing recursive translation typings into a registry.",
   "keywords": [
