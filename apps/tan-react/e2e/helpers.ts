@@ -83,8 +83,29 @@ export async function typeInto(locator: Locator, text: string) {
     await locator.fill(text);
     return;
   }
+
+  const isNumberInput = (await locator.getAttribute('type')) === 'number';
+  const dotIndex = text.indexOf('.');
+
+  if (!isNumberInput || dotIndex === -1) {
+    await locator.fill('');
+    if (text) await locator.pressSequentially(text, { delay: 35 });
+    return;
+  }
+
+  // Type all digits slowly, then insert the decimal point in place so the
+  // controlled number input never receives the intermediate "2." value.
   await locator.fill('');
-  if (text) await locator.pressSequentially(text, { delay: 35 });
+  const digitsOnly = text.replace('.', '');
+  if (digitsOnly) {
+    await locator.pressSequentially(digitsOnly, { delay: 35 });
+  }
+
+  const digitsAfterDot = text.length - dotIndex - 1;
+  for (let i = 0; i < digitsAfterDot; i++) {
+    await locator.press('ArrowLeft');
+  }
+  await locator.press('.');
 }
 
 export async function fillSource(page: Page, text: string) {
